@@ -14,9 +14,15 @@ dark = false;
 // let shadow = '#171108';
 // let link = '#42180f'
 
+// This was OG
 let main = '#fce6ce';
 let shadow = '#171108';
-let link = '#f4a457'
+let link = '#f4a457';
+
+
+// let main = '#86CFC5';
+// let shadow = '#29363f';
+// let link = '#ffffff';
 
 // let maininv = '#081121';
 // let shadowinv = '#9eb7e6';
