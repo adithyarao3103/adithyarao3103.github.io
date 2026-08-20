@@ -353,3 +353,17 @@ playButton_mob.addEventListener('click', function() {
     }
 
 });
+
+
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// Loading
+
+// window.addEventListener("load", () => {
+//     const loader = document.getElementById("loader");
+
+//     loader.style.transition = "opacity 0.5s";
+//     loader.style.opacity = "0";
+
+//     setTimeout(() => loader.remove(), 500);
+// });
