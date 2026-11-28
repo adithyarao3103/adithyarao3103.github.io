@@ -43,8 +43,9 @@ body {
     100% {opacity: 0;}
 }
 
-.leaflet-control-attribution { 
-    display: none; 
+.leaflet-bottom.leaflet-right {
+    top: 0;
+    bottom: auto;
 }
 
 @media screen and (max-width: 850px) {
