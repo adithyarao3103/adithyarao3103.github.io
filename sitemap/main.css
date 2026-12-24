@@ -1,302 +1,53 @@
-:root {
-    --bg: #1a1b26;
-    --text: #a9b1d6;
-    --prompt: #7aa2f7;
-    --success: #9ece6a;
-    --error: #f7768e;
-    --link: #bb9af7;
-}
-
-::-webkit-scrollbar {
-    width: 0px;
-    z-index: 999;
-    position: absolute;
-    right: 0;
-}
-
-/* Track */
-::-webkit-scrollbar-track {
-    background-color: var(--thumb-background-color);
-}
-
-/* Handle */
-::-webkit-scrollbar-thumb {
-    background: var(--thumb-color);
-    /* border-radius: 10px; */
-}
-
-/* Handle on hover */
-::-webkit-scrollbar-thumb:hover {
-    background: var(--thumb-hover-color);
-}
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    font-family: 'Cascadia Code', 'Source Code Pro', monospace;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.6;
-    padding: 1rem;
-}
+/* Sitemap: a small terminal on wide screens, a tree of links on phones.
+   Colours and fonts come from /css/site.css. */
 
 .console {
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 1rem;
+    font-family: var(--mono);
+    font-size: var(--fs-small);
+    line-height: 1.55;
+    margin-top: 1.6rem;
+    padding: 1rem 1.2rem;
+    border: 1px solid var(--rule);
+    min-height: 22rem;
 }
-
-.console-input {
-    display: flex;
-    align-items: center;
-    margin: 1rem 0;
-}
-
-.prompt {
-    color: var(--prompt);
-    margin-right: 0.5rem;
-}
-
+.console-input { display: flex; align-items: center; margin-top: 0.6rem; }
+.prompt { color: var(--accent); margin-right: 0.6rem; }
 #commandInput {
-    background: transparent;
-    border: none;
-    color: var(--text);
-    font-family: inherit;
-    font-size: inherit;
     flex-grow: 1;
+    border: none;
     outline: none;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
 }
+.output { white-space: pre-wrap; }
+.success { color: var(--ink); }
+.error { color: var(--accent); }
+.command-history { color: var(--muted); margin-top: 0.6rem; }
+.hierarchy-item { white-space: pre; display: block; opacity: 0; animation: appear 0.1s forwards; }
+@keyframes appear { to { opacity: 1; } }
+.clickable-link { color: inherit; text-decoration: underline; text-decoration-color: var(--accent); cursor: pointer; }
+.clickable-link:hover { color: var(--accent); }
+code { font-family: var(--mono); font-size: 0.95em; }
 
-.output {
-    white-space: pre-wrap;
-    margin-bottom: 1rem;
-}
-
-.success {
-    color: var(--success);
-}
-
-.error {
-    color: var(--error);
-}
-
-.command-history {
-    margin-bottom: 1rem;
-    opacity: 0.7;
-}
-
-.hierarchy-item {
-    white-space: pre;
-    display: block;
-    opacity: 0;
-    animation: fadeIn 0.1s forwards;
-}
-
-@keyframes fadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
-}
-
-/* Tree View styles remain the same */
-
-
-.h1 {
-    display: none;
-}
-
-.tree {
-    display: none;
-    margin: 0;
-    padding: 20px;
-    font-family: 'Arial', sans-serif;
-}
-
-.tree ul {
-    padding-left: 20px;
-    position: relative;
-}
-
-.tree li {
-    list-style-type: none;
-    position: relative;
-    padding: 10px 5px 0 5px;
-}
-
-/* Add connecting lines */
-.tree li::before {
+/* Phone tree */
+#tree-holder { display: none; }
+.tree, .tree ul { list-style: none; margin: 0; padding-left: 1.2rem; }
+.tree { padding-left: 0; margin-top: 1rem; }
+.tree li { position: relative; padding: 0.3rem 0 0 0.9rem; }
+.tree ul li::before {
     content: "";
     position: absolute;
+    left: -0.3rem;
     top: 0;
-    left: -20px;
-    border-left: 2px solid #483C32;    /* Warmer brown tone for lines */
-    height: 100%;
+    height: 1.15rem;
+    width: 0.9rem;
+    border-left: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
 }
-
-.tree li::after {
-    content: "";
-    position: absolute;
-    top: 20px;
-    left: -20px;
-    border-top: 2px solid #483C32;     /* Matching brown tone */
-    width: 20px;
-}
-
-/* Remove connecting lines for first child and last child */
-.tree li:first-child::before {
-    top: 20px;
-}
-
-.tree li:last-child::before {
-    height: 20px;
-}
-
-/* Style the nodes */
-.node {
-    display: inline-block;
-    padding: 5px 10px;
-    text-decoration: none;
-    color: #E8DED1;                    /* Warmer off-white text */
-    border-radius: 5px;
-    transition: all 0.3s ease;
-    background: #2C2420;               /* Deep warm brown background */
-    border: 1px solid #483C32;         /* Warm brown border */
-}
-
-.node:hover {
-    background: #3D322C;               /* Lighter warm brown on hover */
-    transform: translateX(5px);
-    color: #F5EDE3;                    /* Brighter warm white on hover */
-    border-color: #5C4D40;             /* Lighter brown border on hover */
-}
-
-/* Style the heading */
-.h1 {
-    font-family: 'Arial', sans-serif;
-    color: #E8DED1;                    /* Matching warm off-white */
-    padding: 20px;
-    margin: 0;
-    border-bottom: 2px solid #483C32;  /* Matching warm brown border */
-}
-
-
-
-
-/* Console Window Style */
-.window {
-    background: var(--bg);
-    border-radius: 8px;
-    box-shadow: 0 0 10px rgba(0,0,0,0.5);
-    overflow: hidden;
-}
-
-.window-header {
-    background: #2a2b36;
-    padding: 0.5rem 1rem;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-}
-
-.window-button {
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-}
-
-.close { background: #ff5f56; }
-.minimize { background: #ffbd2e; }
-.maximize { background: #27c93f; }
-
-.window-title {
-    color: var(--text);
-    margin-left: 1rem;
-    font-size: 0.9rem;
-    opacity: 0.8;
-}
+.node { text-decoration: underline; text-decoration-color: var(--accent); }
 
 @media (max-width: 768px) {
-    .console {
-        display: none;
-    }
-    .tree, .h1 {
-        display: block;
-    }
-
-    :root{
-        --bg: #18181b;
-    }
-
-}
-
-.clickable-link {
-    text-decoration: none;
-    color: inherit; 
-    cursor: pointer;
-    text-shadow: 0 0 2px currentColor, 
-                 0 0 3px currentColor;
-    transition: text-shadow 0.3s ease, color 0.3s ease;
-}
-
-.clickable-link:hover {
-    animation: glitch 3s ease-in-out infinite;
-}
-
-
-.clickable-link::after{
-    content: "❯";
-    margin-left: 0.5rem;
-    color: currentColor;
-    opacity: 0.3;
-    transition: opacity 0.3s ease;
-}
-
-.clickable-link:hover::after{
-    opacity: 1;
-}
-
-@keyframes glitch {
-0% {
-    text-shadow: 0 0 2px currentColor;
-    transform: translate(0);
-}
-2%, 20%, 60% {
-    text-shadow: -1px 0 #ff0000, 1px 0 #00ff00;
-    transform: translate(-2px, 1px);
-}
-4%, 24%, 61%{
-    text-shadow: 2px 0 #0000ff, -2px 0 #ff00ff;
-    transform: translate(2px, -1px);
-}
-6%, 28%, 62%{
-    text-shadow: 1px -1px #00ffff, -1px 1px #ffff00;
-    transform: skew(2deg);
-}
-8%, 32%, 63% {
-    text-shadow: 0 0 2px currentColor;
-    transform: translate(0);
-}
-}
-
-@keyframes subtleGlitch {
-0%, 100% { text-shadow: 0 0 2px currentColor; }
-20% { text-shadow: -1px 0 #ff000080, 1px 0 #0000ff80; }
-40% { text-shadow: 1px 0 #00ff0080, -1px 0 #ff00ff80; }
-}
-
-@keyframes noiseGlitch {
-0%, 100% { clip-path: inset(0 0 0 0); }
-20% { clip-path: inset(20% 0 0 0); }
-40% { clip-path: inset(40% 0 60% 0); }
-60% { clip-path: inset(60% 0 20% 0); }
-80% { clip-path: inset(80% 0 40% 0); }
-}
-
-/* Scan lines */
-@keyframes scanlineGlitch {
-0% { background: linear-gradient(transparent 50%, currentColor 50.1%, transparent 50.2%); }
-100% { background: linear-gradient(transparent 49.9%, currentColor 50%, transparent 50.1%); }
+    .console, .terminal-hint { display: none; }
+    #tree-holder { display: block; }
 }

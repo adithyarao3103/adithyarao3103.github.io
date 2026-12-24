@@ -1,0 +1,104 @@
+/* Blog posts with a live simulation (the pages under /interactive/).
+   Loaded after site.css: the same paper, ink and type, plus the pieces these posts share,
+   a short note on using the sandbox, the sandbox itself, its buttons and the grid board. */
+
+.post-page main { max-width: 44rem; }
+.post-page main h2 { margin-top: 2.8rem; }
+.post-page main h3 { font-size: var(--fs-body); font-weight: 600; margin: 2rem 0 0.6rem; }
+.post-page main li { margin-bottom: 0.5rem; }
+.post-page main figure { margin: 1.6rem 0; text-align: center; }
+.post-page main figure img { max-width: 100%; height: auto; mix-blend-mode: multiply; }
+.post-page .katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.2rem 0; }
+
+/* How to use the sandbox: a quiet note with a rule down its left side. */
+.sandbox-note {
+    margin: 1.8rem 0;
+    padding-left: 1rem;
+    border-left: 2px solid var(--rule);
+    font-size: var(--fs-small);
+    color: var(--muted);
+}
+.sandbox-note p { margin: 0 0 0.7rem; }
+.sandbox-note p:last-child { margin-bottom: 0; }
+
+/* The sandbox: ruled off above and below, board on the left and a second panel on the right. */
+.sandbox {
+    margin: 2.4rem 0;
+    padding: 1.4rem 0 1.6rem;
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--rule);
+}
+.sandbox > h2 {
+    margin: 0 0 1.2rem;
+    padding: 0;
+    border: 0;
+    font-family: var(--mono);
+    font-size: var(--fs-small);
+    font-weight: 400;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+.sandbox-cont { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.6rem; align-items: start; }
+.sandbox-cont.single { grid-template-columns: minmax(0, 1fr); max-width: 26rem; }
+.sandbox h3 { font-size: var(--fs-small); font-weight: 600; margin: 1.2rem 0 0.5rem; }
+
+/* The board: a square grid of cells, n by n, with thin gaps for grid lines. */
+:root { --x: 8; }
+.board {
+    width: 100%;
+    aspect-ratio: 1;
+    display: grid;
+    grid-template-columns: repeat(var(--x), 1fr);
+    grid-template-rows: repeat(var(--x), 1fr);
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+}
+.board > .tile { aspect-ratio: 1; background: var(--ink); cursor: cell; }
+
+/* Read-outs under the board (iteration count, magnetisation, generation). */
+.readout {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 1.6rem;
+    margin: 0.7rem 0 0;
+    font-family: var(--mono);
+    font-size: var(--fs-small);
+}
+
+/* Controls: rows of plain outlined buttons in the typewriter face. */
+.controls { display: flex; flex-direction: column; gap: 0.6rem; margin-top: 1rem; }
+.controls > div, .control-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.sandbox label { font-size: var(--fs-small); }
+.sandbox button {
+    font-family: var(--mono);
+    font-size: var(--fs-small);
+    color: var(--ink);
+    background: transparent;
+    border: 1px solid var(--ink);
+    border-radius: 0;
+    padding: 0.25rem 0.75rem;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+.sandbox button:hover { background: var(--ink); color: var(--paper); }
+.sandbox button:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
+.sandbox input[type="number"] {
+    width: 3.5rem;
+    font: inherit;
+    font-family: var(--mono);
+    font-size: var(--fs-small);
+    color: var(--ink);
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--rule);
+    padding: 0.15rem 0;
+}
+.sandbox input[type="number"]:focus { outline: none; border-bottom-color: var(--accent); }
+.sandbox input[type="range"] { accent-color: var(--accent); width: 9rem; }
+.sandbox input[type="checkbox"] { accent-color: var(--accent); }
+
+@media (max-width: 760px) {
+    .sandbox-cont { grid-template-columns: minmax(0, 1fr); }
+}

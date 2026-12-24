@@ -88,7 +88,7 @@ function generateSitemap(siteMap) {
             .replace(/\.(\w+)$/, match => match.toLowerCase());
     }
 
-    let sitemapHtml = '<h1 class="h1">Sitemap</h1><ul class="tree">';
+    let sitemapHtml = '<ul class="tree">';
     for (const [key, value] of Object.entries(siteMap)) {
         sitemapHtml += buildTree(value, key);
     }

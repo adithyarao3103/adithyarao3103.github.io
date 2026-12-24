@@ -1,86 +1,126 @@
 ---
+---
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
-  <meta name="description" content="Art gallery — Adithya A Rao">
-  <meta name="author" content="Adithya A Rao">
-  <meta name="keywords" content="Art, sketches">
-  <title>Adithya A Rao | Art Gallery</title>
-  <link rel="stylesheet" href="main.css">
-  <link rel="icon" type="image/x-icon" href="favicon.ico">
-  <!-- <link rel="stylesheet" type="text/css" href="/css/loading.css"> -->
-  <!-- <script src="/js/loading.js"></script> -->
+{% include head.html %}
+    <title>Sketches · Adithya A Rao</title>
+    <meta name="description" content="Pen-and-ink drawings by Adithya A Rao, mostly of carvings from Indian temples.">
 </head>
 
+<body class="sub-page plates-page">
+<div class="page">
 
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-NSVCQCHEEQ"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+    <header class="sub-header">
+        <p class="back"><a href="/">← Adithya A Rao</a></p>
+        <h1>Sketches</h1>
+        <p class="lead">Pen-and-ink drawings, mostly of carvings from Indian temples. Open a plate to see it in full, with a note on what it shows.</p>
+    </header>
 
-  gtag('config', 'G-NSVCQCHEEQ');
-</script>
-
-
-  <body>
-    <iframe src="https://visitor-counter-adithyarao3103.vercel.app/increment?name=art" style="display:none"></iframe>
-    <nav class="navbar" id="navbar-mob">
-        <button class="menu-toggle" onclick="toggleMenu()"><div class="bdrop"></div><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-align-justify"><path d="M3 12h18"/><path d="M3 18h18"/><path d="M3 6h18"/></svg>
-        </button>
-    </nav>
-    <nav class="navbar navClose" id="navbar">
-        <a onclick="window.location = '../?section=about'">About</a>
-        <a onclick="window.location = '../?section=research'">Research</a>
-        <a onclick="window.location = '../?section=works'">Works</a>
-        <a onclick="window.location = '../?section=honors'">Honors</a>
-        <a onclick="window.location = '../?section=other'">Misc.</a>
-        <a onclick="window.location = '../?section=notes'">Notes</a>
-        <a onclick="window.location = '/blog'; toggleMenu()">Blog</a>
-        <a onclick="window.location = '/art'; toggleMenu();">Art</a>
-    </nav>
-    
-    <div class="bg-cont" id="before-bg">
-        <div class="bdrop-bg"></div>
-    </div>
-    
-    <div class="container">
-    <h1 class="text-4xl font-bold mb-8 text-center" style="text-align: center;">Art Gallery</h1>
-    <!-- <p id="desc">Indian architecture is a treasure for art lovers—a sanctuary of beauty. Each carving on temple walls is a masterpiece, a feast for the eyes. I love breathing life into these forms, capturing their spirit on paper. Here are a few of my recent sketches, my own humble homage to their timeless grace.
-    </p> -->
-    <p id="desc">Art is a treasure for the soul—a sanctuary of beauty. Every form, every line, tells a story and offers a feast for the eyes. I find joy in breathing life into these shapes and scenes, capturing their spirit on paper. Most of my art is devoted to  Indian architecture, each carving a testament to the artistry of their creators. Here are a few of my recent sketches, my humble homage to their timeless grace. <br>
-    (Clicking on an image will open it in full quality, so it might take some time to load)
-    </p>
-    <div class="gallery">
-
-      {% for sketch in site.data.sketches.sketches %}
-
-            <div class="gallery-item" data-title={{ sketch.title }} data-description={{ sketch.desc }} data-image={{ sketch.source }}>
-              <img src={{ sketch.source-min }} alt={{ sketch.alt }}>
-              <h3>{{ sketch.title }}</h3>
-              <p>{{ sketch.desc }}</p>
-            </div>
-
+    {% assign numerals = "I,II,III,IV,V,VI,VII,VIII,IX,X,XI,XII,XIII,XIV,XV,XVI,XVII,XVIII,XIX,XX" | split: "," %}
+    <!-- Tiles come in two sizes, set by each drawing's shape: wide drawings take two columns, tall ones one;
+         Packery then packs them into the grid without gaps. -->
+    <main class="plates" id="plates">
+        <div class="plate-sizer"></div>
+        <div class="plate-gutter"></div>
+        {% for sketch in site.data.sketches.sketches %}
+        <figure class="plate{% if sketch.ratio >= 1 %} large{% endif %}" style="--ratio: {{ sketch.ratio | default: 0.8 }}">
+            <button type="button" class="plate-open" data-index="{{ forloop.index0 }}" aria-label="Open {{ sketch.title }}">
+                <img src="{{ sketch['source-min'] }}" alt="{{ sketch.alt }}">
+            </button>
+            <figcaption><span class="plate-no">{{ numerals[forloop.index0] }}</span> <span class="plate-title">{{ sketch.title }}</span></figcaption>
+        </figure>
         {% endfor %}
-    </div>
-    <!-- <div id="comments-div"></div> -->
-  </div>
+    </main>
 
-  <!-- Modal for detailed view -->
-  <div class="modal" id="modal">
-    <div class="bdrop-bg"></div>
-    <div class="modal-content" style="z-index: 1000;">
-      <button class="close-modal" id="closeModal"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x"><path d="M18 6 6 18" fill="white"/><path d="m6 6 12 12" fill="white"/></svg></button>
-      <img id="modalImage" src="Sketches/placeholder.jpg" alt="Art Piece" class="blurred-img">
-      <!-- <h3 id="modalTitle"></h3> -->
-      <!-- <p id="modalDescription"></p> -->
-    </div>
-  </div>
+{% include footer.html %}
 
+</div>
+
+<!-- Viewer: the drawing large, with its title and note; arrows step through the plates. -->
+<dialog class="viewer" id="viewer" aria-label="Sketch viewer">
+    <div class="viewer-image"><img id="viewer-image" alt=""></div>
+    <div class="viewer-text">
+        <p class="plate-no" id="viewer-no"></p>
+        <h2 id="viewer-title"></h2>
+        <p id="viewer-desc"></p>
+        <p class="viewer-nav">
+            <button type="button" id="viewer-prev">← previous</button>
+            <button type="button" id="viewer-next">next →</button>
+        </p>
+    </div>
+    <button type="button" class="viewer-close" id="viewer-close" aria-label="Close">×</button>
+</dialog>
+
+<iframe src="https://visitor-counter-adithyarao3103.vercel.app/increment?name=art" hidden title="visitor counter"></iframe>
+<script src="https://cdn.jsdelivr.net/npm/packery@3.0.0/dist/packery.pkgd.min.js"></script>
+<script>
+// Pack the tiles. Their heights are known before the images load (from --ratio), so the layout
+// is right at once; it is redone when the fonts arrive (captions change height) and on resize.
+const packed = new Packery("#plates", {
+    itemSelector: ".plate",
+    columnWidth: ".plate-sizer",
+    gutter: ".plate-gutter",
+    percentPosition: true
+});
+document.fonts.ready.then(function () { packed.layout(); });
+</script>
+<script>
+// The plates, in page order, as written in _data/sketches.json.
+const SKETCHES = [
+    {% for sketch in site.data.sketches.sketches %}{ title: {{ sketch.title | jsonify }}, desc: {{ sketch.desc | jsonify }}, small: {{ sketch['source-min'] | jsonify }}, full: {{ sketch.source | jsonify }}, alt: {{ sketch.alt | jsonify }} }{% unless forloop.last %},
+    {% endunless %}{% endfor %}
+];
+const NUMERALS = {{ numerals | jsonify }};
+
+(function () {
+    const viewer = document.getElementById("viewer");
+    const image = document.getElementById("viewer-image");
+    let current = 0;
+
+    // Show plate i: the small file at once (slightly blurred), then the full-quality file once loaded.
+    function show(i) {
+        current = (i + SKETCHES.length) % SKETCHES.length;
+        const s = SKETCHES[current];
+        document.getElementById("viewer-no").textContent = "Plate " + NUMERALS[current] + " of " + NUMERALS[SKETCHES.length - 1];
+        document.getElementById("viewer-title").textContent = s.title;
+        document.getElementById("viewer-desc").textContent = s.desc;
+        image.src = s.small;
+        image.alt = s.alt;
+        image.classList.add("loading");
+        const full = new Image();
+        full.onload = function () {
+            if (current !== SKETCHES.indexOf(s)) return;   // the visitor has moved on
+            image.src = full.src;
+            image.classList.remove("loading");
+        };
+        full.src = s.full;
+    }
+
+    document.querySelectorAll(".plate-open").forEach(function (button) {
+        button.addEventListener("click", function () {
+            show(Number(button.dataset.index));
+            viewer.showModal();
+        });
+    });
+    document.getElementById("viewer-prev").addEventListener("click", function () { show(current - 1); });
+    document.getElementById("viewer-next").addEventListener("click", function () { show(current + 1); });
+    document.getElementById("viewer-close").addEventListener("click", function () { viewer.close(); });
+    viewer.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowLeft") show(current - 1);
+        if (e.key === "ArrowRight") show(current + 1);
+    });
+
+    // Swipe left or right on phones.
+    let startX = null;
+    viewer.addEventListener("touchstart", function (e) { startX = e.touches[0].clientX; }, { passive: true });
+    viewer.addEventListener("touchend", function (e) {
+        if (startX === null) return;
+        const dx = e.changedTouches[0].clientX - startX;
+        if (Math.abs(dx) > 50) show(current + (dx < 0 ? 1 : -1));
+        startX = null;
+    });
+})();
+</script>
 </body>
-<script src="main.js"></script>
-<!-- <script src="/js/loading-handler.js"></script> -->
 </html>

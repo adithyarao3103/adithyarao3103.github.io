@@ -22,10 +22,6 @@ window.Fig = (function () {
         return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
     }
 
-    function onColourSchemeChange(callback) {
-        window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", callback);
-    }
-
     // Keep a canvas sharp on high-resolution screens and track its size in CSS pixels.
     function sharpCanvas(canvas, onResize) {
         const ctx = canvas.getContext("2d");
@@ -68,7 +64,6 @@ window.Fig = (function () {
     return {
         colours: colours,
         rgb: rgb,
-        onColourSchemeChange: onColourSchemeChange,
         sharpCanvas: sharpCanvas,
         animateWhileVisible: animateWhileVisible,
         reduceMotion: reduceMotion,

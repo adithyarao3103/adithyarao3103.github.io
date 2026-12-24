@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>What I work on, in plain words · Adithya A Rao</title>
+    <meta name="description" content="A plain-language, illustrated explanation of the physics Adithya A Rao works on: fields, theories with no sense of size, and holography.">
+    <meta name="author" content="Adithya A Rao">
+    <meta property="og:title" content="What I work on, explained">
+    <meta property="og:description" content="Fields, theories with no sense of size, and the curved world whose edge they live on: an illustrated explanation of holography.">
+    <meta property="og:url" content="https://adithyarao3103.github.io/research-explained/">
+    <!-- Icon: a Witten diagram in the AdS disk that spells A -->
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Computer Modern, the LaTeX typeface (pinned to one version) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/bitmaks/cm-web-fonts@333f55ec19733c28cdc43567ecf72eafd6b0af61/font/Serif/cmun-serif.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/bitmaks/cm-web-fonts@333f55ec19733c28cdc43567ecf72eafd6b0af61/font/Typewriter/cmun-typewriter.css">
+    <link rel="stylesheet" href="/css/site.css">
+
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-NSVCQCHEEQ"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag("js", new Date());
+        gtag("config", "G-NSVCQCHEEQ");
+    </script>
+</head>
+
+<body>
+<div class="page">
+
+    <header class="explainer-header">
+        <p class="back"><a href="/">← Adithya A Rao</a></p>
+        <h1>What I work on, in plain words</h1>
+        <p class="story-lead">No physics needed. Four short steps, with one picture that changes as you scroll.</p>
+    </header>
+
+    <main>
+        <section id="story" class="story">
+            <div class="story-grid">
+                <div class="story-figure">
+                    <canvas id="story-canvas" aria-label="An animation that changes with the text: particles colliding in a field, a pattern that looks the same at every zoom, particles meeting inside a curved disk, and the matching between the inside of the disk and its edge."></canvas>
+                    <div class="story-caption">
+                        <p data-scene="0">a field: ripples travel, and particles collide and scatter</p>
+                        <p data-scene="1" id="story-zoom-caption"></p>
+                        <p data-scene="2">the ripples sorted by size: large ones in the middle, finer and finer towards the edge</p>
+                        <p data-scene="3" id="story-entry-caption"></p>
+                    </div>
+                </div>
+
+                <div class="story-steps">
+                    <div class="story-step">
+                        <p class="step-num">1 / 4</p>
+                        <h3>Everything is made of fields</h3>
+                        <p>Physicists describe the world with <em>fields</em>. Picture a field as an invisible sheet stretched through all of space, a bit like the surface of a pond. Disturb it, and ripples spread out.</p>
+                        <p>A small bundle of ripples that holds together and moves around is what we call a <em>particle</em>. An electron is a ripple in the electron field; light is a ripple in the electromagnetic field.</p>
+                        <p>Ripples run into each other. When two particles collide they bounce off or turn into new particles, and fresh ripples spread out from the crash. The rules for all of this are called <em>quantum field theory</em>. Everything I work on is written in that language.</p>
+                    </div>
+
+                    <div class="story-step">
+                        <p class="step-num">2 / 4</p>
+                        <h3>A world with no sense of size</h3>
+                        <p>In most theories, size matters. The ripples of a heavy particle die out after a short distance, so the theory comes with a natural length built in, like a ruler.</p>
+                        <p>Some theories have no ruler at all. They hold ripples of every size at once, so zooming in or out changes nothing: the picture looks the same at any magnification. Physicists call these <em>conformal field theories</em>, or CFTs for short.</p>
+                        <p>They are not just a curiosity. Nature makes them at tipping points. Heat water under enough pressure and you reach a point where liquid and steam can no longer be told apart; right at that point, water behaves like a CFT.</p>
+                        <p>To study one, we ask: if I poke the field at one spot, how much does a spot somewhere else feel it? With no sense of size, the answer can depend on the distance between the spots only in a very rigid way. That rigidity is what lets us actually calculate these answers.</p>
+                    </div>
+
+                    <div class="story-step">
+                        <p class="step-num">3 / 4</p>
+                        <h3>Holography: an extra direction made from zooming</h3>
+                        <p>Here is the surprising part. Take all the ripples of a CFT and sort them by size: the biggest in the middle of a disk, smaller and smaller ones towards the edge. "How far zoomed in" has become a direction you can walk along.</p>
+                        <p>What you get is a curved space that has gravity, called <em>anti-de Sitter space</em>. The tiles in the picture are really all the same size. They only look smaller near the edge because an endless space has been squeezed into a disk, the way a map squeezes the whole Earth onto one page.</p>
+                        <p>The original CFT now lives on the edge of the disk. <em>Holography</em> is the idea that the world on the edge and the world with gravity inside are the same thing, described in two different ways, much like a hologram stores a full 3D image on a flat sheet.</p>
+                        <p>This gives a new way to calculate. To find how four spots on the edge affect each other, send particles in from those spots, let them meet inside and swap a particle, and add up every way this can happen. The total is exactly the answer on the edge.</p>
+                    </div>
+
+                    <div class="story-step">
+                        <p class="step-num">4 / 4</p>
+                        <h3>A dictionary between the two worlds</h3>
+                        <p>Everything inside has a partner on the edge. Tap a row to see it in the picture:</p>
+                        <ul class="dictionary">
+                            <li><button type="button" data-entry="process" data-caption="particles meeting inside give how the four edge points affect each other"><span>particles meeting inside</span><span>how spots on the edge affect each other</span></button></li>
+                            <li><button type="button" data-entry="particle" data-caption="each particle inside ends on the edge as one kind of poke"><span>a particle inside</span><span>a kind of poke on the edge</span></button></li>
+                            <li><button type="button" data-entry="mass" data-caption="a heavier particle swapped inside: the edge points feel each other less as they move apart"><span>a heavier particle</span><span>an effect that fades faster with distance</span></button></li>
+                            <li><button type="button" data-entry="depth" data-caption="near the edge: fine detail; deep inside: large scales"><span>how deep inside</span><span>how far zoomed out</span></button></li>
+                            <li><button type="button" data-entry="moving" data-caption="moving through the inside: the tiles look the same, and the edge points slide along the edge"><span>moving around inside</span><span>a reshuffling of the edge that changes nothing</span></button></li>
+                            <li><button type="button" data-entry="gravity" data-caption="energy on part of the edge makes the space inside next to it sag: that sag is gravity"><span>gravity inside</span><span>energy on the edge</span></button></li>
+                        </ul>
+                        <p>My work is on the edge side. Over the last twenty years, physicists found that the answers for particle collisions hide a surprisingly simple geometry: pages of calculation collapse into a few lines once you write them the right way. I ask whether the answers on the edge hide the same kind of geometry, and use these ideas to find new, simpler ways to calculate them.</p>
+                    </div>
+                </div>
+                <div class="story-nav" aria-label="Story steps">
+                    <button type="button" id="story-prev" aria-label="Previous step">←</button>
+                    <span id="story-count">1 / 4 · swipe</span>
+                    <button type="button" id="story-next" aria-label="Next step">→</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>For the technical version, see the <a href="/#research">research summary and papers</a> on my homepage.</p>
+    </footer>
+
+</div>
+
+<script src="/js/figure-utils.js"></script>
+<script src="/js/hyperbolic.js"></script>
+<script src="/js/story-field.js"></script>
+<script src="/js/story.js"></script>
+</body>
+</html>

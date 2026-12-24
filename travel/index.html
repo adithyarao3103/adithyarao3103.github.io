@@ -1,44 +1,25 @@
+---
+---
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
-    <meta name="description" content="Map of places visited.">
-    <meta name="author" content="Adithya A Rao">
-    <meta name="keywords" content="Travel">
-    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
-    <title>Adithya A Rao | Travel</title> 
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
-    crossorigin=""/>
-    <script src="cities.js"></script>
-    <script src="countries-l.js"></script>
-    <link rel="stylesheet" href="main.css">
-    <link rel="icon" type="image/x-icon" href="favicon.ico">
+{% include head.html %}
+    <title>Travel map · Adithya A Rao</title>
+    <meta name="description" content="Map of places Adithya A Rao has visited.">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 </head>
 
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-NSVCQCHEEQ"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-NSVCQCHEEQ');
-</script>
-
-<body>
-
+<body class="map-page">
     <div id="map"></div>
-    <div id="info">These are the cities (that I remember) I have visited.<br> Thanks to my DAAD-WISE project, I had the funds and the freedom to wander through West-Europe. As for cities near my hometown? Too many to list — I don't want to crash your browser!</div>
+    <div class="map-panel">
+        <p class="back"><a href="/">← Adithya A Rao</a></p>
+        <h1>Travel map</h1>
+        <p>The cities (that I remember) I have visited. Thanks to my DAAD-WISE project, I had the funds and the freedom to wander through western Europe. As for cities near my hometown? Too many to list.</p>
+    </div>
 
-</body> 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
-integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
-crossorigin=""></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="cities.js"></script>
+<script src="countries-l.js"></script>
 <script src="main.js"></script>
-<script>
-    var url = (window.location.origin + window.location.pathname).slice(0, -1);
-    history.replaceState(null, '', url);
-</script>
+</body>
 </html>

@@ -11,12 +11,21 @@
     <meta property="og:description" content="PhD student in theoretical high-energy physics at IISER Pune.">
     <meta property="og:url" content="https://adithyarao3103.github.io">
     <meta property="og:image" content="https://adithyarao3103.github.io/assets/photo-mob.webp">
-    <link rel="icon" href="/favicon.ico">
+    <!-- Icon: a Witten diagram in the AdS disk that spells A -->
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+    <!-- Computer Modern, the LaTeX typeface (pinned to one version) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/bitmaks/cm-web-fonts@333f55ec19733c28cdc43567ecf72eafd6b0af61/font/Serif/cmun-serif.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/bitmaks/cm-web-fonts@333f55ec19733c28cdc43567ecf72eafd6b0af61/font/Typewriter/cmun-typewriter.css">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari&family=Noto+Serif+Kannada&display=swap&text=%E0%B2%86%E0%B2%A6%E0%B2%BF%E0%B2%A4%E0%B3%8D%E0%B2%AF%E0%A4%86%E0%A4%A6%E0%A4%BF%E0%A4%A4%E0%A5%8D%E0%A4%AF">
+    <!-- KaTeX typesets the math in paper titles and abstracts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css">
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/contrib/auto-render.min.js" onload="renderMathInElement(document.getElementById('works'), {delimiters: [{left: '\\(', right: '\\)', display: false}]})"></script>
     <link rel="stylesheet" href="/css/site.css">
 
     <!-- Google Analytics -->
@@ -29,7 +38,8 @@
     </script>
 </head>
 
-<body>
+<body class="home">
+<canvas id="header-bg" aria-hidden="true"></canvas>
 <div class="page">
 
     <header class="header" id="about">
@@ -52,148 +62,65 @@
             </p>
         </div>
 
-        <figure class="figure">
-            <canvas id="ads-disk" role="img" aria-label="A slice of anti-de Sitter space drawn as a disk tiled with heptagons, with a Witten diagram connecting four points on the boundary circle."></canvas>
-            <figcaption>
-                <b>A slice of anti-de Sitter space.</b> Every heptagon is the same size; they only look smaller because an infinite space is squeezed into a disk. The CFT lives on the boundary circle. In red, a Witten diagram: four boundary operators exchanging a gluon through the bulk. Drag to move through the space: a motion in the bulk is a conformal transformation on the boundary.
-            </figcaption>
-        </figure>
-    </header>
-
-    <main>
-
-        <section>
+        <div class="intro">
             <p>
                 I am a PhD student in the group of
                 <a href="https://www.iiserpune.ac.in/research/department/physics/people/faculty/regular-faculty/sachin-jain/354">Sachin Jain</a>
-                at IISER Pune, working on quantum field theory and conformal field theory.
+                at IISER Pune, working on quantum field theory, conformal field theory and holography.
             </p>
             <p>
                 I did my Integrated Master's in Physics at NIT Surat (2024), with a thesis on quantum gauge field theories supervised by
                 <a href="https://inspirehep.net/authors/1017088">Laurent Baulieu</a> (Sorbonne University).
                 Before that I did research projects at FSU Jena (DAAD-WISE), TIFR, IISc and PRL.
             </p>
-        </section>
+        </div>
+    </header>
 
-        <section id="research" class="story">
-            <h2><span class="sec">§1</span>My research, in four pictures</h2>
-            <p class="story-lead">No equations needed. Every picture below is live, so poke it.</p>
+    <main>
 
-            <div class="story-row">
-                <div class="story-fig">
-                    <canvas id="fig-field" class="fig-canvas fig-wide" aria-label="A sheet of lines rippling: a field with waves travelling on it. Click to make a ripple."></canvas>
-                    <div class="controls">
-                        <button type="button" id="fig-field-particle">send a particle</button>
-                        <button type="button" id="fig-field-calm">calm it</button>
-                        <span class="hint">or click the sheet</span>
-                    </div>
-                </div>
-                <div class="story-text">
-                    <p class="fig-num">Fig. 1</p>
-                    <h3>Everything is made of fields</h3>
-                    <p>Physics describes nature with <em>fields</em>: invisible sheets that fill all of space, one for each kind of particle. A disturbance spreads out and fades. A tight bundle of ripples that holds together and keeps moving is what we call a particle.</p>
-                    <p>The theory that describes this is <em>quantum field theory</em>. It is the most precisely tested theory in science, and it is the language of all my work.</p>
-                </div>
-            </div>
-
-            <div class="story-row">
-                <div class="story-fig">
-                    <canvas id="fig-ising" class="fig-canvas fig-square" aria-label="A grid of tiny magnets, dark for up and light for down."></canvas>
-                    <canvas id="fig-ising-plot" class="fig-canvas fig-plot" aria-label="Plot of how strongly two cells agree against their distance."></canvas>
-                    <div class="controls">
-                        <label class="slider-label">colder<input type="range" id="fig-ising-temp" min="1.2" max="3.6" step="0.01" value="2.27">hotter</label>
-                        <button type="button" id="fig-ising-critical">go to the critical point</button>
-                    </div>
-                    <p class="readout" id="fig-ising-readout"></p>
-                </div>
-                <div class="story-text">
-                    <p class="fig-num">Fig. 2</p>
-                    <h3>Looking the same at every zoom</h3>
-                    <p>This is a magnet made of tiny arrows that like to point the same way as their neighbours. Hot, they point at random. Cold, they line up. At one exact temperature, the <em>critical point</em>, patches of every size appear, small ones inside big ones, and the picture looks the same however much you zoom.</p>
-                    <p>Theories with this zoom symmetry are <em>conformal field theories</em> (CFTs). The plot shows how much two cells agree as they get further apart. At the critical point it fades exactly as the dashed CFT prediction says. Computing such curves is what CFTs are for.</p>
-                </div>
-            </div>
-
-            <div class="story-row">
-                <div class="story-fig">
-                    <canvas id="fig-flat" class="fig-canvas fig-square" aria-label="A Witten diagram inside a disk; as the disk grows the diagram becomes a flat Feynman diagram."></canvas>
-                    <div class="controls">
-                        <label class="slider-label">small<input type="range" id="fig-flat-size" min="0" max="100" step="0.1" value="0">large</label>
-                    </div>
-                    <p class="readout" id="fig-flat-readout"></p>
-                </div>
-                <div class="story-text">
-                    <p class="fig-num">Fig. 3</p>
-                    <h3>A universe in a can</h3>
-                    <p><em>Holography</em> says a universe with gravity, inside a kind of can called anti-de Sitter space, can be fully described by a CFT living on the can's wall. The red lines show particles travelling in from the wall, meeting, and travelling out.</p>
-                    <p>Drag the slider to make the can large compared to the particles. The wall recedes, space becomes flat, and the picture becomes an ordinary particle collision: what colliders like the LHC measure. My papers build new ways to compute these pictures, and follow what happens as the can opens up.</p>
-                </div>
-            </div>
-
-            <div class="story-row">
-                <div class="story-fig">
-                    <svg id="fig-susy" class="fig-svg" viewBox="0 0 400 290" role="img" aria-label="Families of particles related by supersymmetry, arranged by spin."></svg>
-                    <div class="controls">
-                        <span class="hint">supersymmetries:</span>
-                        <button type="button" data-susy-n="1" aria-pressed="true">1</button>
-                        <button type="button" data-susy-n="2" aria-pressed="false">2</button>
-                        <button type="button" data-susy-n="3" aria-pressed="false">3</button>
-                        <button type="button" data-susy-n="4" aria-pressed="false">4</button>
-                    </div>
-                    <p class="readout" id="fig-susy-readout"></p>
-                </div>
-                <div class="story-text">
-                    <p class="fig-num">Fig. 4</p>
-                    <h3>Families of particles</h3>
-                    <p><em>Supersymmetry</em> is a proposed symmetry that gives every particle a partner whose spin differs by a half. Start from a gluon, the particle that holds quarks together, and each supersymmetry adds new partners.</p>
-                    <p>Partners are tied together so tightly that working out how one of them behaves tells you about the whole family. My papers set up the calculation so this is automatic: compute one piece, and the rest of the family comes for free.</p>
-                </div>
-            </div>
-        </section>
-
-        <section id="research-technical">
-            <h2><span class="sec">§2</span>For physicists</h2>
+        <section id="research">
+            <h2><span class="sec">§1</span>Research</h2>
             <p>
-                <span class="side">
-                    Some interactive explorations of Monte Carlo methods and Hopfield networks are on the <a href="/blog">blog</a> (filter with <span class="mono">t:interactive</span>).
-                </span>
                 Over the past two decades, on-shell methods have uncovered geometric and algebraic structures behind scattering amplitudes: twistors, Grassmannians, positive geometries. We ask whether the same structures exist for conformal correlators, and whether they give new ways to compute them, especially in holographic settings where correlators in AdS reduce to flat-space amplitudes.
             </p>
             <p>
                 I am also interested in computation as a tool for theoretical physics: large-scale simulations such as lattice field theory, and machine-learning methods used to actually do physics rather than to guess at it.
             </p>
+            <p class="plain-link">
+                Not a physicist? <a href="/research-explained/">What this means in plain words, with pictures →</a>
+            </p>
         </section>
 
         <section id="works">
-            <h2><span class="sec">§3</span>Papers</h2>
+            <h2><span class="sec">§2</span>Papers</h2>
 
             <div class="paper">
-                <p class="paper-title"><a href="https://arxiv.org/abs/2608.18210"><span class="math">ℝ</span>eal Ambitwistors and Massive Twistors for CFT<sub>4</sub></a></p>
+                <p class="paper-title"><a href="https://arxiv.org/abs/2608.18210">\(\mathbb{R}\)eal Ambitwistors and Massive Twistors for CFT\({}_{\mathbf{4}}\)</a></p>
                 <p class="paper-authors">A. Bala, S. Jain, D. Mazumdar, <b>A. A. Rao</b></p>
                 <p class="paper-meta"><span class="mono">arXiv:2608.18210</span> · 2026 · <a href="https://www.alphaxiv.org/abs/2608.18210">alphaXiv summary</a></p>
                 <details>
                     <summary>Abstract</summary>
-                    <p>We develop a real twistor-space formulation of four-dimensional CFT Wightman correlators. We write the conformal generators and little-group constraints in ambitwistor space. The quadric condition <i>Z</i>·<i>W</i> = 0 arises naturally from the little-group constraints. We then solve for both the parity-even and parity-odd correlators in the ambitwistor variables. We further establish the connection between the ambitwistor correlators and the ones in the helicity-basis Grassmannian via a half-Fourier transform, and also develop the Penrose transform to recover the corresponding position-space correlators. We notice that for correlators with multiple tensor structures, the Penrose transform yields the full space of conformally invariant structures, but regularizing the associated Schwinger integrals selects the physical correlator. Finally, starting from the covariant Grassmannian formulation, we construct massive twistors that make the little-group symmetries manifest and develop their Penrose transform, which again reproduces the correct position-space correlators.</p>
+                    <p>We develop a real twistor-space formulation of four-dimensional CFT Wightman correlators. We write the conformal generators and little-group constraints in ambitwistor space. The quadric condition \(Z\cdot W = 0\) arises naturally from the little-group constraints. We then solve for both the parity-even and parity-odd correlators in the ambitwistor variables. We further establish the connection between the ambitwistor correlators and the ones in the helicity-basis Grassmannian via a half-Fourier transform, and also develop the Penrose transform to recover the corresponding position-space correlators. We notice that for correlators with multiple tensor structures, the Penrose transform yields the full space of conformally invariant structures, but regularizing the associated Schwinger integrals selects the physical correlator. Finally, starting from the covariant Grassmannian formulation, we construct massive twistors that make the little-group symmetries manifest and develop their Penrose transform, which again reproduces the correct position-space correlators.</p>
                 </details>
             </div>
 
             <div class="paper">
-                <p class="paper-title"><a href="https://arxiv.org/abs/2604.07503">Super-Grassmannians for <span class="math">𝒩</span> = 2 to 4 SCFT<sub>3</sub>: From AdS<sub>4</sub> Correlators to <span class="math">𝒩</span> = 4 SYM Scattering Amplitudes</a></p>
+                <p class="paper-title"><a href="https://arxiv.org/abs/2604.07503">Super-Grassmannians for \(\boldsymbol{\mathcal{N}=2}\) to \(\mathbf{4}\) SCFT\({}_{\mathbf{3}}\): From AdS\({}_{\mathbf{4}}\) Correlators to \(\boldsymbol{\mathcal{N}=4}\) SYM Scattering Amplitudes</a></p>
                 <p class="paper-authors">A. Bala, S. Jain, K. S. Dhruva, <b>A. A. Rao</b></p>
                 <p class="paper-meta"><span class="mono">arXiv:2604.07503</span> · 2026 · <a href="https://www.alphaxiv.org/overview/2604.07503">alphaXiv summary</a></p>
                 <details>
                     <summary>Abstract</summary>
-                    <p>We construct a Super-Grassmannian framework for <i>n</i>-point functions in <span class="math">𝒩</span> = 2–4 SCFT<sub>3</sub>, where superconformal and <i>R</i>-symmetry constraints are manifest through operator-valued delta functions. We test the formalism in <span class="math">𝒩</span> = 2 and <span class="math">𝒩</span> = 4 AdS<sub>4</sub> super Yang–Mills theories, reproducing known correlators and constructing <span class="math">𝒩</span> = 4 super-operators in two distinct ways. One yields a multiplet containing spins up to two, while the other is CPT self-conjugate and mirrors the <span class="math">𝒩</span> = 4 SYM superfield structure. The latter connects directly to flat-space <span class="math">𝒩</span> = 4 SYM amplitudes, revealing an enhancement of the <i>R</i>-symmetry from SO(<span class="math">𝒩</span>) to SU(<span class="math">𝒩</span>) in the flat-space limit.</p>
+                    <p>We construct a Super-Grassmannian framework for \(n\)-point functions in \(\mathcal{N} = 2\)–\(4\) SCFT\({}_{3}\), where superconformal and \(R\)-symmetry constraints are manifest through operator-valued delta functions. We test the formalism in \(\mathcal{N} = 2\) and \(\mathcal{N} = 4\) AdS\({}_{4}\) super Yang–Mills theories, reproducing known correlators and constructing \(\mathcal{N} = 4\) super-operators in two distinct ways. One yields a multiplet containing spins up to two, while the other is CPT self-conjugate and mirrors the \(\mathcal{N} = 4\) SYM superfield structure. The latter connects directly to flat-space \(\mathcal{N} = 4\) SYM amplitudes, revealing an enhancement of the \(R\)-symmetry from \(\mathrm{SO}(\mathcal{N})\) to \(\mathrm{SU}(\mathcal{N})\) in the flat-space limit.</p>
                 </details>
             </div>
 
             <div class="paper">
-                <p class="paper-title"><a href="https://arxiv.org/abs/2604.07446">The <span class="math">𝒩</span> = 1 Super-Grassmannian for CFT<sub>3</sub> and a Foray on AdS and Cosmological Correlators</a></p>
+                <p class="paper-title"><a href="https://arxiv.org/abs/2604.07446">The \(\boldsymbol{\mathcal{N}=1}\) Super-Grassmannian for CFT\({}_{\mathbf{3}}\) and a Foray on AdS and Cosmological Correlators</a></p>
                 <p class="paper-authors">A. Bala, S. Jain, K. S. Dhruva, <b>A. A. Rao</b></p>
                 <p class="paper-meta"><span class="mono">arXiv:2604.07446</span> · 2026 · <a href="https://www.alphaxiv.org/overview/2604.07446">alphaXiv summary</a></p>
                 <details>
                     <summary>Abstract</summary>
-                    <p>We construct a Super-Grassmannian integral representation for <i>n</i>-point functions in <span class="math">𝒩</span> = 1 SCFT<sub>3</sub>, where conformal and superconformal symmetries are manifest through operator-valued delta functions. The formalism relates all component correlators to a single component and enables the construction of (A)dS<sub>4</sub> correlators with contact contributions from purely exchange correlators. As an example, we derive the (A)dS<sub>4</sub> Yang–Mills gluon four-point function from its gluino counterpart and establish a flat-space limit in superspace that agrees with known results.</p>
+                    <p>We construct a Super-Grassmannian integral representation for \(n\)-point functions in \(\mathcal{N} = 1\) SCFT\({}_{3}\), where conformal and superconformal symmetries are manifest through operator-valued delta functions. The formalism relates all component correlators to a single component and enables the construction of (A)dS\({}_{4}\) correlators with contact contributions from purely exchange correlators. As an example, we derive the (A)dS\({}_{4}\) Yang–Mills gluon four-point function from its gluino counterpart and establish a flat-space limit in superspace that agrees with known results.</p>
                 </details>
             </div>
 
@@ -203,13 +130,13 @@
                 <p class="paper-meta"><span class="mono">arXiv:2305.00277</span> · 2023 · <a href="https://www.alphaxiv.org/overview/2305.00277">alphaXiv summary</a></p>
                 <details>
                     <summary>Abstract</summary>
-                    <p>We investigate a homogeneous interacting tachyonic scalar field as a dynamical dark energy candidate capable of driving the observed accelerated expansion of the Universe. Considering interactions proportional to either the matter or tachyonic-field energy density and the Hubble parameter, we study the expansion history, age of the Universe, and the evolution of the corresponding energy densities in a spatially flat (<i>k</i> = 0) cosmology. We find that the interaction coupling is bounded above by unity, independent of whether the interaction is sourced by matter or tachyonic-field energy density.</p>
+                    <p>We investigate a homogeneous interacting tachyonic scalar field as a dynamical dark energy candidate capable of driving the observed accelerated expansion of the Universe. Considering interactions proportional to either the matter or tachyonic-field energy density and the Hubble parameter, we study the expansion history, age of the Universe, and the evolution of the corresponding energy densities in a spatially flat (\(k = 0\)) cosmology. We find that the interaction coupling is bounded above by unity, independent of whether the interaction is sourced by matter or tachyonic-field energy density.</p>
                 </details>
             </div>
         </section>
 
         <section id="honors">
-            <h2><span class="sec">§4</span>Honours</h2>
+            <h2><span class="sec">§3</span>Honours</h2>
             <ul class="dated">
                 <li><span class="year">2025</span><span>CSIR Junior Research Fellowship (All India Rank 116)</span></li>
                 <li><span class="year">2025</span><span>GATE Physics, All India Rank 64</span></li>
@@ -223,7 +150,7 @@
         </section>
 
         <section id="other">
-            <h2><span class="sec">§5</span>Talks and writing</h2>
+            <h2><span class="sec">§4</span>Talks and writing</h2>
             <div class="entry">
                 <div class="entry-title"><a href="/files/The%20particle%20problem.pptx">The particle problem</a></div>
                 <div class="entry-meta">Science Sabha series, Physics Club, NIT Surat, February 2023 (slides)</div>
@@ -239,8 +166,7 @@
         </section>
 
         <section id="notes">
-            <h2><span class="sec">§6</span>Lecture notes</h2>
-            <p class="side">These are incomplete; I update them as I work through the lectures.</p>
+            <h2><span class="sec">§5</span>Lecture notes</h2>
             <div class="entry">
                 <div class="entry-title">Quantum Field Theory I</div>
                 <div class="entry-meta">
@@ -277,11 +203,6 @@
 
 <script src="/js/site.js"></script>
 <script src="/js/figure-utils.js"></script>
-<script src="/js/hyperbolic.js"></script>
-<script src="/js/ads-disk.js"></script>
-<script src="/js/fig-field.js"></script>
-<script src="/js/fig-ising.js"></script>
-<script src="/js/fig-flat-limit.js"></script>
-<script src="/js/fig-susy.js"></script>
+<script src="/js/header-throat.js"></script>
 </body>
 </html>

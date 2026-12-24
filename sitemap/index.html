@@ -1,49 +1,40 @@
+---
+---
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Adithya A Rao | Sitemap</title>
+{% include head.html %}
+    <title>Sitemap · Adithya A Rao</title>
+    <meta name="description" content="Every page on Adithya A Rao's site.">
     <link rel="stylesheet" href="main.css">
 </head>
 
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-NSVCQCHEEQ"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+<body class="sub-page">
+<div class="page">
 
-  gtag('config', 'G-NSVCQCHEEQ');
-</script>
+    <header class="sub-header">
+        <p class="back"><a href="/">← Adithya A Rao</a></p>
+        <h1>Sitemap</h1>
+        <p class="lead terminal-hint">Every page on this site. Type <code>help</code> for more commands.</p>
+    </header>
 
-<body>
-    <!-- Console View (Desktop) -->
-    <div class="window console">
-        <div class="window-header">
-            <div class="window-button close"></div>
-            <div class="window-button minimize"></div>
-            <div class="window-button maximize"></div>
-            <span class="window-title">terminal</span>
-        </div>
-        <div class="console-content">
+    <main>
+        <!-- Wide screens: a small terminal -->
+        <div class="console">
             <div id="output" class="output"></div>
             <div class="console-input">
-                <span class="prompt">➜</span>
-                <input type="text" id="commandInput" autofocus spellcheck="false" autocomplete="off">
+                <span class="prompt">❯</span>
+                <input type="text" id="commandInput" autofocus spellcheck="false" autocomplete="off" aria-label="Command">
             </div>
         </div>
-    </div>
+        <!-- Phones: a plain tree of links -->
+        <div id="tree-holder"></div>
+    </main>
 
-    <!-- Tree View (Mobile) remains the same -->
-    <div id="tree-holder">
-    </div>
+{% include footer.html %}
 
-</body>
+</div>
 <script src="sitemap.js"></script>
 <script src="main.js"></script>
-<script>
-    var url = (window.location.origin + window.location.pathname).slice(0, -1);
-    history.replaceState(null, '', url);
-</script>
+</body>
 </html>

@@ -193,7 +193,7 @@ document.addEventListener('DOMContentLoaded', function() {
             'date': 'Search dates... (remove "d:" to search all)',
             'title': 'Search titles... (remove "h:" to search all)',
             'description': 'Search descriptions... (remove "b:" to search all)',
-            'all': 'Search... (use "t:" for tags, "d:" for date, "h:" for title, "b:" for description)'
+            'all': 'Search posts (t: tags, d: date, h: title, b: text)'
         };
         
         searchInput.placeholder = placeholders[searchType];
@@ -214,7 +214,7 @@ document.addEventListener('DOMContentLoaded', function() {
     // Clear search function
     function clearSearch() {
         searchInput.value = '';
-        searchInput.placeholder = 'Search... (use "t:" for tags, "d:" for date, "h:" for title, "b:" for description)';
+        searchInput.placeholder = 'Search posts (t: tags, d: date, h: title, b: text)';
         searchBlogPosts();
         searchInput.blur();
     }
