@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Site favicon: a four-point Witten diagram in the AdS disk that spells A.
+       Two rim points close together at the top are the peak, two at the bottom are the feet,
+       and the particle exchanged between the two meeting points (drawn wavy) is the crossbar.
+       Transparent background. Drawn in the site's ink colour when the browser is in light mode,
+       and in its off-white paper colour when the browser is in dark mode. -->
+  <style>
+    .line { fill: none; stroke: #1f1d19; }
+    .dot { fill: #1f1d19; }
+    @media (prefers-color-scheme: dark) {
+      .line { stroke: #f6f3ea; }
+      .dot { fill: #f6f3ea; }
+    }
+  </style>
+  <circle class="line" cx="32" cy="32" r="25" stroke-width="2.6"/>
+  <g class="line" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M28.5 7.3 L22.6 37 L15.8 50.9"/>
+    <path d="M35.5 7.3 L41.4 37 L48.2 50.9"/>
+    <path d="M22.6 37 q1.567 -2.6 3.133 0 t3.133 0 t3.133 0 t3.133 0 t3.133 0 t3.133 0" stroke-width="2.8"/>
+  </g>
+  <g class="dot">
+    <circle cx="28.5" cy="7.3" r="3.2"/>
+    <circle cx="35.5" cy="7.3" r="3.2"/>
+    <circle cx="15.8" cy="50.9" r="3.2"/>
+    <circle cx="48.2" cy="50.9" r="3.2"/>
+  </g>
+</svg>

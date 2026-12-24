@@ -276,10 +276,14 @@ async function addToOutputWithAnimation(text, url = '', className = '', indent =
     div.style.animationDelay = `${indent * 0.05}s`;
 
     if (url) {
+        // Only the page name is the link; the indent and tree lines stay plain text.
+        const prefix = '  '.repeat(indent) + text;
+        const name = prefix.replace(/^[\s│├└─]+/, '');
+        div.textContent = prefix.slice(0, prefix.length - name.length);
         const link = document.createElement('a');
         link.href = url;
-        link.textContent = '  '.repeat(indent) + text;
-        link.className = 'clickable-link'; // Add a specific class for links
+        link.textContent = name;
+        link.className = 'clickable-link';
         div.appendChild(link);
     } else {
         div.textContent = '  '.repeat(indent) + text;
