@@ -1,84 +1,67 @@
-// The field used in step 1 of the research story.
+// The rippling field of step 1, on both story pages: /quantum-gravity/ and /ads-cft/.
 //
-// A 2D grid of field values obeying a nonlinear wave equation (a "phi to the fourth" field):
-//   next = 2 now - previous + c^2 (sum of 4 neighbours - 4 now) - m^2 now - lambda now^3
-// The m^2 term makes lumps travel like massive particles; the lambda term makes
-// ripples interact, so colliding lumps scatter instead of passing through each other.
-// (Checked offline: with lambda = 0 two packets pass through each other untouched;
-// with lambda = 0.3 the outcome differs from free passage as much as the packets themselves.)
-// Only the simulation lives here; js/story.js draws it.
+// Two compact wave packets meet, scatter to a new angle, and a faint ring of new ripples spreads
+// out. (An illustration with packets that keep their shape, not a simulation.)
+// Lengths are in units of the picture's width, measured on the sheet; the sheet is 0.84 by 0.6.
+// Only the heights are worked out here; gravity-story.js and story.js draw them.
 
-window.StoryField = function () {
+window.StoryField = function (NX, NY) {
     "use strict";
-    const NX = 110, NY = 44;
-    const C2 = 0.25;      // (wave speed)^2 in grid units; must stay below 0.5 for stability
-    const MASS2 = 0.02;
-    const LAMBDA = 0.3;
-    const SPONGE = 7;     // cells near the edge that absorb waves
-    let now = new Float32Array(NX * NY);
-    let previous = new Float32Array(NX * NY);
-    let next = new Float32Array(NX * NY);
+    const TAU = 2 * Math.PI;
+    const ROUND = 4.8, SPEED = 0.18, START = 0.36;      // seconds per collision, speed, starting distance
+    const SIZE = 0.047, WAVE = TAU / 0.046, HIGH = 0.034; // a packet's size, its ripples, its height
+    const MEET = START / SPEED, VISIT = Math.floor(1000 * Math.random()); // VISIT: different directions on every visit
+    const heights = new Float32Array(NX * NY), envelopes = new Float32Array(NX * NY);
 
-    const damping = new Float32Array(NX * NY);
-    for (let j = 0; j < NY; j++) {
-        for (let i = 0; i < NX; i++) {
-            const d = Math.min(i, j, NX - 1 - i, NY - 1 - j);
-            damping[j * NX + i] = d >= SPONGE ? 0.9995 : 0.86 + 0.14 * (d / SPONGE);
-        }
-    }
+    function smooth(x) { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }
 
-    function step() {
-        for (let j = 1; j < NY - 1; j++) {
-            for (let i = 1; i < NX - 1; i++) {
-                const k = j * NX + i, u = now[k];
-                const laplacian = now[k - 1] + now[k + 1] + now[k - NX] + now[k + NX] - 4 * u;
-                let v = (2 * u - previous[k] + C2 * laplacian - MASS2 * u - LAMBDA * u * u * u) * damping[k];
-                if (v > 3) v = 3; else if (v < -3) v = -3; // safety net
-                next[k] = v;
-            }
-        }
-        const t = previous; previous = now; now = next; next = t;
-    }
-
-    // A wave packet ("particle") at (x0, y0) moving in direction (dx, dy).
-    // Wavenumber K; its frequency w comes from the grid's own wave equation,
-    //   2 - 2 cos w = c^2 (2 - 2 cos K) + m^2,
-    // and it moves at the group velocity  vg = c^2 sin K / sin w  (cells per step).
-    const K = 0.9;
-    const OMEGA = Math.acos(1 - (C2 * (2 - 2 * Math.cos(K)) + MASS2) / 2);
-    const SPEED = (C2 * Math.sin(K)) / Math.sin(OMEGA);
-
-    function addPacket(x0, y0, dx, dy, amplitude) {
-        for (let j = 1; j < NY - 1; j++) {
-            for (let i = 1; i < NX - 1; i++) {
-                // Along / across the direction of motion.
-                const a = (i - x0) * dx + (j - y0) * dy;
-                const b = -(i - x0) * dy + (j - y0) * dx;
-                const envelopeNow = Math.exp(-(a * a) / 22 - (b * b) / 30);
-                const aBefore = a + SPEED; // one step ago the packet was SPEED cells further back
-                const envelopeBefore = Math.exp(-(aBefore * aBefore) / 22 - (b * b) / 30);
-                now[j * NX + i] += amplitude * envelopeNow * Math.cos(K * a);
-                previous[j * NX + i] += amplitude * envelopeBefore * Math.cos(K * a + OMEGA);
+    // Work out the field at a time in seconds.
+    function update(time) {
+        const t = time % ROUND, n = Math.floor(time / ROUND) + VISIT;
+        const chance = function (k) { const x = Math.sin(91.7 * n + 37.3 * k + 2) * 4375.5; return x - Math.floor(x); }; // 0 to 1, new each round
+        // They come in along any line and leave along any other, at least 25 degrees away from it.
+        const angleIn = Math.PI * chance(1), angleOut = angleIn + 0.44 + (Math.PI - 0.88) * chance(2);
+        // How far from the middle a packet can be before it would leave the sheet: it fades out there.
+        const reach = function (a) { return Math.min(START + 0.01, 0.27 / Math.max(0.01, Math.abs(Math.sin(a)))); };
+        const after = smooth((t - MEET) / 0.24 + 0.5), far = SPEED * (t - MEET); // after: 0 before the meeting, 1 after
+        const packets = [];
+        [[angleIn, 1 - after], [angleOut, after]].forEach(function (way) {
+            const strength = way[1] * smooth((reach(way[0]) - Math.abs(far)) / 0.07);
+            if (strength > 0) [1, -1].forEach(function (side) {
+                const dx = side * Math.cos(way[0]), dy = side * Math.sin(way[0]);
+                packets.push({ x: far * dx, y: far * dy, dx: dx, dy: dy, strength: strength });
+            });
+        });
+        const ring = far > 0 ? smooth(far / 0.05) * (1 - smooth((far - 0.16) / 0.2)) : 0;
+        for (let j = 0; j < NY; j++) {
+            const y = 0.3 * ((2 * j) / (NY - 1) - 1);
+            for (let i = 0; i < NX; i++) {
+                const x = 0.42 * ((2 * i) / (NX - 1) - 1);
+                let h = 0.0016 * (Math.sin(31 * x + 17 * y + 1.3 * time) + Math.sin(-23 * x + 29 * y - 1.1 * time)), felt = 0; // never quite still
+                for (let k = 0; k < packets.length; k++) {
+                    const p = packets[k], X = x - p.x, Y = y - p.y, d2 = (X * X + Y * Y) / (2 * SIZE * SIZE);
+                    if (d2 > 7) continue;
+                    const envelope = p.strength * Math.exp(-d2);
+                    h += HIGH * envelope * Math.cos(WAVE * (X * p.dx + Y * p.dy) - 2.5 * t);
+                    felt = Math.max(felt, envelope);
+                }
+                if (ring > 0) {
+                    const d = Math.hypot(x, y) - far;
+                    if (Math.abs(d) < 0.1) h += (0.014 * ring * Math.exp(-(d * d) / 0.0018) * Math.cos(130 * d)) / Math.sqrt(1 + far / 0.08);
+                }
+                heights[j * NX + i] = h;
+                envelopes[j * NX + i] = felt;
             }
         }
     }
-
-    // Two particles aimed at each other so that they meet at a random point.
-    function collide() {
-        const mx = NX * (0.35 + 0.3 * Math.random());
-        const my = NY * (0.35 + 0.3 * Math.random());
-        const angle = (Math.random() - 0.5) * 0.9; // mostly left-right, a little tilted
-        const dx = Math.cos(angle), dy = Math.sin(angle);
-        const gap = 22;
-        addPacket(mx - gap * dx, my - gap * dy, dx, dy, 1.1);
-        addPacket(mx + gap * dx, my + gap * dy, -dx, -dy, 1.1);
-    }
+    update(0.9);
 
     return {
         NX: NX,
         NY: NY,
-        height: function (i, j) { return now[j * NX + i]; },
-        step: step,
-        collide: collide,
+        STILL: 0.9, // a moment to show when nothing may move
+        update: update,
+        height: function (i, j) { return heights[j * NX + i]; },
+        inPacket: function (i, j) { return envelopes[j * NX + i] > 0.22; },
     };
 };
