@@ -125,6 +125,9 @@ h1 {
 
 main > section { max-width: var(--text-width); }
 main > section.story { max-width: none; }
+.explainer-more { margin-top: 3rem; }
+.explainer-more ul { padding-left: 1.2rem; margin: 0 0 1rem; }
+.explainer-more li { margin-bottom: 0.4rem; }
 
 section { margin-bottom: 3.2rem; }
 
@@ -157,7 +160,7 @@ p { margin: 0 0 1rem; hyphens: auto; }
 .paper-title { font-weight: 600; margin: 0; line-height: 1.4; }
 .paper-title a { text-decoration-color: var(--rule); }
 .paper-title a:hover { text-decoration-color: var(--accent); }
-.paper-authors { margin: 0.2rem 0 0; font-size: var(--fs-body); }
+.paper-authors { margin: 0.2rem 0 0; font-size: var(--fs-small); }
 .paper-authors b { font-weight: 600; }
 .paper-meta {
     margin: 0.15rem 0 0;
@@ -187,11 +190,12 @@ details p { margin: 0.5rem 0 0; color: var(--ink); }
     display: grid;
     grid-template-columns: 3.4rem 1fr;
     margin-bottom: 0.55rem;
+    font-size: var(--fs-small);
 }
-.dated .year { font-family: var(--mono); font-size: var(--fs-small); color: var(--muted); padding-top: 0.2rem; }
+.dated .year { font-family: var(--mono); color: var(--muted); }
 
 .entry { margin-bottom: 1rem; }
-.entry-title { font-weight: 600; }
+.entry-title { font-size: var(--fs-small); font-weight: 600; }
 .entry-meta { color: var(--muted); font-size: var(--fs-small); }
 
 /* ---------- Footer ---------- */

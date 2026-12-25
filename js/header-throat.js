@@ -79,10 +79,12 @@
 
     // How far down the page the swing from side view to end-on view takes: it completes as the
     // Papers section reaches the top of the screen (at least three quarters of a screen).
-    const papers = document.getElementById("works");
+    // The swing from the throat to the AdS disk lasts until the Honours heading (the section
+    // after Papers) nears the top of the screen, so it plays out over the whole paper list.
+    const swingEnd = document.getElementById("honors") || document.getElementById("works");
     function swingLength(sy, h) {
-        const top = papers ? papers.getBoundingClientRect().top + sy : 0;
-        return Math.max(0.75 * h, top - 0.1 * h);
+        const top = swingEnd ? swingEnd.getBoundingClientRect().top + sy : 0;
+        return Math.max(1.5 * h, top - 0.1 * h);
     }
 
     // After the swing, scrolling moves through the symmetries of AdS (each one a conformal map
