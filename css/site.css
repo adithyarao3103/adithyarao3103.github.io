@@ -417,9 +417,16 @@ footer p { margin: 0 0 0.4rem; }
 }
 .page { position: relative; z-index: 1; }
 body { position: relative; }
-/* The homepage leaves a band at the top for the drawing. */
+/* The homepage header fills exactly one screen: the links sit on its bottom edge, and whatever
+   height is left above the text is the band for the drawing. */
 @media (min-width: 801px) {
-    body.home .page { padding-top: clamp(11rem, 26vw, 19rem); }
+    body.home .page { padding-top: 0; }
+    body.home .header {
+        min-height: 100vh;
+        min-height: 100svh;
+        align-content: end;
+        padding: 5rem 0 1.6rem;
+    }
 }
 
 

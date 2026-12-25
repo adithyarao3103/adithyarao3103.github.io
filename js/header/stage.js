@@ -30,6 +30,11 @@ window.Stage = (function () {
         let colours = Fig.colours();
         let clock = 0;
 
+        // Where the header's text starts, measured from the top of the window. The band above it is for the drawing.
+        function textTop() {
+            return Math.min.apply(null, Array.prototype.map.call(header.children, function (el) { return el.getBoundingClientRect().top; }));
+        }
+
         function view() {
             const w = screen.width, h = screen.height, sy = window.scrollY;
             const endTop = swingEnd ? swingEnd.getBoundingClientRect().top + sy : 0;
@@ -40,7 +45,7 @@ window.Stage = (function () {
             const phone = w <= 800;
 
             // Top of the page.
-            const headerTop = header ? header.getBoundingClientRect().top + sy : 0.3 * h;
+            const headerTop = header ? textTop() + sy : 0.3 * h;
             const topR = phone ? 0.44 * w : Math.max(90, Math.min(0.44 * headerTop, 0.17 * w, 200));
             const topX = phone ? 0.66 * w : 0.72 * w;
             const topY = phone ? 0.2 * h : 0.5 * headerTop;
@@ -77,7 +82,7 @@ window.Stage = (function () {
             draw(ctx, now, clock, colours);
             ctx.restore();
             if (options && options.clearText && header && !now.phone) {
-                const cover = 0.85 * (1 - smooth(window.scrollY / (0.6 * now.h))), top = header.getBoundingClientRect().top;
+                const cover = 0.85 * (1 - smooth(window.scrollY / (0.6 * now.h))), top = textTop();
                 if (cover > 0.01) {
                     const veil = ctx.createLinearGradient(0, top - 70, 0, top + 30);
                     veil.addColorStop(0, "rgba(0,0,0,0)");
