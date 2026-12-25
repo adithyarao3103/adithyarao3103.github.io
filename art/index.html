@@ -11,97 +11,99 @@
 <body class="sub-page plates-page">
 <div class="page">
 
+    <!-- The first sketch, the mandala, sits large beside the title and turns slowly as the page scrolls. -->
     <header class="sub-header">
         <p class="back"><a href="/">← Adithya A Rao</a></p>
         <h1>Sketches</h1>
-        <p class="lead">Pen-and-ink drawings, mostly of carvings from Indian temples. Open a plate to see it in full, with a note on what it shows.</p>
+        <p class="lead">My pen drawings, mostly of carvings from Indian temples, many of them built up dot by dot. Open any of them, the mandala too, to see the original.</p>
+        <figure class="turning">
+        <button type="button" class="plate-open" data-index="0" aria-label="Open {{ site.data.sketches.sketches[0].title }}">
+            <img src="/art/Sketches/web/mandala-round.webp" alt="{{ site.data.sketches.sketches[0].alt }}" width="1300" height="1300">
+        </button>
+        <figcaption><span class="plate-title">{{ site.data.sketches.sketches[0].title }}</span><span class="plate-place"><span class="mouse">click</span><span class="touch">tap</span> to open</span></figcaption>
+        </figure>
     </header>
 
-    {% assign numerals = "I,II,III,IV,V,VI,VII,VIII,IX,X,XI,XII,XIII,XIV,XV,XVI,XVII,XVIII,XIX,XX" | split: "," %}
-    <!-- Tiles come in two sizes, set by each drawing's shape: wide drawings take two columns, tall ones one;
-         Packery then packs them into the grid without gaps. -->
-    <main class="plates" id="plates">
-        <div class="plate-sizer"></div>
-        <div class="plate-gutter"></div>
-        {% for sketch in site.data.sketches.sketches %}
-        <figure class="plate{% if sketch.ratio >= 1 %} large{% endif %}" style="--ratio: {{ sketch.ratio | default: 0.8 }}">
-            <button type="button" class="plate-open" data-index="{{ forloop.index0 }}" aria-label="Open {{ sketch.title }}">
-                <img src="{{ sketch['source-min'] }}" alt="{{ sketch.alt }}">
+    <!-- The rest, three to a row. Every drawing is whole; each row fills the width with drawings of equal height,
+         because a drawing's share of the row is its shape (--ratio = width / height). -->
+    <main class="plates">
+        <div class="plate-row">
+        {% for sketch in site.data.sketches.sketches offset:1 %}
+        <figure class="plate" style="--ratio: {{ sketch.ratio }}">
+            <button type="button" class="plate-open" data-index="{{ forloop.index }}" aria-label="Open {{ sketch.title }}">
+                <img src="/art/Sketches/web/{{ sketch.file }}-small.webp" alt="{{ sketch.alt }}">
             </button>
-            <figcaption><span class="plate-no">{{ numerals[forloop.index0] }}</span> <span class="plate-title">{{ sketch.title }}</span></figcaption>
+            <figcaption><span class="plate-title">{{ sketch.title }}</span>{% if sketch.place %}<span class="plate-place">{{ sketch.place }}</span>{% endif %}</figcaption>
         </figure>
+        {% assign third = forloop.index | modulo: 3 %}{% if third == 0 and forloop.last == false %}</div><div class="plate-row">{% endif %}
         {% endfor %}
+        </div>
     </main>
 
 {% include footer.html %}
 
 </div>
 
-<!-- Viewer: the drawing large, with its title and note; arrows step through the plates. -->
+<!-- Viewer: the original photograph, with its title and note. Click it to zoom in. -->
 <dialog class="viewer" id="viewer" aria-label="Sketch viewer">
-    <div class="viewer-image"><img id="viewer-image" alt=""></div>
+    <div class="viewer-image" id="viewer-stage"><img id="viewer-image" alt=""></div>
     <div class="viewer-text">
-        <p class="plate-no" id="viewer-no"></p>
         <h2 id="viewer-title"></h2>
+        <p class="plate-place" id="viewer-place"></p>
         <p id="viewer-desc"></p>
         <p class="viewer-nav">
-            <button type="button" id="viewer-prev">← previous</button>
-            <button type="button" id="viewer-next">next →</button>
+            <button type="button" id="viewer-prev" aria-label="Previous sketch">←</button>
+            <span id="viewer-no"></span>
+            <button type="button" id="viewer-next" aria-label="Next sketch">→</button>
         </p>
     </div>
     <button type="button" class="viewer-close" id="viewer-close" aria-label="Close">×</button>
 </dialog>
 
 <iframe src="https://visitor-counter-adithyarao3103.vercel.app/increment?name=art" hidden title="visitor counter"></iframe>
-<script src="https://cdn.jsdelivr.net/npm/packery@3.0.0/dist/packery.pkgd.min.js"></script>
 <script>
-// Pack the tiles. Their heights are known before the images load (from --ratio), so the layout
-// is right at once; it is redone when the fonts arrive (captions change height) and on resize.
-const packed = new Packery("#plates", {
-    itemSelector: ".plate",
-    columnWidth: ".plate-sizer",
-    gutter: ".plate-gutter",
-    percentPosition: true
-});
-document.fonts.ready.then(function () { packed.layout(); });
-</script>
-<script>
-// The plates, in page order, as written in _data/sketches.json.
-const SKETCHES = [
-    {% for sketch in site.data.sketches.sketches %}{ title: {{ sketch.title | jsonify }}, desc: {{ sketch.desc | jsonify }}, small: {{ sketch['source-min'] | jsonify }}, full: {{ sketch.source | jsonify }}, alt: {{ sketch.alt | jsonify }} }{% unless forloop.last %},
-    {% endunless %}{% endfor %}
-];
-const NUMERALS = {{ numerals | jsonify }};
+// The sketches, in page order, as written in _data/sketches.json.
+const SKETCHES = {{ site.data.sketches.sketches | jsonify }};
 
 (function () {
-    const viewer = document.getElementById("viewer");
+    const viewer = document.getElementById("viewer"), stage = document.getElementById("viewer-stage");
     const image = document.getElementById("viewer-image");
-    let current = 0;
+    const ZOOM = 3;
+    let current = 0, zoomed = false;
 
-    // Show plate i: the small file at once (slightly blurred), then the full-quality file once loaded.
+    // Show sketch i: the small file at once, then the large one when it has loaded.
     function show(i) {
         current = (i + SKETCHES.length) % SKETCHES.length;
-        const s = SKETCHES[current];
-        document.getElementById("viewer-no").textContent = "Plate " + NUMERALS[current] + " of " + NUMERALS[SKETCHES.length - 1];
+        const s = SKETCHES[current], full = new Image();
+        zoom(false);
         document.getElementById("viewer-title").textContent = s.title;
+        document.getElementById("viewer-place").textContent = s.place || "";
         document.getElementById("viewer-desc").textContent = s.desc;
-        image.src = s.small;
+        document.getElementById("viewer-no").textContent = (current + 1) + " / " + SKETCHES.length;
+        viewer.style.setProperty("--ratio", s.photo_ratio);
+        image.src = "/art/Sketches/web/" + s.file + "-photo-small.webp";
         image.alt = s.alt;
-        image.classList.add("loading");
-        const full = new Image();
-        full.onload = function () {
-            if (current !== SKETCHES.indexOf(s)) return;   // the visitor has moved on
-            image.src = full.src;
-            image.classList.remove("loading");
-        };
-        full.src = s.full;
+        full.onload = function () { if (SKETCHES[current] === s) image.src = full.src; };
+        full.src = "/art/Sketches/web/" + s.file + "-photo.webp";
     }
 
+    // Zoomed in, the drawing follows the pointer (or finger): the point under it is the point you see.
+    function zoom(on) {
+        zoomed = on;
+        image.style.transform = on ? "scale(" + ZOOM + ")" : "";
+        stage.classList.toggle("zoomed", on);
+    }
+    function lookAt(e) {
+        const box = stage.getBoundingClientRect();
+        const share = function (x) { return Math.max(0, Math.min(1, x)) * 100 + "%"; };
+        const x = image.offsetLeft - stage.offsetLeft, y = image.offsetTop - stage.offsetTop;
+        image.style.transformOrigin = share((e.clientX - box.left - x) / image.offsetWidth) + " " + share((e.clientY - box.top - y) / image.offsetHeight);
+    }
+    image.addEventListener("click", function (e) { if (!zoomed) lookAt(e); zoom(!zoomed); });
+    stage.addEventListener("pointermove", function (e) { if (zoomed) lookAt(e); });
+
     document.querySelectorAll(".plate-open").forEach(function (button) {
-        button.addEventListener("click", function () {
-            show(Number(button.dataset.index));
-            viewer.showModal();
-        });
+        button.addEventListener("click", function () { show(Number(button.dataset.index)); viewer.showModal(); });
     });
     document.getElementById("viewer-prev").addEventListener("click", function () { show(current - 1); });
     document.getElementById("viewer-next").addEventListener("click", function () { show(current + 1); });
@@ -113,13 +115,19 @@ const NUMERALS = {{ numerals | jsonify }};
 
     // Swipe left or right on phones.
     let startX = null;
-    viewer.addEventListener("touchstart", function (e) { startX = e.touches[0].clientX; }, { passive: true });
+    viewer.addEventListener("touchstart", function (e) { startX = zoomed || e.touches.length > 1 ? null : e.touches[0].clientX; }, { passive: true });
     viewer.addEventListener("touchend", function (e) {
         if (startX === null) return;
         const dx = e.changedTouches[0].clientX - startX;
         if (Math.abs(dx) > 50) show(current + (dx < 0 ? 1 : -1));
         startX = null;
     });
+
+    // The mandala beside the title turns with the scroll.
+    const turning = document.querySelector(".turning img");
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        window.addEventListener("scroll", function () { turning.style.rotate = (0.08 * window.scrollY).toFixed(2) + "deg"; }, { passive: true });
+    }
 })();
 </script>
 </body>

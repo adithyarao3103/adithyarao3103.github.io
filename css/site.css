@@ -458,105 +458,79 @@ body { position: relative; }
 .post-meta .date { font-family: var(--mono); }
 .post .desc { margin: 0; }
 
-/* Sketches, laid out like plates in a book. The drawings are pen on white paper; "multiply"
-   lets the page colour show through the paper, so they look printed on the page.
-   Uncropped, in two columns that pack by height. */
-/* .page is its own layer (z-index), so it needs the paper colour for "multiply" to blend against */
-.plates-page .page { max-width: 66rem; background: var(--paper); }
-body:has(.viewer[open]) { overflow: hidden; }
-.viewer button:focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
-.plates-page .sub-header { max-width: var(--text-width); }
-/* Sketches: tiles of two sizes, packed into a gap-free grid by the Packery library
-   (https://packery.metafizzy.co, loaded on the sketches page). Each drawing is whole; its height
-   follows its own shape (--ratio = width / height, from _data/sketches.json). */
-.sub-page main.plates {
-    max-width: 46rem;
-    margin-top: 2.6rem;
-    position: relative;
-    --cols: 6;     /* grid columns */
-    --tall: 2;     /* columns a tall drawing spans */
-    --wide: 3;     /* columns a wide drawing spans: with these two, tall and wide tiles come out about equally high */
-    --gap: 1.6rem;
-}
-.plate-sizer { width: calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols)); }
-.plate { width: calc(var(--tall) * (100% - (var(--cols) - 1) * var(--gap)) / var(--cols) + (var(--tall) - 1) * var(--gap)); }
-.plate.large { width: calc(var(--wide) * (100% - (var(--cols) - 1) * var(--gap)) / var(--cols) + (var(--wide) - 1) * var(--gap)); }
-.plate-gutter { width: var(--gap); }
-.plate { margin: 0 0 0.6rem; }
-.plate-open { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
-.plate img {
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: var(--ratio);
-    mix-blend-mode: multiply;
-    filter: grayscale(1) brightness(1.1) contrast(1.15);   /* lifts the grey of photographed paper */
-    transition: opacity 0.25s ease;
-}
-/* Above phone size every drawing gets the same height (that of a wide tile at 5:4), shown whole
-   in its tile, so tall and wide tiles line up and Packery packs them into clean rows. */
-@media (min-width: 561px) {
-    .sub-page main.plates { container-type: inline-size; }
-    .plate img {
-        aspect-ratio: auto;
-        height: calc(((100cqw - (var(--cols) - 1) * var(--gap)) / var(--cols) * var(--wide) + (var(--wide) - 1) * var(--gap)) / 1.25);
-        object-fit: contain;
-        object-position: left bottom;   /* lines up with the caption */
-    }
-}
-.plate-open:hover img { opacity: 0.82; }
-.plate figcaption { margin-top: 0.5rem; font-size: var(--fs-small); line-height: 1.35; }
-.plate-title { font-style: italic; }
-.plate-no { font-family: var(--mono); color: var(--accent); margin-right: 0.3rem; }
-.plate:has(.plate-open:hover) .plate-title { color: var(--accent); }
-@media (max-width: 560px) { .sub-page main.plates { --cols: 2; --tall: 1; --wide: 2; --gap: 1rem; } }
+/* ---------- Sketches ----------
+   The drawings in art/Sketches/web/ are ink on pure white. "multiply" turns that white into the page
+   colour, so they look drawn on the page itself. It only works if nothing between a drawing and the
+   page makes its own layer (no z-index, opacity, transform or container-type on the parents). */
+html:has(.plates-page), body.plates-page { overflow-x: clip; } /* the mandala runs off the right edge */
+.plates-page .page { max-width: 62rem; z-index: auto; }
+.plates-page .sub-header { max-width: none; min-height: clamp(22rem, 42vw, 32rem); margin: 0; padding-top: 5rem; }
+.plates-page .sub-header h1 { font-size: 3.4rem; }
+.plates-page .lead { max-width: 21rem; margin-top: 1rem; }
+.plate-open { display: block; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.plate-open img { display: block; mix-blend-mode: multiply; }
+.viewer-image img { display: block; } /* the original photograph, as it is */
+.plate-open:focus-visible, .viewer button:focus-visible { outline: 1px solid var(--accent); outline-offset: 4px; }
 
-/* Viewer: the page colour, the drawing large on the left, its note on the right. */
-.viewer {
-    width: 100vw;
-    height: 100vh;
-    max-width: none;
-    max-height: none;
-    margin: 0;
-    padding: 0;
-    border: 0;
-    background: var(--paper);
-    color: var(--ink);
+.turning { position: absolute; top: -5rem; right: -7rem; width: clamp(24rem, 50vw, 39rem); margin: 0; }
+.turning .plate-open { border-radius: 50%; }
+.turning figcaption { position: absolute; top: calc(100% + 0.4rem); right: 8.5rem; text-align: right; font-size: var(--fs-small); line-height: 1.4; white-space: nowrap; } /* under the circle, at the page's right edge */
+.turning:has(.plate-open:hover) .plate-title { color: var(--accent); }
+.touch { display: none; }
+@media (hover: none) { .mouse { display: none; } .touch { display: inline; } }
+.turning img { width: 100%; height: auto; }
+@media (prefers-reduced-motion: no-preference) {
+    .turning img { animation: turn 400s linear infinite; }
+    @keyframes turn { to { transform: rotate(360deg); } }
 }
-.viewer[open] { display: grid; grid-template-columns: minmax(0, 1fr) 20rem; }
+
+/* Rows of equal height that fill the width. */
+.sub-page main.plates { max-width: none; margin-top: 2rem; }
+.plate-row { display: flex; gap: 2.4rem; margin-bottom: 3rem; }
+.plate { margin: 0; flex: var(--ratio) 1 0; max-width: calc(var(--ratio) * 26rem); }
+.plate .plate-open { width: 100%; }
+.plate img { width: 100%; height: auto; aspect-ratio: var(--ratio); transition: opacity 0.3s ease; }
+@media (hover: hover) { .plates:has(.plate-open:hover) .plate:not(:hover) img { opacity: 0.35; } }
+.plate figcaption { margin-top: 0.8rem; font-size: var(--fs-small); line-height: 1.4; }
+.plate-title { display: block; }
+.plate:hover .plate-title { color: var(--accent); }
+.plate-place { display: block; color: var(--muted); font-style: italic; font-size: var(--fs-small); }
+
+/* Viewer: the drawing large on the left, its note on the right. */
+html:has(.viewer[open]) { overflow: hidden; }
+.viewer { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--paper); color: var(--ink); }
+.viewer[open] { display: grid; grid-template-columns: minmax(0, 1fr) 23.5rem; }
 .viewer::backdrop { background: var(--paper); }
-.viewer-image { display: flex; align-items: center; justify-content: center; padding: 3rem; min-height: 0; }
-.viewer-image img {
-    max-width: 100%;
-    max-height: calc(100vh - 6rem);
-    mix-blend-mode: multiply;
-    filter: brightness(1.06) contrast(1.08) grayscale(1);
-    transition: filter 0.3s;
-}
-.viewer-image img.loading { filter: brightness(1.06) contrast(1.08) grayscale(1) blur(4px); }
-.viewer-text { align-self: center; padding: 3rem 2.5rem 3rem 0; }
-.viewer-text h2 { border: 0; margin: 0.3rem 0 1rem; padding: 0; font-style: italic; font-weight: normal; }
+.viewer-image { display: flex; align-items: center; justify-content: center; min-height: 0; overflow: hidden; --room: calc(100vw - 23.5rem - 5rem); }
+.viewer-image img { width: min(var(--room), calc((100vh - 5rem) * var(--ratio))); height: auto; aspect-ratio: var(--ratio); cursor: zoom-in; transition: transform 0.35s ease; }
+.viewer-image.zoomed img { cursor: zoom-out; }
+.viewer-image.zoomed { touch-action: none; }
+.viewer-text { align-self: center; padding: 3rem 3rem 3rem 2.5rem; }
+.viewer-text h2 { border: 0; margin: 0 0 0.2rem; padding: 0; font-size: 1.6rem; font-weight: normal; line-height: 1.2; }
+.viewer-text .plate-place { margin: 0 0 1.1rem; }
+.viewer-text .plate-place:empty { margin-bottom: 0.6rem; }
 .viewer-text p { font-size: var(--fs-small); line-height: 1.65; }
-.viewer-nav { display: flex; gap: 1.6rem; margin-top: 1.6rem; }
-.viewer-nav button, .viewer-close {
-    padding: 0;
-    border: 0;
-    background: none;
-    color: var(--ink);
-    font: inherit;
-    font-family: var(--mono);
-    font-size: var(--fs-small);
-    cursor: pointer;
-}
+.viewer-nav { display: flex; align-items: baseline; gap: 1.2rem; margin-top: 2rem; font-family: var(--mono); color: var(--muted); }
+.viewer-nav button, .viewer-close { padding: 0.3rem; border: 0; background: none; color: var(--ink); font: inherit; font-family: var(--mono); font-size: var(--fs-body); cursor: pointer; }
 .viewer-nav button:hover, .viewer-close:hover { color: var(--accent); }
-.viewer-close { position: absolute; top: 1rem; right: 1.4rem; font-size: 1.6rem; line-height: 1; }
+.viewer-close { position: absolute; z-index: 1; top: 1rem; right: 1.4rem; font-size: 1.6rem; line-height: 1; }
 
 @media (max-width: 760px) {
-
     .viewer[open] { display: block; overflow-y: auto; }
-    .viewer-image { padding: 3.2rem 1rem 1rem; }
-    .viewer-image img { max-height: 70vh; }
+    .viewer-image { padding: 3.6rem 1.2rem 1.4rem; --room: calc(100vw - 2.4rem); }
+    .viewer-image img { width: min(var(--room), calc(62vh * var(--ratio))); }
     .viewer-text { padding: 0 1.5rem 2.5rem; }
+}
+@media (max-width: 640px) {
+    .plates-page .sub-header { min-height: 0; padding-top: 14.6rem; }
+    .plates-page .sub-header .back { position: absolute; top: 2.5rem; }
+    .plates-page .sub-header h1 { font-size: 2.7rem; }
+    .turning { width: 17rem; top: -3.5rem; right: -6rem; }
+    .turning figcaption { right: 7.5rem; }
+    /* Phones: two drawings side by side. */
+    .sub-page main.plates { display: flex; flex-wrap: wrap; gap: 2rem 1.2rem; margin: 2.4rem 0 3rem; }
+    .plate-row { display: contents; }
+    .plate { flex-basis: calc(var(--ratio) * 0.4 * (100vw - 3rem)); min-width: 0; max-width: none; overflow-wrap: anywhere; }
 }
 
 /* Now: reading list as a row of covers */
