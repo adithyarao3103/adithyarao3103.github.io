@@ -10,6 +10,7 @@
         calabiyau: "a Calabi\u2013Yau shape, the hidden extra dimensions at every point of space.",
         merger: "two black holes spiralling together and sending out gravitational waves.",
         collider: "a particle collision, and the bump in the data that reveals a new particle.",
+        box: "bits packed into a box until it collapses into a black hole, whose surface has room for every one of them.",
     };
     const SCENES = Object.keys(NOTES);
 
