@@ -11,3 +11,7 @@ playground/
 /_travel-photos/*/
 /travel/photos/**/*.*
 !/travel/photos/**/*.webp
+
+# Visitor statistics: only the chart in the README is published.
+/visitors/*
+!/visitors/country_distribution.png

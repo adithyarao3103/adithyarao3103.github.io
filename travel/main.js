@@ -1,7 +1,8 @@
 // The travel page: a list of places, and a see-through globe that turns to the one being read.
 //
 // cities.js defines `cities`, in page order, with the photos of each. It is written by _travel-photos/UPDATE.bat.
-// countries-l.js defines `countriesData`, the outlines of the visited countries. Only these borders
+// countries-l.js defines `countriesData`, the outlines of the countries visited so far; those of newer ones
+// are `newBorders`, in cities.js. Only these borders
 // are drawn; everything else is coastline.
 // Needs figure-utils.js first.
 
@@ -185,16 +186,17 @@
         const g = shape.geometry;
         return [].concat.apply([], g.type === "Polygon" ? [g.coordinates] : g.coordinates).map(outline);
     }
-    const visited = countriesData.features.map(outlines);
-    // coast-*.json: pieces of coastline, in hundredths of a degree, each point as the step from the one
-    // before. Made from Natural Earth's maps (public domain).
+    // coast-*.json and newBorders: lines in hundredths of a degree, each point as the step from the one before.
+    // Made from Natural Earth's maps (public domain).
+    function unpack(steps) {
+        const points = [];
+        for (let k = 0, x = 0, y = 0; k < steps.length; k += 2) { x += steps[k]; y += steps[k + 1]; points.push([x / 100, y / 100]); }
+        return outline(points);
+    }
+    const visited = countriesData.features.map(outlines).concat(Object.keys(newBorders).map(function (name) { return newBorders[name].map(unpack); }));
     function load(file) {
         return fetch(file).then(function (r) { return r.json(); }).then(function (pieces) {
-            return pieces.map(function (steps) {
-                const points = [];
-                for (let k = 0, x = 0, y = 0; k < steps.length; k += 2) { x += steps[k]; y += steps[k + 1]; points.push([x / 100, y / 100]); }
-                return outline(points);
-            });
+            return pieces.map(unpack);
         });
     }
     load("coast-coarse.json").then(function (land) { coarse = land; dirty = true; return load("coast-fine.json"); })
@@ -345,7 +347,7 @@
             // Look between the place and the middle of its country, so its neighbours stay in view.
             const group = cities.filter(function (c) { return c.Country === city.Country; });
             const mean = function (key) { return group.reduce(function (s, c) { return s + c[key]; }, 0) / group.length; };
-            goal.lon = mix(mean("Long"), city.Long, 0.55); goal.lat = mix(mean("Lat"), city.Lat, 0.55); goal.zoom = ZOOM[city.Country] || 5;
+            goal.lon = mix(mean("Long"), city.Long, 0.55); goal.lat = mix(mean("Lat"), city.Lat, 0.55); goal.zoom = ZOOM[city.Country] || newZooms[city.Country] || 5;
         } else if (!still) goal.lon += 14 * Math.sin(0.16 * clock);
         const ease = still ? 1 : 1 - Math.exp(-2.6 * dt), far = Math.hypot(goal.lon - view.lon, goal.lat - view.lat);
         // On a long way, rise first: the zoom aims lower the further there is to go.
