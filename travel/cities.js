@@ -51,3 +51,6 @@ const cities = [
     {"Name": "Thrissur", "Country": "India", "Lat": 10.5256264, "Long": 76.2132542, "Description": ""},
     {"Name": "Ernakulam", "Country": "India", "Lat": 9.9816, "Long": 76.2999, "Description": ""}
 ];
+// Countries that are not in countries-l.js: their borders, and how close the map goes.
+const newBorders = {};
+const newZooms = {};

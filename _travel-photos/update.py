@@ -175,8 +175,57 @@ def make_copies(cities):
     return sum(not wide for _, _, wide, _ in jobs)
 
 
+# ---- Borders of new countries ----
+
+def points_of(steps):
+    """borders.json holds each outline in hundredths of a degree, as the step from one point to the next."""
+    x = y = 0
+    points = []
+    for dx, dy in zip(steps[::2], steps[1::2]):
+        x, y = x + dx, y + dy
+        points.append((x / 100, y / 100))
+    return points
+
+
+def inside(long, lat, points):
+    odd = False
+    for (x1, y1), (x2, y2) in zip(points, points[1:] + points[:1]):
+        if (y1 > lat) != (y2 > lat) and long < x1 + (lat - y1) * (x2 - x1) / (y2 - y1):
+            odd = not odd
+    return odd
+
+
+def find_borders(cities):
+    """The outline of every visited country that is not already in travel/countries-l.js, found from where its
+    cities are, so the name of the folder does not matter. Also how close the map should go."""
+    world = json.loads((HERE / "borders.json").read_text(encoding="utf-8"))
+    there = re.findall(r'"admin":"([^"]+)"', (SITE / "travel" / "countries-l.js").read_text(encoding="utf-8"))
+    known = {plain(name) for name in there}
+    shapes = None
+    borders, zooms = {}, {}
+    for city in cities:
+        if plain(city["Country"]) in known or city["Name"] in ("Dubai", "Kuwait"):
+            continue
+        shapes = shapes or {name: [points_of(r) for r in rings] for name, rings in world.items()}
+        long, lat = city["Long"], city["Lat"]
+        name = next((n for n, rings in shapes.items() if any(inside(long, lat, r) for r in rings)), None)
+        if not name:  # on the coast, just outside the simplified outline
+            distance, name = min((min((x - long) ** 2 + (y - lat) ** 2 for r in rings for x, y in r), n) for n, rings in shapes.items())
+            if distance > 1:
+                notes.append(f"{city['Name']}: its place on the map is not in any country; check Lat and Long")
+                continue
+        if plain(name) in known:
+            continue
+        borders[name] = world[name]
+        largest = max(shapes[name], key=len)
+        size = max(max(x for x, _ in largest) - min(x for x, _ in largest), 1.5 * (max(y for _, y in largest) - min(y for _, y in largest)))
+        zooms[city["Country"]] = round(min(11, max(2, 60 / size)), 1)
+    return borders, zooms
+
+
 def write_page_list(cities):
     page = []
+    borders, zooms = find_borders(cities)
     for city in cities:
         shown = {k: city[k] for k in ("Name", "Country", "Lat", "Long", "Year", "Description") if k in city}
         if city.get("Photos"):
@@ -188,7 +237,10 @@ def write_page_list(cities):
         page.append(shown)
     lines = ",\n".join("    " + json.dumps(c, ensure_ascii=False) for c in page)
     PAGE_LIST.write_text("// Written by _travel-photos/UPDATE.bat; change the cities there, not here.\n"
-                         f"const cities = [\n{lines}\n];\n", encoding="utf-8", newline="\n")
+                         f"const cities = [\n{lines}\n];\n"
+                         "// Countries that are not in countries-l.js: their borders, and how close the map goes.\n"
+                         f"const newBorders = {json.dumps(borders, ensure_ascii=False, separators=(',', ':'))};\n"
+                         f"const newZooms = {json.dumps(zooms, ensure_ascii=False)};\n", encoding="utf-8", newline="\n")
 
 
 # ---- Putting it online ----
