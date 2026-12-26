@@ -15,6 +15,7 @@
 //   opacity  how strongly to draw it
 // Drawings open as a close-up wider than the header band and pull back during the swing. With the
 // option { clearText: true } the part of the close-up lying over the header text is kept faint.
+// Wherever a drawing passes behind text it is also drawn fainter; in the open it keeps its full strength.
 
 window.Stage = (function () {
     "use strict";
@@ -74,6 +75,28 @@ window.Stage = (function () {
             };
         }
 
+        // Make the drawing fainter behind the text, with soft borders: the shadow of the text's boxes is
+        // taken away from it. The boxes themselves are drawn out of sight, to the left.
+        function fadeBehindText(ctx, w, h, strength) {
+            if (strength < 0.01) return;
+            const sharp = canvas.width / w, away = 3 * w, soft = 14;
+            const boxes = Array.prototype.map.call(header.children, function (el) { return el.getBoundingClientRect(); });
+            const above = Math.max.apply(null, boxes.map(function (b) { return b.bottom; })), column = textColumn.getBoundingClientRect();
+            boxes.push({ left: column.left, right: column.right, top: above, bottom: document.querySelector("footer").getBoundingClientRect().bottom });
+            ctx.save();
+            ctx.globalCompositeOperation = "destination-out";
+            ctx.shadowColor = "rgba(0,0,0," + strength.toFixed(3) + ")";
+            ctx.shadowBlur = 2 * soft * sharp;
+            ctx.shadowOffsetX = away * sharp;
+            ctx.beginPath();
+            boxes.forEach(function (b) {
+                const top = Math.max(-100, b.top - soft), bottom = Math.min(h + 100, b.bottom + soft);
+                if (bottom > top) ctx.rect(b.left - soft - away, top, b.right - b.left + 2 * soft, bottom - top);
+            });
+            ctx.fill();
+            ctx.restore();
+        }
+
         function frame() {
             const ctx = screen.ctx;
             ctx.clearRect(0, 0, screen.width, screen.height);
@@ -81,8 +104,10 @@ window.Stage = (function () {
             const now = view();
             draw(ctx, now, clock, colours);
             ctx.restore();
+            let cover = 0;
             if (options && options.clearText && header && !now.phone) {
-                const cover = 0.85 * (1 - smooth(window.scrollY / (0.6 * now.h))), top = textTop();
+                cover = 0.85 * (1 - smooth(window.scrollY / (0.6 * now.h)));
+                const top = textTop();
                 if (cover > 0.01) {
                     const veil = ctx.createLinearGradient(0, top - 70, 0, top + 30);
                     veil.addColorStop(0, "rgba(0,0,0,0)");
@@ -94,6 +119,8 @@ window.Stage = (function () {
                     ctx.restore();
                 }
             }
+            // On phones the drawing is faint already; where the header text has just been cleared, nothing more is needed.
+            if (header && textColumn) fadeBehindText(ctx, now.w, now.h, (now.phone ? 0.2 : 0.5) * (1 - cover / 0.85));
         }
 
         // For checking a drawing at a given moment: Stage.show(seconds).
