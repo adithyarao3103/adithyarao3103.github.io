@@ -6,9 +6,10 @@
 {% include head.html %}
     <title>Now · Adithya A Rao</title>
     <meta name="description" content="What Adithya A Rao is doing now.">
+    {% include share.html title="What I'm doing now" description="What Adithya A Rao is doing now." image="now" %}
 </head>
 
-<body class="sub-page">
+<body class="sub-page now-page">
 <div class="page">
 
     <header class="sub-header">
@@ -18,19 +19,25 @@
     </header>
 
     <main>
-        <p>I am working on a paper, while on a vacation. They say PhD makes you go crazy and I can already see its effects (just kidding, or am I?). Also took some time off to edit my website.</p>
+        <p class="opening">I am working on a paper, while on a vacation. They say PhD makes you go crazy and I can already see its effects (just kidding, or am I?). Also took some time off to edit my website.</p>
 
-        <h2>Other</h2>
-        <p>I am (not) learning Sanskrit too; <a href="https://learnsanskrit.org/guide/">learnsanskrit.org/guide</a> (was) proving to be a good guide.</p>
-        <p>I am researching (read: watching YouTube videos) history, religions, economics, neuroscience and more, since I find them interesting too.</p>
+        <section>
+            <h2>Other</h2>
+            <div>
+                <p>I am (not) learning Sanskrit too; <a href="https://learnsanskrit.org/guide/">learnsanskrit.org/guide</a> (was) proving to be a good guide.</p>
+                <p>I am researching (read: watching YouTube videos) history, religions, economics, neuroscience and more, since I find them interesting too.</p>
+            </div>
+        </section>
 
-        <h2>Reading</h2>
-        <ul class="books">
-            <li><img src="wpwt.jpg" alt="Cover of Wrong Place Wrong Time"><span class="title">Wrong Place Wrong Time</span><span class="author">Gillian McAllister</span></li>
-            <li><img src="pows.jpg" alt="Cover of The Physics of Wall Street"><span class="title">The Physics of Wall Street</span><span class="author">James Owen Weatherall</span></li>
-            <li><img src="tem.webp" alt="Cover of The Emergent Mind"><span class="title">The Emergent Mind</span><span class="author">Gaurav Suri and Jay McClelland</span></li>
-            <li><img src="why.webp" alt="Cover of Why? The Purpose of the Universe"><span class="title">Why? The Purpose of the Universe</span><span class="author">Philip Goff</span></li>
-        </ul>
+        <section>
+            <h2>Reading</h2>
+            <ul class="books">
+                <li><img src="wpwt.jpg" alt=""><span class="title">Wrong Place Wrong Time</span><span class="author">Gillian McAllister</span></li>
+                <li><img src="pows.jpg" alt=""><span class="title">The Physics of Wall Street</span><span class="author">James Owen Weatherall</span></li>
+                <li><img src="tem.webp" alt=""><span class="title">The Emergent Mind</span><span class="author">Gaurav Suri and Jay McClelland</span></li>
+                <li><img src="why.webp" alt=""><span class="title">Why? The Purpose of the Universe</span><span class="author">Philip Goff</span></li>
+            </ul>
+        </section>
     </main>
 
 {% include footer.html %}

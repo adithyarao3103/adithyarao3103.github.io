@@ -15,6 +15,15 @@
     });
 })();
 
+// Papers: show or hide an abstract.
+document.querySelectorAll(".abstract-button").forEach(function (button) {
+    const abstract = document.getElementById(button.getAttribute("aria-controls"));
+    button.addEventListener("click", function () {
+        abstract.hidden = !abstract.hidden;
+        button.setAttribute("aria-expanded", String(!abstract.hidden));
+    });
+});
+
 // Other pages link here as /?section=research etc. Scroll there and tidy the URL.
 (function () {
     const section = new URLSearchParams(window.location.search).get("section");

@@ -6,9 +6,10 @@
 {% include head.html %}
     <title>Blog · Adithya A Rao</title>
     <meta name="description" content="Interactive posts on simulations and physics by Adithya A Rao.">
+    {% include share.html title="Blog · Adithya A Rao" description="Interactive posts on simulations and physics by Adithya A Rao." image="blog" %}
 </head>
 
-<body class="sub-page">
+<body class="sub-page blog-page">
 <div class="page">
 
     <header class="sub-header">
@@ -18,17 +19,21 @@
     </header>
 
     <main>
-        <div id="search">
-            <input type="text" id="search-input" class="search-input" placeholder="Search posts..." aria-label="Search posts">
-        </div>
+        <input type="text" id="search-input" class="search-input" placeholder="Search" aria-label="Search posts">
 
-        {% for post in site.data.posts.posts %}
-        <article class="post project">
-            <h2><a href="{{ post.link }}">{{ post.title }}</a></h2>
-            <p class="post-meta"><span class="date">{{ post.date }}</span> · <span class="tags">{% for tag in post.tags %}{{ tag }} {% endfor %}</span></p>
-            <p class="desc">{{ post.desc }}</p>
+        <!-- Every page with "layout: blog-post" appears here by itself, newest first (see _layouts/blog-post.html). -->
+        {% assign posts = site.pages | where: "layout", "blog-post" | sort: "date" | reverse %}
+        {% for post in posts %}
+        <article class="post">
+            <a class="post-image" href="{{ post.url }}" tabindex="-1" aria-hidden="true">{% if post.image %}<img src="{{ post.url }}{{ post.image }}" alt="">{% endif %}</a>
+            <div>
+                <h2><a href="{{ post.url }}">{{ post.list_title | default: post.title }}</a></h2>
+                <p class="post-meta"><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%-d %B %Y" }}</time>{% for tag in post.tags %} · <button type="button" class="tag">{{ tag }}</button>{% endfor %}</p>
+                <p class="desc">{{ post.summary }}</p>
+            </div>
         </article>
         {% endfor %}
+        <p id="no-results" hidden>No posts match that.</p>
     </main>
 
 {% include footer.html %}
@@ -37,5 +42,6 @@
 
 <iframe src="https://visitor-counter-adithyarao3103.vercel.app/increment?name=blog" hidden title="visitor counter"></iframe>
 <script src="search.js"></script>
+<script src="previews.js"></script>
 </body>
 </html>
