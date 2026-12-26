@@ -96,7 +96,7 @@
     countries.forEach(function (country) {
         const section = add(box, "section"), here = cities.filter(function (c) { return c.Country === country; });
         add(section, "h2", "", country);
-        here.filter(function (c) { return c.Description || photos[c.Name]; }).forEach(function (city) {
+        here.forEach(function (city) {
             const el = add(section, "article", "place"), title = add(el, "h3");
             add(title, "span", "", city.Name);
             if (city.Year) add(title, "span", "year", city.Year);
@@ -107,30 +107,17 @@
             el.addEventListener("click", function () { goTo(el); });
             places.push({ city: city, el: el, cover: cover, seen: 1 });
         });
-        const rest = here.filter(function (c) { return !c.Description && !photos[c.Name]; });
-        if (rest.length) {
-            const line = add(section, "p", "also", "Also ");
-            rest.forEach(function (city, i) {
-                const name = add(line, "button", "", city.Name);
-                name.type = "button";
-                name.addEventListener("mouseenter", function () { pointed = city; });
-                name.addEventListener("mouseleave", function () { pointed = null; });
-                name.addEventListener("click", function () { chosen = city; held.lon = held.lat = 0; });
-                line.append(i < rest.length - 2 ? ", " : i === rest.length - 2 ? " and " : ".");
-            });
-        }
     });
     // The place being read is the one nearest this height: the middle, or on phones lower, under the map.
     function readingLine() { return window.innerHeight * (window.innerWidth <= 800 ? 0.6 : 0.5); }
     function goTo(el) {
-        chosen = null;
         const r = el.getBoundingClientRect();
         window.scrollBy({ top: (r.top + r.bottom) / 2 - readingLine(), behavior: still ? "auto" : "smooth" });
     }
 
-    // The map goes to that place, or to one chosen from an "Also" line. Pointing at a place only shows its
+    // The map goes to that place. Pointing at a place only shows its
     // name: if the map moved too, the place would slip away from under the pointer.
-    let current = null, chosen = null, pointed = null;
+    let current = null, pointed = null;
     // On phones the map is behind the upper half of the screen, so a photo fades out as it moves up over it.
     function fadeOverMap(p) {
         let seen = 1;
@@ -155,7 +142,6 @@
         if (window.scrollY < 0.3 * window.innerHeight) best = null;
         else if (!best) best = current;
         if (best === current) return;
-        chosen = null;
         if (current) current.el.classList.remove("here");
         current = best;
         if (current) { current.el.classList.add("here"); held.lon = held.lat = 0; }
@@ -310,7 +296,7 @@
 
     // The places; the one being read has a ring and its name.
     function drawPlaces(ctx, near, phone) {
-        const active = chosen || (current && current.city);
+        const active = current && current.city;
         cities.forEach(function (city) {
             const p = spot(city);
             if (!p || city === active || city === pointed) return;
@@ -342,7 +328,7 @@
     function step(dt) {
         clock += dt;
         read();
-        const city = chosen || (current && current.city), goal = { lon: START.lon, lat: START.lat, zoom: START.zoom };
+        const city = current && current.city, goal = { lon: START.lon, lat: START.lat, zoom: START.zoom };
         if (city) {
             // Look between the place and the middle of its country, so its neighbours stay in view.
             const group = cities.filter(function (c) { return c.Country === city.Country; });
@@ -374,7 +360,7 @@
         held.lat = Math.max(-85 - view.lat, Math.min(85 - view.lat, from[3] + (e.clientY - from[1]) * perPixel));
     });
     function release(e) {
-        if (from && moved < 5) { const city = under(e), place = places.filter(function (p) { return p.city === city; })[0]; if (place) { pointed = null; goTo(place.el); } else if (city) { chosen = city; held.lon = held.lat = 0; } }
+        if (from && moved < 5) { const city = under(e), place = places.filter(function (p) { return p.city === city; })[0]; if (place) { pointed = null; goTo(place.el); } }
         from = null; canvas.classList.remove("held");
     }
     canvas.addEventListener("pointerup", release);
