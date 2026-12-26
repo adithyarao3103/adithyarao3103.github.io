@@ -1,3 +1,5 @@
+---
+---
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,9 +8,7 @@
     <title>AdS/CFT, in plain words · Adithya A Rao</title>
     <meta name="description" content="A plain-language, illustrated explanation of AdS/CFT, or holography: how a world without gravity can be the same as a curved world with gravity and one extra dimension.">
     <meta name="author" content="Adithya A Rao">
-    <meta property="og:title" content="AdS/CFT, in plain words">
-    <meta property="og:description" content="How a world without gravity can be the same as a curved world with gravity and one extra dimension: an illustrated explanation of holography.">
-    <meta property="og:url" content="https://adithyarao3103.github.io/ads-cft/">
+    {% include share.html title="AdS/CFT, in plain words" description="How a world without gravity can be the same as a curved world with gravity and one extra dimension: an illustrated explanation of holography." image="ads-cft" %}
     <!-- Icon: a Witten diagram in the AdS disk that spells A -->
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
@@ -127,10 +127,17 @@
             </div>
         </section>
 
+        <section class="explainer-more">
+            <h2>Why this matters</h2>
+            <p>Quantum gravity is hard to study directly. AdS/CFT offers a way round: ask the question on the boundary, where there is no gravity, and translate the answer.</p>
+            <p>Our own universe is not shaped like the inside of this disk, so this is not a theory of the world we live in. But it is one of the few places where gravity and quantum physics are known to fit together, and where we can calculate how.</p>
+            <p>That makes it a laboratory for a much bigger question. <a href="/quantum-gravity/">Read the bigger story: quantum gravity, in plain words →</a></p>
+        </section>
+
     </main>
 
     <footer>
-        <p>This is one part of a bigger story: <a href="/quantum-gravity/">quantum gravity, in plain words</a>.</p>
+        <p>For the technical version, see all my <a href="/#works">papers</a>.</p>
     </footer>
 
 </div>
@@ -139,5 +146,6 @@
 <script src="/js/hyperbolic.js"></script>
 <script src="/js/story-field.js"></script>
 <script src="/js/story.js"></script>
+<script src="/js/story-progress.js"></script>
 </body>
 </html>

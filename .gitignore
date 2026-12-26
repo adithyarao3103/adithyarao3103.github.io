@@ -5,3 +5,9 @@ test2.html
 obsolete/
 .vscode/
 playground/
+
+# Original travel photos are never published: they are large and can hold the place they were taken.
+# The site uses the small copies in travel/photos/, made by _travel-photos/UPDATE.bat.
+/_travel-photos/*/
+/travel/photos/**/*.*
+!/travel/photos/**/*.webp

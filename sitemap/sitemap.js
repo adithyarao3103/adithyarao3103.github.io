@@ -2,8 +2,17 @@ const siteMap = {
     'home': {
         url: '/',
     },
+    'quantum-gravity': {
+        url: '/quantum-gravity/'
+    },
+    'ads-cft': {
+        url: '/ads-cft/'
+    },
     'now': {
         url: '/now/'
+    },
+    'blog': {
+        url: '/blog/'
     },
     'interactive': {
         url: '/interactive/',
@@ -82,6 +91,7 @@ function generateSitemap(siteMap) {
 
     function formatName(name) {
         // Convert names like 'monte-carlo' to 'Monte Carlo', but keep extensions lowercase.
+        if (name === 'ads-cft') return 'AdS/CFT';
         return name
             .replace(/-/g, ' ')
             .replace(/\b\w/g, char => char.toUpperCase())

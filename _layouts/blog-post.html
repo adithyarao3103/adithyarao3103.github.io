@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+{% comment %}
+  The template for every blog post. A post is a folder with an index.html that starts like this:
+
+    ---
+    layout: blog-post
+    title: Monte Carlo Simulations            the heading of the post
+    list_title: Monte Carlo for the 2D Ising  optional: a longer title for the list at /blog
+    date: 2025-01-05                          year-month-day
+    tags: [Simulations, Interactive]
+    summary: One or two sentences for the list at /blog.
+    image: thumb.svg                          optional: a small square picture for the list
+                                              (for shared links, add /assets/share/<folder name>.png, 1200 x 630)
+    style: main.css                           optional: the post's own styles
+    library: https://...                      optional: a script the post's own script needs, such as Plotly
+    script: main.js                           optional: the post's own script
+    ---
+
+  and goes on with the text, as plain HTML: <p>, <h2>, <ol>, <figure>. Maths goes in $...$ or $$...$$.
+  The post then appears at /blog by itself. For a simulation, copy the pieces "sandbox-note" and
+  "sandbox" from an existing post; their looks are in /css/post.css.
+{% endcomment %}
+<head>
+{% include head.html %}
+    <title>{{ page.title }} · Adithya A Rao</title>
+    <meta name="description" content="{{ page.summary | strip_html | escape }}">
+    {% assign folder = page.url | replace: "index.html", "" | split: "/" | last %}{% include share.html title=page.title description=page.summary image=folder %}
+    <link rel="stylesheet" href="/css/post.css">
+    {% if page.style %}<link rel="stylesheet" href="{{ page.style }}">{% endif %}
+    <!-- KaTeX for the maths, pinned to one version -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css">
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/contrib/auto-render.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            renderMathInElement(document.querySelector("main"), {
+                delimiters: [
+                    { left: "$$", right: "$$", display: true },
+                    { left: "$", right: "$", display: false },
+                    { left: "\\(", right: "\\)", display: false }
+                ]
+            });
+        });
+    </script>
+</head>
+
+<body class="sub-page post-page">
+<div class="page">
+
+    <header class="sub-header">
+        <p class="back"><a href="/blog">← Blog</a></p>
+        <h1>{{ page.title }}</h1>
+        <p class="post-meta"><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%-d %B %Y" }}</time>{% for tag in page.tags %} · {{ tag }}{% endfor %}</p>
+    </header>
+
+    <main>
+{{ content }}
+    </main>
+
+    {% assign others = site.pages | where: "layout", "blog-post" | where_exp: "p", "p.url != page.url" | sort: "date" | reverse %}
+    {% if others.size > 0 %}
+    <nav class="more-posts" aria-label="Other posts">
+        <h2>Other posts</h2>
+        <ul>
+            {% for post in others limit: 3 %}
+            <li><a href="{{ post.url }}">{% if post.image %}<img src="{{ post.url }}{{ post.image }}" alt="">{% endif %}<span>{{ post.title }}</span></a></li>
+            {% endfor %}
+        </ul>
+    </nav>
+    {% endif %}
+
+{% include footer.html %}
+
+</div>
+{% if page.library %}<script src="{{ page.library }}"></script>{% endif %}
+{% if page.script %}<script src="{{ page.script }}"></script>{% endif %}
+</body>
+</html>

@@ -1,47 +1,33 @@
-/* Blog posts with a live simulation (the pages under /interactive/).
-   Loaded after site.css: the same paper, ink and type, plus the pieces these posts share,
-   a short note on using the sandbox, the sandbox itself, its buttons and the grid board. */
+/* Blog posts: everything that uses the template _layouts/blog-post.html. Loaded after site.css.
+   Text runs in the site's reading column; the note and the sandbox are wider, so a simulation and its
+   controls fit on one screen. */
 
-.post-page main { max-width: 44rem; }
-.post-page main h2 { margin-top: 2.8rem; }
-.post-page main h3 { font-size: var(--fs-body); font-weight: 600; margin: 2rem 0 0.6rem; }
-.post-page main li { margin-bottom: 0.5rem; }
-.post-page main figure { margin: 1.6rem 0; text-align: center; }
+.post-page .page { max-width: 62rem; }
+.post-page main { max-width: none; }
+.post-page main > * { max-width: var(--text-width); }
+.post-page .sub-header h1 { font-size: 2.3rem; line-height: 1.12; }
+.post-page .post-meta { margin: 0.7rem 0 2.2rem; }
+.post-page main > p:first-of-type { font-size: 1.1rem; line-height: 1.6; } /* the opening */
+.post-page main h2 { margin: 3.2rem 0 1rem; font-size: var(--fs-section); }
+.post-page main h3 { font-size: var(--fs-title); font-weight: 600; margin: 2.2rem 0 0.7rem; }
+.post-page main ol, .post-page main ul { padding-left: 1.4rem; margin: 0 0 1.2rem; }
+.post-page main li { margin-bottom: 0.6rem; }
+.post-page main li::marker { color: var(--accent); font-family: var(--mono); font-size: var(--fs-small); }
+.post-page main figure { margin: 1.8rem 0; text-align: center; }
 .post-page main figure img { max-width: 100%; height: auto; mix-blend-mode: multiply; }
-.post-page .katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.2rem 0; }
+.post-page .katex-display { margin: 1.1em 0; overflow-x: auto; overflow-y: hidden; padding: 0.2rem 0; }
 
-/* How to use the sandbox: a quiet note with a rule down its left side. */
-.sandbox-note {
-    margin: 1.8rem 0;
-    padding-left: 1rem;
-    border-left: 2px solid var(--rule);
-    font-size: var(--fs-small);
-    color: var(--muted);
-}
+/* How to use the sandbox: small type in two columns, so it does not push the sandbox off the screen. */
+.post-page main > .sandbox-note { max-width: none; margin: 2.6rem 0 1.6rem; columns: 2; column-gap: 3rem; font-size: var(--fs-small); line-height: 1.6; color: var(--muted); }
 .sandbox-note p { margin: 0 0 0.7rem; }
-.sandbox-note p:last-child { margin-bottom: 0; }
 
-/* The sandbox: ruled off above and below, board on the left and a second panel on the right. */
-.sandbox {
-    margin: 2.4rem 0;
-    padding: 1.4rem 0 1.6rem;
-    border-top: 1px solid var(--ink);
-    border-bottom: 1px solid var(--rule);
-}
-.sandbox > h2 {
-    margin: 0 0 1.2rem;
-    padding: 0;
-    border: 0;
-    font-family: var(--mono);
-    font-size: var(--fs-small);
-    font-weight: 400;
-    color: var(--accent);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-}
-.sandbox-cont { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.6rem; align-items: start; }
-.sandbox-cont.single { grid-template-columns: minmax(0, 1fr); max-width: 26rem; }
-.sandbox h3 { font-size: var(--fs-small); font-weight: 600; margin: 1.2rem 0 0.5rem; }
+/* The sandbox: a sheet of lighter paper, with the board on the left and a second panel on the right. */
+.post-page main > .sandbox { max-width: none; margin: 0 0 3.4rem; padding: 2rem; background: #fcfaf4; border: 1px solid var(--rule); }
+.post-page .sandbox > h2 { margin: 0 0 1.4rem; font-size: 1.3rem; }
+.sandbox-cont { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2.4rem; align-items: start; }
+.sandbox-cont.single { grid-template-columns: minmax(0, 1fr); max-width: 36rem; margin: 0 auto; }
+.post-page .sandbox h3 { font-size: var(--fs-small); font-weight: 600; margin: 0 0 0.7rem; }
+#sb-left h3 { margin-top: 1.4rem; }
 
 /* The board: a square grid of cells, n by n, with thin gaps for grid lines. */
 :root { --x: 8; }
@@ -58,47 +44,42 @@
 .board > .tile { aspect-ratio: 1; background: var(--ink); cursor: cell; }
 
 /* Read-outs under the board (iteration count, magnetisation, generation). */
-.readout {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.3rem 1.6rem;
-    margin: 0.7rem 0 0;
-    font-family: var(--mono);
-    font-size: var(--fs-small);
-}
+.readout { display: flex; flex-wrap: wrap; gap: 0.3rem 1.8rem; margin: 0.9rem 0 0; font-family: var(--mono); font-size: var(--fs-small); color: var(--muted); }
 
-/* Controls: rows of plain outlined buttons in the typewriter face. */
-.controls { display: flex; flex-direction: column; gap: 0.6rem; margin-top: 1rem; }
+/* Controls. The one that starts things (class "primary") is filled; the rest are quiet. */
+.controls { display: flex; flex-direction: column-reverse; gap: 0.7rem; margin-top: 1.1rem; }
 .controls > div, .control-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.control-row { margin-top: 0.9rem; font-size: var(--fs-small); }
+.control-row label { margin-right: 1rem; }
 .sandbox label { font-size: var(--fs-small); }
-.sandbox button {
-    font-family: var(--mono);
-    font-size: var(--fs-small);
-    color: var(--ink);
-    background: transparent;
-    border: 1px solid var(--ink);
-    border-radius: 0;
-    padding: 0.25rem 0.75rem;
-    cursor: pointer;
-    transition: background 0.15s ease, color 0.15s ease;
-}
-.sandbox button:hover { background: var(--ink); color: var(--paper); }
+.sandbox button { font: inherit; font-size: var(--fs-small); line-height: 1.4; color: var(--ink); background: transparent; border: 1px solid var(--rule); border-radius: 0; padding: 0.35rem 0.85rem; cursor: pointer; transition: border-color 0.15s ease, background 0.15s ease; }
+.sandbox button:hover { border-color: var(--ink); }
+.sandbox button.primary { order: -1; min-width: 5rem; color: var(--paper); background: var(--ink); border-color: var(--ink); }
+.sandbox button.primary:hover { background: var(--accent); border-color: var(--accent); }
 .sandbox button:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
-.sandbox input[type="number"] {
-    width: 3.5rem;
-    font: inherit;
-    font-family: var(--mono);
-    font-size: var(--fs-small);
-    color: var(--ink);
-    background: transparent;
-    border: 0;
-    border-bottom: 1px solid var(--rule);
-    padding: 0.15rem 0;
-}
+.sandbox input[type="number"] { width: 3.2rem; font: inherit; font-family: var(--mono); font-size: var(--fs-small); color: var(--ink); background: transparent; border: 0; border-bottom: 1px solid var(--ink); border-radius: 0; padding: 0.15rem 0; margin-right: 0.5rem; }
 .sandbox input[type="number"]:focus { outline: none; border-bottom-color: var(--accent); }
-.sandbox input[type="range"] { accent-color: var(--accent); width: 9rem; }
+.sandbox input[type="range"] { accent-color: var(--accent); flex: 1; min-width: 6rem; max-width: 14rem; }
 .sandbox input[type="checkbox"] { accent-color: var(--accent); }
 
+/* Pictures in a row, each with its name. */
+.patterns { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1.4rem 1.7rem; margin: 0 0 1.8rem; }
+.post-page main .patterns figure { margin: 0; }
+.patterns figure a { display: inline-block; }
+.patterns figcaption { max-width: 7rem; margin: 0.4rem auto 0; font-size: var(--fs-small); line-height: 1.35; color: var(--muted); }
+
+/* The way on to other posts */
+.more-posts { max-width: var(--text-width); margin: 4.5rem 0 3rem; padding-top: 1.4rem; border-top: 1px solid var(--rule); }
+.post-page .more-posts h2 { margin: 0 0 1.2rem; font-size: var(--fs-body); font-style: italic; color: var(--muted); }
+.more-posts ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.8rem; margin: 0; padding: 0; list-style: none; }
+.more-posts a { display: block; text-decoration: none; line-height: 1.35; }
+.more-posts img { display: block; width: 100%; max-width: 8rem; aspect-ratio: 1; margin-bottom: 0.7rem; }
+
 @media (max-width: 760px) {
-    .sandbox-cont { grid-template-columns: minmax(0, 1fr); }
+    .post-page .sub-header h1 { font-size: 2.1rem; }
+    .post-page main > p:first-of-type { font-size: 1.08rem; }
+    .post-page main > .sandbox-note { columns: 1; }
+    .post-page main > .sandbox { margin-inline: -0.8rem; padding: 1.1rem 0.8rem; }
+    .sandbox-cont { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; }
+    .more-posts ul { gap: 1rem; font-size: var(--fs-small); }
 }

@@ -1,3 +1,5 @@
+---
+---
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,10 +9,7 @@
     <meta name="description" content="Adithya A Rao, PhD student in theoretical high-energy physics at IISER Pune. Research on quantum gravity, holography, conformal field theory and scattering amplitudes.">
     <meta name="author" content="Adithya A Rao">
     <meta name="google-site-verification" content="b6_XlHeUt0M_hbe1HV9_4YrLuxnkNabDEL1DXS5PuQA">
-    <meta property="og:title" content="Adithya A Rao">
-    <meta property="og:description" content="PhD student in theoretical high-energy physics at IISER Pune.">
-    <meta property="og:url" content="https://adithyarao3103.github.io">
-    <meta property="og:image" content="https://adithyarao3103.github.io/assets/photo-mob.webp">
+    {% include share.html title="Adithya A Rao" description="PhD student in theoretical high-energy physics at IISER Pune." image="home" %}
     <!-- Icon: a Witten diagram in the AdS disk that spells A -->
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
@@ -79,51 +78,62 @@
     <main>
 
         <section id="works">
-            <h2><span class="sec">§1</span>Papers</h2>
+            <h2>Papers</h2>
+
+            <h3>Correlators, twistors and Grassmannians</h3>
 
             <div class="paper">
+                <span class="year">2026</span>
                 <p class="paper-title"><a href="https://arxiv.org/abs/2608.18210">\(\mathbb{R}\)eal Ambitwistors and Massive Twistors for CFT\({}_{\mathbf{4}}\)</a></p>
                 <p class="paper-authors">A. Bala, S. Jain, D. Mazumdar, <b>A. A. Rao</b></p>
-                <p class="paper-meta"><span class="mono">arXiv:2608.18210</span> · 2026 · <a href="https://www.alphaxiv.org/abs/2608.18210">alphaXiv summary</a></p>
-                <details>
-                    <summary>Abstract</summary>
-                    <p>We develop a real twistor-space formulation of four-dimensional CFT Wightman correlators. We write the conformal generators and little-group constraints in ambitwistor space. The quadric condition \(Z\cdot W = 0\) arises naturally from the little-group constraints. We then solve for both the parity-even and parity-odd correlators in the ambitwistor variables. We further establish the connection between the ambitwistor correlators and the ones in the helicity-basis Grassmannian via a half-Fourier transform, and also develop the Penrose transform to recover the corresponding position-space correlators. We notice that for correlators with multiple tensor structures, the Penrose transform yields the full space of conformally invariant structures, but regularizing the associated Schwinger integrals selects the physical correlator. Finally, starting from the covariant Grassmannian formulation, we construct massive twistors that make the little-group symmetries manifest and develop their Penrose transform, which again reproduces the correct position-space correlators.</p>
-                </details>
+                <div class="paper-links">
+                    <a class="mono" href="https://arxiv.org/abs/2608.18210">arXiv:2608.18210</a>
+                    <a href="https://www.alphaxiv.org/abs/2608.18210">alphaXiv summary</a>
+                    <button type="button" class="abstract-button" aria-expanded="false" aria-controls="abstract-1">Abstract</button>
+                    <p class="abstract" id="abstract-1" hidden>We develop a real twistor-space formulation of four-dimensional CFT Wightman correlators. We write the conformal generators and little-group constraints in ambitwistor space. The quadric condition \(Z\cdot W = 0\) arises naturally from the little-group constraints. We then solve for both the parity-even and parity-odd correlators in the ambitwistor variables. We further establish the connection between the ambitwistor correlators and the ones in the helicity-basis Grassmannian via a half-Fourier transform, and also develop the Penrose transform to recover the corresponding position-space correlators. We notice that for correlators with multiple tensor structures, the Penrose transform yields the full space of conformally invariant structures, but regularizing the associated Schwinger integrals selects the physical correlator. Finally, starting from the covariant Grassmannian formulation, we construct massive twistors that make the little-group symmetries manifest and develop their Penrose transform, which again reproduces the correct position-space correlators.</p>
+                </div>
             </div>
 
             <div class="paper">
+                <span class="year">2026</span>
                 <p class="paper-title"><a href="https://arxiv.org/abs/2604.07503">Super-Grassmannians for \(\boldsymbol{\mathcal{N}=2}\) to \(\mathbf{4}\) SCFT\({}_{\mathbf{3}}\): From AdS\({}_{\mathbf{4}}\) Correlators to \(\boldsymbol{\mathcal{N}=4}\) SYM Scattering Amplitudes</a></p>
                 <p class="paper-authors">A. Bala, S. Jain, K. S. Dhruva, <b>A. A. Rao</b></p>
-                <p class="paper-meta"><span class="mono">arXiv:2604.07503</span> · 2026 · <a href="https://www.alphaxiv.org/overview/2604.07503">alphaXiv summary</a></p>
-                <details>
-                    <summary>Abstract</summary>
-                    <p>We construct a Super-Grassmannian framework for \(n\)-point functions in \(\mathcal{N} = 2\)–\(4\) SCFT\({}_{3}\), where superconformal and \(R\)-symmetry constraints are manifest through operator-valued delta functions. We test the formalism in \(\mathcal{N} = 2\) and \(\mathcal{N} = 4\) AdS\({}_{4}\) super Yang–Mills theories, reproducing known correlators and constructing \(\mathcal{N} = 4\) super-operators in two distinct ways. One yields a multiplet containing spins up to two, while the other is CPT self-conjugate and mirrors the \(\mathcal{N} = 4\) SYM superfield structure. The latter connects directly to flat-space \(\mathcal{N} = 4\) SYM amplitudes, revealing an enhancement of the \(R\)-symmetry from \(\mathrm{SO}(\mathcal{N})\) to \(\mathrm{SU}(\mathcal{N})\) in the flat-space limit.</p>
-                </details>
+                <div class="paper-links">
+                    <a class="mono" href="https://arxiv.org/abs/2604.07503">arXiv:2604.07503</a>
+                    <a href="https://www.alphaxiv.org/overview/2604.07503">alphaXiv summary</a>
+                    <button type="button" class="abstract-button" aria-expanded="false" aria-controls="abstract-2">Abstract</button>
+                    <p class="abstract" id="abstract-2" hidden>We construct a Super-Grassmannian framework for \(n\)-point functions in \(\mathcal{N} = 2\)–\(4\) SCFT\({}_{3}\), where superconformal and \(R\)-symmetry constraints are manifest through operator-valued delta functions. We test the formalism in \(\mathcal{N} = 2\) and \(\mathcal{N} = 4\) AdS\({}_{4}\) super Yang–Mills theories, reproducing known correlators and constructing \(\mathcal{N} = 4\) super-operators in two distinct ways. One yields a multiplet containing spins up to two, while the other is CPT self-conjugate and mirrors the \(\mathcal{N} = 4\) SYM superfield structure. The latter connects directly to flat-space \(\mathcal{N} = 4\) SYM amplitudes, revealing an enhancement of the \(R\)-symmetry from \(\mathrm{SO}(\mathcal{N})\) to \(\mathrm{SU}(\mathcal{N})\) in the flat-space limit.</p>
+                </div>
             </div>
 
             <div class="paper">
+                <span class="year">2026</span>
                 <p class="paper-title"><a href="https://arxiv.org/abs/2604.07446">The \(\boldsymbol{\mathcal{N}=1}\) Super-Grassmannian for CFT\({}_{\mathbf{3}}\) and a Foray on AdS and Cosmological Correlators</a></p>
                 <p class="paper-authors">A. Bala, S. Jain, K. S. Dhruva, <b>A. A. Rao</b></p>
-                <p class="paper-meta"><span class="mono">arXiv:2604.07446</span> · 2026 · <a href="https://www.alphaxiv.org/overview/2604.07446">alphaXiv summary</a></p>
-                <details>
-                    <summary>Abstract</summary>
-                    <p>We construct a Super-Grassmannian integral representation for \(n\)-point functions in \(\mathcal{N} = 1\) SCFT\({}_{3}\), where conformal and superconformal symmetries are manifest through operator-valued delta functions. The formalism relates all component correlators to a single component and enables the construction of (A)dS\({}_{4}\) correlators with contact contributions from purely exchange correlators. As an example, we derive the (A)dS\({}_{4}\) Yang–Mills gluon four-point function from its gluino counterpart and establish a flat-space limit in superspace that agrees with known results.</p>
-                </details>
+                <div class="paper-links">
+                    <a class="mono" href="https://arxiv.org/abs/2604.07446">arXiv:2604.07446</a>
+                    <a href="https://www.alphaxiv.org/overview/2604.07446">alphaXiv summary</a>
+                    <button type="button" class="abstract-button" aria-expanded="false" aria-controls="abstract-3">Abstract</button>
+                    <p class="abstract" id="abstract-3" hidden>We construct a Super-Grassmannian integral representation for \(n\)-point functions in \(\mathcal{N} = 1\) SCFT\({}_{3}\), where conformal and superconformal symmetries are manifest through operator-valued delta functions. The formalism relates all component correlators to a single component and enables the construction of (A)dS\({}_{4}\) correlators with contact contributions from purely exchange correlators. As an example, we derive the (A)dS\({}_{4}\) Yang–Mills gluon four-point function from its gluino counterpart and establish a flat-space limit in superspace that agrees with known results.</p>
+                </div>
             </div>
 
+            <h3>Cosmology</h3>
             <div class="paper">
+                <span class="year">2023</span>
                 <p class="paper-title"><a href="https://arxiv.org/abs/2305.00277">Interacting Tachyonic Scalar Field II</a></p>
                 <p class="paper-authors">V. K. Ojha, <b>A. A. Rao</b>, S. D. Pathak</p>
-                <p class="paper-meta"><span class="mono">arXiv:2305.00277</span> · 2023 · <a href="https://www.alphaxiv.org/overview/2305.00277">alphaXiv summary</a></p>
-                <details>
-                    <summary>Abstract</summary>
-                    <p>We investigate a homogeneous interacting tachyonic scalar field as a dynamical dark energy candidate capable of driving the observed accelerated expansion of the Universe. Considering interactions proportional to either the matter or tachyonic-field energy density and the Hubble parameter, we study the expansion history, age of the Universe, and the evolution of the corresponding energy densities in a spatially flat (\(k = 0\)) cosmology. We find that the interaction coupling is bounded above by unity, independent of whether the interaction is sourced by matter or tachyonic-field energy density.</p>
-                </details>
+                <div class="paper-links">
+                    <a class="mono" href="https://arxiv.org/abs/2305.00277">arXiv:2305.00277</a>
+                    <a href="https://www.alphaxiv.org/overview/2305.00277">alphaXiv summary</a>
+                    <button type="button" class="abstract-button" aria-expanded="false" aria-controls="abstract-4">Abstract</button>
+                    <p class="abstract" id="abstract-4" hidden>We investigate a homogeneous interacting tachyonic scalar field as a dynamical dark energy candidate capable of driving the observed accelerated expansion of the Universe. Considering interactions proportional to either the matter or tachyonic-field energy density and the Hubble parameter, we study the expansion history, age of the Universe, and the evolution of the corresponding energy densities in a spatially flat (\(k = 0\)) cosmology. We find that the interaction coupling is bounded above by unity, independent of whether the interaction is sourced by matter or tachyonic-field energy density.</p>
+                </div>
             </div>
         </section>
 
         <section id="honors">
-            <h2><span class="sec">§2</span>Honours</h2>
+            <h2>Honours</h2>
             <ul class="dated">
                 <li><span class="year">2025</span><span>CSIR Junior Research Fellowship (All India Rank 116)</span></li>
                 <li><span class="year">2025</span><span>GATE Physics, All India Rank 64</span></li>
@@ -137,7 +147,7 @@
         </section>
 
         <section id="other">
-            <h2><span class="sec">§3</span>Talks and writing</h2>
+            <h2>Talks and writing</h2>
             <div class="entry">
                 <div class="entry-title"><a href="/files/The%20particle%20problem.pptx">The particle problem</a></div>
                 <div class="entry-meta">Science Sabha series, Physics Club, NIT Surat, February 2023 (slides)</div>
@@ -147,13 +157,13 @@
                 <div class="entry-meta">Quanta seminar series, Department of Physics, NIT Surat, August 2022 (slides)</div>
             </div>
             <div class="entry">
-                <div class="entry-title"><a href="https://thehavok.com/author/raoadithya/">Popular-science articles</a></div>
+                <div class="entry-title">Popular-science articles</div>
                 <div class="entry-meta">Written for <i>The Havok</i>, aimed at making physics accessible</div>
             </div>
         </section>
 
         <section id="notes">
-            <h2><span class="sec">§4</span>Lecture notes</h2>
+            <h2>Lecture notes</h2>
             <div class="entry">
                 <div class="entry-title">Quantum Field Theory I</div>
                 <div class="entry-meta">
@@ -172,19 +182,26 @@
             </div>
         </section>
 
+        <section id="more">
+            <h2>Elsewhere on this site</h2>
+            <ul class="places">
+                <li><a href="/quantum-gravity/">Quantum gravity, in plain words</a><span>An illustrated story, for people who are not physicists</span></li>
+                <li><a href="/ads-cft/">AdS/CFT, in plain words</a><span>How a world without gravity can describe one with it</span></li>
+                <li><a href="/blog">Blog</a><span>Simulations you can play with</span></li>
+                <li><a href="/art">Sketches</a><span>Pen drawings, mostly of temple carvings</span></li>
+                <li><a href="/travel">Travels</a><span>Places I have been, on a globe</span></li>
+                <li><a href="/now">Now</a><span>What I am doing and reading</span></li>
+            </ul>
+        </section>
+
     </main>
 
     <footer>
         <p>
-            Elsewhere on this site:
-            <a href="/now">now</a> ·
-            <a href="/blog">blog</a> ·
-            <a href="/art">sketches</a> ·
-            <a href="/travel">travel map</a>.
             I also made the website of the <a href="https://physicsclubsvnit.github.io">Physics Club, NIT Surat</a>.
         </p>
         <p id="scene-note"></p> <!-- what the background shows; filled in by js/header/pick.js -->
-        <p>Last updated December 2026.</p>
+        <p>Last updated {{ site.time | date: "%B %Y" }}.</p>
     </footer>
 
 </div>
