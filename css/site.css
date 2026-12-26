@@ -22,7 +22,7 @@
     /* The only text sizes on the site; every page uses these. */
     --fs-name: 2.3rem;   /* your name, page titles */
     --fs-section: 1.4rem; /* every heading inside a page */
-    --fs-title: 1.06rem; /* names of things in a list: papers, talks, places */
+    --fs-title: 1.06rem; /* names of things in a list: papers, notes, places */
     --fs-body: 1rem;     /* running text */
     --fs-small: 0.87rem; /* links, dates, summaries, captions, footer */
     --fs-tiny: 0.8rem;  /* labels inside diagrams */
@@ -114,6 +114,8 @@ h1 {
 
 .role { margin: 1.2rem 0 0.4rem; font-size: var(--fs-body); }
 
+.office { margin: 0 0 0.4rem; font-size: var(--fs-small); color: var(--muted); }
+
 .links {
     font-family: var(--mono);
     font-size: var(--fs-small);
@@ -126,26 +128,7 @@ h1 {
 /* ---------- Reading column and side notes ---------- */
 
 main > section { max-width: var(--text-width); }
-main > section.story { max-width: none; }
-.explainer-more { margin-top: 3rem; }
-
-/* The line of steps beside a story (js/story-progress.js) */
-.story-progress { position: fixed; z-index: 2; top: 50%; left: max(1rem, calc((100vw - 62rem) / 2 - 2.6rem)); transform: translateY(-50%); display: none; flex-direction: column; opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0.3s; }
-.story-progress.shown { opacity: 1; visibility: visible; }
-.story-progress button { width: 1.6rem; height: 2rem; padding: 0; border: 0; background: none; cursor: pointer; }
-.story-progress button::before { content: ""; display: block; width: 2px; height: 100%; margin-left: 0.7rem; background: var(--rule); transition: background 0.2s ease, width 0.2s ease; }
-.story-progress button.passed::before { background: var(--muted); }
-.story-progress button:hover::before { background: var(--ink); }
-.story-progress button[aria-current]::before { width: 4px; background: var(--accent); }
-@media (min-width: 1150px) { .story-progress { display: flex; } }
-.explainer-more ul { padding-left: 1.2rem; margin: 0 0 1rem; }
-.explainer-more li { margin-bottom: 0.4rem; }
-
 section { margin-bottom: 3.8rem; }
-
-/* The pointer from the Research section to the plain-language explainer. */
-.intro .plain-link { font-size: var(--fs-small); color: var(--muted); margin-top: 1rem; }
-.plain-link a { color: var(--ink); }
 
 h2 {
     font-size: var(--fs-section);
@@ -162,7 +145,7 @@ p { margin: 0 0 1rem; hyphens: auto; }
 #works h3 { margin: 2.6rem 0 0.9rem; font-size: var(--fs-body); font-weight: normal; font-style: italic; color: var(--muted); }
 #works h2 + h3 { margin-top: 0; }
 
-/* Papers, honours and talks share one grid: the year in a narrow column, everything else beside it. */
+/* Papers, conferences and honours share one grid: the year in a narrow column, everything else beside it. */
 .paper { display: grid; grid-template-columns: 3.6rem minmax(0, 1fr); margin-bottom: 1.5rem; padding-top: 1.1rem; border-top: 1px solid var(--rule); }
 .paper > * { grid-column: 2; }
 .paper > .year { grid-column: 1; grid-row: 1; }
@@ -199,26 +182,16 @@ details p { margin: 0.5rem 0 0; color: var(--ink); }
 /* ---------- Lists ---------- */
 
 .dated { list-style: none; padding: 1.1rem 0 0; margin: 0; border-top: 1px solid var(--rule); }
-.dated li { display: grid; grid-template-columns: 3.6rem minmax(0, 1fr); margin-bottom: 0.55rem; line-height: 1.5; }
+.dated li { display: grid; grid-template-columns: 4.6rem minmax(0, 1fr); margin-bottom: 0.55rem; line-height: 1.5; }
 
 .entry { margin-bottom: 1.1rem; padding-top: 1.1rem; border-top: 1px solid var(--rule); }
-.entry-title { font-size: var(--fs-title); font-weight: 600; line-height: 1.35; }
-.entry-title a { text-decoration: none; }
-.entry-title a:hover { text-decoration: underline; text-decoration-color: var(--accent); }
+.entry-title { line-height: 1.35; } /* plain text size, so it stays below the section title */
 .entry-meta { margin-top: 0.2rem; color: var(--muted); font-size: var(--fs-small); }
 
 /* The page of files */
 .file-list { list-style: none; margin: 2rem 0 3rem; padding: 0; border-bottom: 1px solid var(--rule); }
 .file-list li { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.9rem 0; border-top: 1px solid var(--rule); }
 .file-list span { font-family: var(--mono); font-size: var(--fs-small); color: var(--muted); }
-
-/* The way to the rest of the site */
-.places { display: grid; grid-template-columns: 1fr 1fr; gap: 0 2rem; margin: 0; padding: 0; list-style: none; }
-.places li { padding: 1rem 0 1.1rem; border-top: 1px solid var(--rule); }
-.places a { font-size: var(--fs-title); font-weight: 600; text-decoration: none; }
-.places a:hover { text-decoration: underline; text-decoration-color: var(--accent); }
-.places span { display: block; margin-top: 0.15rem; font-size: var(--fs-small); color: var(--muted); line-height: 1.5; }
-@media (max-width: 560px) { .places { grid-template-columns: 1fr; } }
 
 /* ---------- Footer ---------- */
 
@@ -231,184 +204,10 @@ footer {
 }
 footer p { margin: 0 0 0.4rem; }
 
-/* ---------- Research story ---------- */
-/* Text steps on the left; one picture on the right that stays in view (sticky)
-   and changes with the step being read. On phones the picture sits on top. */
-
-.story-lead { max-width: var(--text-width); margin-bottom: 0; }
-/* Words in the text that name the red thing in the picture. */
-.in-red { color: var(--accent); }
-
-.story-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 21.5rem) minmax(0, 1fr);
-    column-gap: 3rem;
-}
-
-.story-figure {
-    grid-column: 2;
-    grid-row: 1;
-    align-self: start;
-    position: sticky;
-    top: 3vh;
-    height: 94vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-}
-
-#story-canvas {
-    display: block;
-    width: 100%;
-    max-width: 70vh;
-    aspect-ratio: 1;
-    margin: 0 auto;
-}
-
-/* One caption line under the picture; the one for the current step fades in. */
-.story-caption { position: relative; min-height: 2.6rem; margin-top: 0.5rem; }
-.story-caption p {
-    position: absolute;
-    inset: 0 0 auto 0;
-    margin: 0;
-    font-family: var(--mono);
-    font-size: var(--fs-tiny);
-    line-height: 1.5;
-    color: var(--muted);
-    text-align: center;
-    opacity: 0;
-    transition: opacity 0.35s ease;
-}
-.story-caption p.active { opacity: 1; }
-
-/* Step 6: each dictionary entry is a row "inside  ↔  on the edge".
-   Clicking a row shows it in the picture. */
-.dictionary-head { display: grid; grid-template-columns: 1fr 1.4rem 1.2fr; padding: 0 0.3rem 0.25rem; font-size: var(--fs-small); font-style: italic; color: var(--muted); }
-.dictionary-head span:last-child { grid-column: 3; }
-.dictionary { list-style: none; margin: 0 0 1.1rem; padding: 0; border-top: 1px solid var(--rule); }
-.dictionary li { border-bottom: 1px solid var(--rule); }
-.dictionary button {
-    display: grid;
-    grid-template-columns: 1fr 1.4rem 1.2fr;
-    align-items: baseline;
-    width: 100%;
-    font: inherit;
-    font-size: var(--fs-small);
-    text-align: left;
-    color: var(--ink);
-    background: transparent;
-    border: 0;
-    padding: 0.4rem 0.3rem;
-    cursor: pointer;
-    transition: color 0.2s ease, background-color 0.2s ease;
-}
-.dictionary button::before {
-    content: "↔";
-    grid-column: 2;
-    grid-row: 1;
-    color: var(--muted);
-    text-align: center;
-}
-.dictionary button span:first-child { grid-column: 1; grid-row: 1; }
-.dictionary button span:last-child { grid-column: 3; grid-row: 1; }
-.dictionary button:hover { color: var(--accent); }
-.dictionary button[aria-pressed="true"] { color: var(--accent); background: color-mix(in srgb, var(--accent) 7%, transparent); }
-
-/* A list the visitor picks from: a name with one line under it. */
-.choices { list-style: none; margin: 0 0 1.1rem; padding: 0; border-top: 1px solid var(--rule); }
-.choices li { border-bottom: 1px solid var(--rule); }
-.choices button { display: block; width: 100%; font: inherit; font-size: var(--fs-small); text-align: left; color: var(--ink); background: transparent; border: 0; padding: 0.5rem 0.4rem; cursor: pointer; transition: color 0.2s ease, background-color 0.2s ease; }
-.choices strong, .choices span { display: block; }
-.choices button:hover strong, .choices button[aria-pressed="true"] strong { color: var(--accent); }
-.choices button[aria-pressed="true"] { background: color-mix(in srgb, var(--accent) 7%, transparent); }
-
-.story-steps { grid-column: 1; grid-row: 1; }
-.story-nav { display: none; }
-
-.story-step {
-    min-height: 88vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    opacity: 0.3;
-    transition: opacity 0.4s ease;
-}
-.story-step.current { opacity: 1; }
-.story-step h3 { font-size: var(--fs-section); font-weight: normal; line-height: 1.2; margin: 0 0 1rem; text-wrap: balance; }
-.story-step p { font-size: var(--fs-body); }
-.step-num {
-    font-family: var(--mono);
-    font-size: var(--fs-tiny) !important;
-    letter-spacing: 0.06em;
-    color: var(--accent);
-    margin: 0 0 0.3rem;
-}
-
-
 /* ---------- Narrow screens ---------- */
 
 @media (max-width: 1100px) {
     .header { grid-template-columns: 1fr; row-gap: 2rem; }
-}
-
-@media (max-width: 800px) {
-    /* On phones the story is one block: the picture on top, one step below it.
-       Swipe sideways (or use the arrows) to move between steps. */
-    .story-grid { grid-template-columns: 1fr; }
-    .story-figure {
-        grid-column: 1;
-        grid-row: 1;
-        position: static;
-        height: auto;
-        padding: 0.5rem 0 0;
-    }
-    #story-canvas { max-width: 24rem; }
-    .step-num { display: none; }
-    .story-caption { min-height: 2.4rem; }
-    .story-steps {
-        grid-column: 1;
-        grid-row: 3;
-        display: flex;
-        align-items: flex-start;
-        overflow-x: auto;
-        scroll-snap-type: x mandatory;
-        scrollbar-width: none;
-        overscroll-behavior-x: contain;
-        overflow-y: hidden;
-        transition: height 0.3s ease;
-    }
-    .story-steps::-webkit-scrollbar { display: none; }
-    .story-step {
-        flex: 0 0 100%;
-        min-height: 0;
-        display: block;
-        scroll-snap-align: start;
-        opacity: 1;
-        padding-top: 0.6rem;
-    }
-    .story-nav {
-        grid-column: 1;
-        grid-row: 2;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 1.2rem;
-        margin-top: 0.6rem;
-        font-family: var(--mono);
-        font-size: var(--fs-tiny);
-        color: var(--muted);
-    }
-    .story-nav button {
-        font: inherit;
-        font-size: var(--fs-body);
-        color: var(--ink);
-        background: transparent;
-        border: 1px solid var(--rule);
-        width: 2.4rem;
-        height: 2.4rem;
-        cursor: pointer;
-    }
-    .story-nav button:disabled { opacity: 0.3; cursor: default; }
 }
 
 @media (max-width: 560px) {
@@ -419,12 +218,12 @@ footer p { margin: 0 0 0.4rem; }
     :root { --fs-name: 2.1rem; }
 }
 
-/* ---------- "What I work on, explained" page ---------- */
+/* ---------- The top of every other page ---------- */
 
 /* Header used by every page other than the homepage: a link back home, the title, one line under it. */
-.sub-header, .explainer-header { margin-bottom: 1rem; }
-.sub-header .back, .explainer-header .back { font-family: var(--mono); font-size: var(--fs-small); margin: 0 0 1.4rem; }
-.sub-header h1, .explainer-header h1 { margin: 0 0 0.4rem; white-space: normal; }
+.sub-header { margin-bottom: 1rem; }
+.sub-header .back { font-family: var(--mono); font-size: var(--fs-small); margin: 0 0 1.4rem; }
+.sub-header h1 { margin: 0 0 0.4rem; white-space: normal; }
 
 /* ---------- Homepage background: the D3-brane throat behind the header ---------- */
 
