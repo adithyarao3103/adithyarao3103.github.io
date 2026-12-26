@@ -155,6 +155,7 @@ p { margin: 0 0 1rem; hyphens: auto; }
 .paper-title a:hover { text-decoration: underline; text-decoration-color: var(--accent); }
 .paper-authors { margin: 0.25rem 0 0; font-size: var(--fs-small); }
 .paper-authors b { font-weight: 600; white-space: nowrap; }
+.paper-summary { margin: 0.45rem 0 0.35rem; font-size: var(--fs-small); line-height: 1.5; }
 .paper-links { display: flex; flex-wrap: wrap; gap: 0 1.4rem; margin-top: 0.25rem; font-size: var(--fs-small); color: var(--muted); }
 /* The button keeps its place; the abstract opens on a line of its own below. */
 .abstract-button { font: inherit; font-style: italic; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
