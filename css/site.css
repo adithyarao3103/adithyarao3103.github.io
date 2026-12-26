@@ -594,7 +594,4 @@ html:has(.viewer[open]) { overflow: hidden; }
 .travel-page .viewer { pointer-events: auto; }
 .travel-page .viewer-image img { cursor: pointer; }
 .viewer-nav[hidden] { display: none; }
-.also { margin: 1.2rem 0 0; font-size: var(--fs-small); color: var(--muted); }
-.also button { font: inherit; color: var(--ink); background: none; border: 0; padding: 0; cursor: pointer; }
-.also button:hover { color: var(--accent); }
 @media (max-width: 800px) { #globe { opacity: 0.6; pointer-events: none; } .place { opacity: 0.28; } .travel-page .sub-header, .travel-page main, .travel-page footer { max-width: none; } }
