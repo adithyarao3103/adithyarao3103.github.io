@@ -5,9 +5,8 @@
 .post-page .page { max-width: 62rem; }
 .post-page main { max-width: none; }
 .post-page main > * { max-width: var(--text-width); }
-.post-page .sub-header h1 { font-size: 2.3rem; line-height: 1.12; }
+.post-page .sub-header h1 { line-height: 1.12; }
 .post-page .post-meta { margin: 0.7rem 0 2.2rem; }
-.post-page main > p:first-of-type { font-size: 1.1rem; line-height: 1.6; } /* the opening */
 .post-page main h2 { margin: 3.2rem 0 1rem; font-size: var(--fs-section); }
 .post-page main h3 { font-size: var(--fs-title); font-weight: 600; margin: 2.2rem 0 0.7rem; }
 .post-page main ol, .post-page main ul { padding-left: 1.4rem; margin: 0 0 1.2rem; }
@@ -18,12 +17,12 @@
 .post-page .katex-display { margin: 1.1em 0; overflow-x: auto; overflow-y: hidden; padding: 0.2rem 0; }
 
 /* How to use the sandbox: small type in two columns, so it does not push the sandbox off the screen. */
-.post-page main > .sandbox-note { max-width: none; margin: 2.6rem 0 1.6rem; columns: 2; column-gap: 3rem; font-size: var(--fs-small); line-height: 1.6; color: var(--muted); }
+.post-page main > .sandbox-note { max-width: none; margin: 2.6rem 0 1.6rem; columns: 2; column-gap: 3rem; line-height: 1.6; color: var(--muted); }
 .sandbox-note p { margin: 0 0 0.7rem; }
 
 /* The sandbox: a sheet of lighter paper, with the board on the left and a second panel on the right. */
 .post-page main > .sandbox { max-width: none; margin: 0 0 3.4rem; padding: 2rem; background: #fcfaf4; border: 1px solid var(--rule); }
-.post-page .sandbox > h2 { margin: 0 0 1.4rem; font-size: 1.3rem; }
+.post-page .sandbox > h2 { margin: 0 0 1.4rem; font-size: var(--fs-section); }
 .sandbox-cont { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2.4rem; align-items: start; }
 .sandbox-cont.single { grid-template-columns: minmax(0, 1fr); max-width: 36rem; margin: 0 auto; }
 .post-page .sandbox h3 { font-size: var(--fs-small); font-weight: 600; margin: 0 0 0.7rem; }
@@ -76,8 +75,6 @@
 .more-posts img { display: block; width: 100%; max-width: 8rem; aspect-ratio: 1; margin-bottom: 0.7rem; }
 
 @media (max-width: 760px) {
-    .post-page .sub-header h1 { font-size: 2.1rem; }
-    .post-page main > p:first-of-type { font-size: 1.08rem; }
     .post-page main > .sandbox-note { columns: 1; }
     .post-page main > .sandbox { margin-inline: -0.8rem; padding: 1.1rem 0.8rem; }
     .sandbox-cont { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; }

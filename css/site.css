@@ -19,13 +19,13 @@
     --gap: 3rem;
 
     /* The text sizes, in clear steps: page title, section, title of an item, text, details */
+    /* The only text sizes on the site; every page uses these. */
     --fs-name: 2.3rem;   /* your name, page titles */
-    --fs-section: 1.55rem; /* section headings */
-    --fs-head: 1.3rem;   /* small headings */
-    --fs-title: 1.06rem; /* titles of papers, talks, notes, posts */
+    --fs-section: 1.4rem; /* every heading inside a page */
+    --fs-title: 1.06rem; /* names of things in a list: papers, talks, places */
     --fs-body: 1rem;     /* running text */
-    --fs-small: 0.87rem; /* links, dates, arXiv numbers, abstracts, footer */
-    --fs-tiny: 0.8rem;  /* labels on the explainer page */
+    --fs-small: 0.87rem; /* links, dates, summaries, captions, footer */
+    --fs-tiny: 0.8rem;  /* labels inside diagrams */
 }
 
 
@@ -334,7 +334,7 @@ footer p { margin: 0 0 0.4rem; }
     transition: opacity 0.4s ease;
 }
 .story-step.current { opacity: 1; }
-.story-step h3 { font-size: 1.7rem; font-weight: normal; line-height: 1.2; margin: 0 0 1rem; text-wrap: balance; }
+.story-step h3 { font-size: var(--fs-section); font-weight: normal; line-height: 1.2; margin: 0 0 1rem; text-wrap: balance; }
 .story-step p { font-size: var(--fs-body); }
 .step-num {
     font-family: var(--mono);
@@ -364,7 +364,6 @@ footer p { margin: 0 0 0.4rem; }
     }
     #story-canvas { max-width: 24rem; }
     .step-num { display: none; }
-    .story-step h3 { font-size: 1.5rem; }
     .story-caption { min-height: 2.4rem; }
     .story-steps {
         grid-column: 1;
@@ -417,7 +416,7 @@ footer p { margin: 0 0 0.4rem; }
     .page { padding-top: 2.5rem; }
     .who { flex-direction: column; align-items: flex-start; gap: 1rem; }
     .photo { width: 10rem; height: 10rem; }
-    :root { --fs-name: 2.1rem; --fs-section: 1.5rem; }
+    :root { --fs-name: 2.1rem; }
 }
 
 /* ---------- "What I work on, explained" page ---------- */
@@ -469,14 +468,14 @@ body { position: relative; }
 .post-image { position: relative; align-self: start; }
 .post-image canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .post-image img { display: block; width: 100%; aspect-ratio: 1; }
-.blog-page .post h2 { margin: 0; font-size: 1.4rem; }
+.blog-page .post h2 { margin: 0; font-size: var(--fs-section); }
 .post h2 a { text-decoration: none; }
 .post h2 a:hover, .post:has(.post-image:hover) h2 a { color: var(--accent); }
 .post-meta { margin: 0.35rem 0 0.8rem; font-size: var(--fs-small); color: var(--muted); }
 .post-meta .tag { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 .post-meta .tag:hover { color: var(--accent); }
-.post .desc { margin: 0; font-size: 0.93rem; }
-@media (max-width: 560px) { .post { grid-template-columns: 5rem minmax(0, 1fr); gap: 1.2rem; } .blog-page .post h2 { font-size: 1.2rem; } }
+.post .desc { margin: 0; font-size: var(--fs-small); }
+@media (max-width: 560px) { .post { grid-template-columns: 5rem minmax(0, 1fr); gap: 1.2rem; } }
 
 /* ---------- Sketches ----------
    The drawings in art/Sketches/web/ are ink on pure white. "multiply" turns that white into the page
@@ -485,7 +484,6 @@ body { position: relative; }
 html:has(.plates-page), body.plates-page { overflow-x: clip; } /* the mandala runs off the right edge */
 .plates-page .page { max-width: 62rem; z-index: auto; }
 .plates-page .sub-header { max-width: none; min-height: clamp(22rem, 42vw, 32rem); margin: 0; padding-top: 5rem; }
-.plates-page .sub-header h1 { font-size: 3.4rem; }
 .plates-page .lead { max-width: 21rem; margin-top: 1rem; }
 .plate-open { display: block; padding: 0; border: 0; background: none; cursor: zoom-in; }
 .plate-open img { display: block; mix-blend-mode: multiply; }
@@ -526,14 +524,14 @@ html:has(.viewer[open]) { overflow: hidden; }
 .viewer-image.zoomed img { cursor: zoom-out; }
 .viewer-image.zoomed { touch-action: none; }
 .viewer-text { align-self: center; padding: 3rem 3rem 3rem 2.5rem; }
-.viewer-text h2 { border: 0; margin: 0 0 0.2rem; padding: 0; font-size: 1.6rem; font-weight: normal; line-height: 1.2; }
+.viewer-text h2 { border: 0; margin: 0 0 0.2rem; padding: 0; font-size: var(--fs-section); font-weight: normal; line-height: 1.2; }
 .viewer-text .plate-place { margin: 0 0 1.1rem; }
 .viewer-text .plate-place:empty { margin-bottom: 0.6rem; }
 .viewer-text p { font-size: var(--fs-small); line-height: 1.65; }
 .viewer-nav { display: flex; align-items: baseline; gap: 1.2rem; margin-top: 2rem; font-family: var(--mono); color: var(--muted); }
 .viewer-nav button, .viewer-close { padding: 0.3rem; border: 0; background: none; color: var(--ink); font: inherit; font-family: var(--mono); font-size: var(--fs-body); cursor: pointer; }
 .viewer-nav button:hover, .viewer-close:hover { color: var(--accent); }
-.viewer-close { position: absolute; z-index: 1; top: 1rem; right: 1.4rem; font-size: 1.6rem; line-height: 1; }
+.viewer-close { position: absolute; z-index: 1; top: 1rem; right: 1.4rem; font-size: var(--fs-section); line-height: 1; }
 
 @media (max-width: 760px) {
     .viewer[open] { display: block; overflow-y: auto; }
@@ -544,7 +542,6 @@ html:has(.viewer[open]) { overflow: hidden; }
 @media (max-width: 640px) {
     .plates-page .sub-header { min-height: 0; padding-top: 14.6rem; }
     .plates-page .sub-header .back { position: absolute; top: 2.5rem; }
-    .plates-page .sub-header h1 { font-size: 2.7rem; }
     .turning { width: 17rem; top: -3.5rem; right: -6rem; }
     .turning figcaption { right: 7.5rem; }
     /* Phones: two drawings side by side. */
@@ -557,7 +554,7 @@ html:has(.viewer[open]) { overflow: hidden; }
 .now-page main { max-width: 50rem; }
 .now-page .opening { max-width: var(--text-width); margin: 2rem 0 2.6rem; }
 .now-page main > section { max-width: none; display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: 0 2rem; margin: 0; padding: 1.6rem 0 2.2rem; border-top: 1px solid var(--rule); }
-.now-page main h2 { margin: 0; font-size: 1.3rem; line-height: 1.1; }
+.now-page main h2 { margin: 0; font-size: var(--fs-section); line-height: 1.1; }
 .now-page section > div > p:last-child { margin-bottom: 0; }
 .books { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.4rem; margin: 0.4rem 0 0; padding: 0; list-style: none; }
 .books img { display: block; width: 100%; aspect-ratio: 2 / 3; object-fit: cover; filter: grayscale(1) contrast(0.92); mix-blend-mode: multiply; transition: filter 0.3s ease; } /* quiet until pointed at */
@@ -586,13 +583,13 @@ html:has(.viewer[open]) { overflow: hidden; }
 .place { padding: 0.85rem 0 0.85rem 1.1rem; border-left: 1px solid var(--rule); cursor: pointer; opacity: 0.5; transition: opacity 0.3s ease, border-color 0.3s ease; }
 .place.here { opacity: 1; border-left-color: var(--accent); }
 .place:hover { opacity: 1; }
-.place h3 { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin: 0; font-size: var(--fs-body); font-weight: 600; }
-.place .year { font-family: var(--mono); font-weight: normal; font-size: var(--fs-tiny); color: var(--muted); white-space: nowrap; }
+.place h3 { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin: 0; font-size: var(--fs-title); font-weight: 600; }
+.place .year { font-family: var(--mono); font-weight: normal; font-size: var(--fs-small); color: var(--muted); white-space: nowrap; }
 .place p { margin: 0.2rem 0 0; font-size: var(--fs-small); line-height: 1.5; }
 .cover { position: relative; display: block; width: 100%; margin-top: 0.7rem; padding: 0; border: 0; background: var(--rule); cursor: zoom-in; }
 .cover img { display: block; width: 100%; height: auto; aspect-ratio: 2.1; object-fit: cover; opacity: 0; transition: opacity 0.4s; }
 .cover img.loaded { opacity: 1; }
-.cover span { position: absolute; right: 0; bottom: 0; padding: 0.1rem 0.5rem; background: var(--paper); font-family: var(--mono); font-size: var(--fs-tiny); color: var(--muted); }
+.cover span { position: absolute; right: 0; bottom: 0; padding: 0.1rem 0.5rem; background: var(--paper); font-family: var(--mono); font-size: var(--fs-small); color: var(--muted); }
 .cover:focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
 .travel-page .viewer { pointer-events: auto; }
 .travel-page .viewer-image img { cursor: pointer; }
