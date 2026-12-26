@@ -43,6 +43,17 @@ html {
 
 body { margin: 0; }
 
+/* Scrollbars: a slim warm-grey bar on the paper, red while the mouse is on it.
+   The bar is 12px wide to be easy to grab, but its clear edges make it look 6px. */
+::-webkit-scrollbar { width: 12px; height: 12px; }
+::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: var(--paper); }
+::-webkit-scrollbar-thumb { background: #a59d8b; background-clip: content-box; border: 3px solid transparent; border-radius: 6px; }
+::-webkit-scrollbar-thumb:hover, ::-webkit-scrollbar-thumb:active { background-color: var(--accent); }
+/* Firefox has no such parts, only colours and a thin size. */
+@supports not selector(::-webkit-scrollbar) {
+    * { scrollbar-width: thin; scrollbar-color: #a59d8b transparent; }
+}
+
 ::selection { background: var(--accent); color: var(--paper); }
 
 a {
