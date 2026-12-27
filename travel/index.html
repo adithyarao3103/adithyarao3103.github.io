@@ -19,7 +19,7 @@
         <p class="lead">The cities (that I remember) I have visited. Thanks to my DAAD-WISE project, I had the funds and the freedom to wander through western Europe. As for cities near my hometown? Too many to list.</p>
     </header>
 
-    <main id="places"></main> <!-- filled in by main.js from cities.js, which UPDATE.bat writes -->
+    <main id="places"></main> <!-- filled in by main.js from cities.json -->
 
 {% include footer.html %}
 
@@ -42,7 +42,11 @@
 </dialog>
 
 <script src="/js/figure-utils.js"></script>
-<script src="cities.js"></script>
+<script>
+// The cities, and the names of all photos in the photos folder; Jekyll puts both here when it builds the page.
+const cities = {% include_relative cities.json %};
+const photoFiles = [{% for file in site.static_files %}{% if file.path contains "/travel/photos/" and file.extname == ".webp" %}"{{ file.path }}",{% endif %}{% endfor %}];
+</script>
 <script src="countries-l.js"></script>
 <script src="main.js"></script>
 </body>

@@ -12,13 +12,8 @@ jekyll serve --watch
 
 ## Changing the travel and sketches pages
 
-Change anything below, then double-click `UPDATE.bat`. It finds what changed and asks before publishing.
-
-- **Cities:** edit `_travel-photos/cities.json`. A new city needs only `{ "Name": "Vienna" }`; its country and place on the map are filled in.
-- **City photos:** put them in a folder with the city's name, in `_travel-photos`. The folder alone is enough to add a new city.
-- **Sketches:** put the photo in `_sketches`. Titles and notes are in `_sketches/sketches.json`.
-
-The original photos stay on this computer; only copies without place and time are published.
+- **Cities:** edit `travel/cities.json`. `"Photos": "photos/prague"` points to a folder in `travel`, with `cover.webp`, `1.webp`, `2.webp` and so on. Leave it out for a city without photos.
+- **Sketches:** edit `art/sketches.json`. Each folder has `cover.webp`, the drawing on white, and `1.webp`, the photo that opens.
 
 ## Visitors
 

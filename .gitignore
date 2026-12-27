@@ -6,17 +6,11 @@ obsolete/
 .vscode/
 playground/
 
-# Original travel photos are never published: they are large and can hold the place they were taken.
-# The site uses the small copies in travel/photos/, made by UPDATE.bat.
-/_travel-photos/*/
+# Original photos are never published: they are large and can hold the place they were taken.
+/_travel-photos/
+/_sketches/
 /travel/photos/**/*.*
 !/travel/photos/**/*.webp
-
-# The same for the original photos of the sketches. The site uses the copies in art/images/, made by UPDATE.bat.
-/_sketches/*
-!/_sketches/sketches.json
-
-__pycache__/
 
 # Visitor statistics: only the chart in the README is published.
 /visitors/*

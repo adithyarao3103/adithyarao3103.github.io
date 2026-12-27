@@ -1,57 +1,43 @@
 [
   {
     "Title": "Sacred Symmetry",
-    "Photo": "mandala.jpg",
     "Note": "A hypnotic convergence of art and spirit, this mandala blooms from the center like a cosmic lotus. It serves as a visual meditation, where every petal and curve signifies the harmonious unfolding of life's infinite possibilities, inviting the viewer into a state of deep mindfulness.",
-    "Alt": "Mandala",
-    "Turning": true,
-    "Trim": [0, 0, 0, 0],
-    "Clear": [[0.86, 0.93, 1, 1], [0, 0, 0.12, 0.2], [0.3, 0.994, 0.62, 1]]
+    "Photos": "images/mandala"
   },
 
   {
-    "Title": "Uma Maheshwara",
-    "Photo": "shivaparvati.jpg", "Place": "Hoysaleshwar Temple, Halebidu",
+    "Title": "Uma Maheshwara", "Place": "Hoysaleshwar Temple, Halebidu",
     "Note": "Depicting the serene embrace of Shiva and Parvati, this intricate stippling artwork captures the essence of Uma-Maheshvara. Seated in eternal harmony at the Hoysaleshwar Temple, the couple represents the perfect balance of masculine and feminine energies (Purusha and Prakriti).",
-    "Alt": "Shiva and Parvati",
-    "Trim": [0.004, 0.004, 0.012, 0]
+    "Photos": "images/shivaparvati"
   },
 
   {
     "Title": "Vighnaharta",
-    "Photo": "ganpati.jpeg",
     "Note": "Ganapati, the beloved elephant-headed god, is revered as the remover of obstacles, clearing paths with grace and strength. His very name, Vighnaharta, resonates as a promise of protection and guidance.",
-    "Trim": [0.004, 0.004, 0.012, 0.004]
+    "Photos": "images/ganpati"
   },
 
   {
-    "Title": "Wrath of the protector",
-    "Photo": "narasimha.jpeg", "Place": "Chennakeshava Temple, Belur",
+    "Title": "Wrath of the protector", "Place": "Chennakeshava Temple, Belur",
     "Note": "Narasimha, fierce and majestic in his half-human, half-lion form, unleashes divine judgment upon the Rakshasa Hiranyakashipu. A scene of celestial justice carved in stone at the Chennakeshava Temple, Belur, India.",
-    "Trim": [0.01, 0.014, 0.012, 0.004]
+    "Photos": "images/narasimha"
   },
 
   {
-    "Title": "Wheel of time",
-    "Photo": "konark.jpeg", "Place": "Sun Temple, Konark",
+    "Title": "Wheel of time", "Place": "Sun Temple, Konark",
     "Note": "A magnificent wheel at the Konark Sun Temple, a tribute to the source of all life, the supreme soul who bestows light and warmth upon the world. Each spoke and carving tells the story of existence, a timeless ode to the rhythms of creation and the divine cycle of being.",
-    "Alt": "The wheel of life",
-    "Trim": [0.014, 0.02, 0.02, 0]
+    "Photos": "images/konark"
   },
 
   {
-    "Title": "The cosmic dance",
-    "Photo": "shiva.jpeg", "Place": "Kedareshwara Temple, Halebidu",
+    "Title": "The cosmic dance", "Place": "Kedareshwara Temple, Halebidu",
     "Note": "Shiva, the great destroyer, moves in his divine rhythm, each step a wave of destruction heralding the world's end. At the Kedareshwara Temple in Halebidu, India, this dance is eternal, capturing the powerful cycle of creation and dissolution in the universe.",
-    "Alt": "The cosmic dance of the destroyer",
-    "Trim": [0.01, 0.012, 0.02, 0],
-    "Clear": [[0, 0.972, 0.55, 1], [0, 0.95, 0.12, 1]]
+    "Photos": "images/shiva"
   },
 
   {
     "Title": "Muse of Melodies",
-    "Photo": "music.jpg",
     "Note": "She plays the veena with serene devotion, embodying Saraswati, the goddess of wisdom and the arts. Her music flows like a river of knowledge and creativity, inspiring all who hear it with its tranquil beauty and timeless grace.",
-    "Trim": [0.02, 0.06, 0.02, 0.02]
+    "Photos": "images/music"
   }
 ]

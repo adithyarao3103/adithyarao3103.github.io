@@ -1,9 +1,9 @@
 // The travel page: a list of places, and a see-through globe that turns to the one being read.
 //
-// cities.js defines `cities`, in page order, with the photos of each. It is written by UPDATE.bat.
+// index.html defines `cities`, from cities.json, in page order. The photos of a city are in the folder that its
+// "Photos" names: cover.webp is shown in the list, and opens the others, 1.webp, 2.webp and so on.
 // countries-l.js defines `countriesData`, the outlines of the countries visited so far; those of newer ones
-// are `newBorders`, in cities.js. Only these borders
-// are drawn; everything else is coastline.
+// come from borders.json, which is loaded only then. Only these borders are drawn; everything else is coastline.
 // Needs figure-utils.js first.
 
 (function () {
@@ -22,9 +22,15 @@
         parent.appendChild(el);
         return el;
     }
-    // The photos of each place: the wide one for the list, and all of them, in order.
+    // The photos of each place, in order: the cover, then 1, 2, 3 and so on.
     const photos = {};
-    cities.forEach(function (city) { if (city.photos) photos[city.Name] = city.photos; });
+    cities.forEach(function (city) {
+        if (!city.Photos) return;
+        const folder = "/travel/" + city.Photos + "/";
+        const number = function (file) { return parseInt(file.slice(folder.length), 10) || 0; }; // the cover counts as 0
+        const files = photoFiles.filter(function (f) { return f.startsWith(folder); }).sort(function (a, b) { return number(a) - number(b); });
+        if (files.length) photos[city.Name] = files;
+    });
 
     // Pictures load only once they are about to come into view and stay there a moment,
     // so jumping down the page does not fetch everything on the way.
@@ -44,10 +50,10 @@
 
     // A place's wide picture; clicking it opens all of them.
     function addCover(parent, city, note) {
-        const album = photos[city.Name], button = add(parent, "button", "cover"), img = add(button, "img"), n = album.all.length;
+        const album = photos[city.Name], button = add(parent, "button", "cover"), img = add(button, "img"), n = album.length;
         button.type = "button";
         button.setAttribute("aria-label", "Open " + (n > 1 ? n + " photos" : "the photo") + " of " + city.Name);
-        img.width = 840; img.height = 400; img.alt = ""; img.dataset.src = album.cover;
+        img.width = 840; img.height = 400; img.alt = ""; img.dataset.src = album[0];
         img.addEventListener("load", function () { img.classList.add("loaded"); });
         nearby.observe(img);
         if (n > 1) add(button, "span", "", "1 / " + n);
@@ -67,7 +73,7 @@
         if (album.length > 1) new Image().src = album[(shown + 1) % album.length]; // have the next one ready
     }
     function openAlbum(city, note) {
-        album = photos[city.Name].all;
+        album = photos[city.Name];
         document.getElementById("viewer-title").textContent = city.Name;
         document.getElementById("viewer-place").textContent = city.Country + (city.Year ? ", " + city.Year : "");
         document.getElementById("viewer-desc").textContent = note;
@@ -172,14 +178,44 @@
         const g = shape.geometry;
         return [].concat.apply([], g.type === "Polygon" ? [g.coordinates] : g.coordinates).map(outline);
     }
-    // coast-*.json and newBorders: lines in hundredths of a degree, each point as the step from the one before.
+    // coast-*.json and borders.json: lines in hundredths of a degree, each point as the step from the one before.
     // Made from Natural Earth's maps (public domain).
     function unpack(steps) {
         const points = [];
         for (let k = 0, x = 0, y = 0; k < steps.length; k += 2) { x += steps[k]; y += steps[k + 1]; points.push([x / 100, y / 100]); }
         return outline(points);
     }
-    const visited = countriesData.features.map(outlines).concat(Object.keys(newBorders).map(function (name) { return newBorders[name].map(unpack); }));
+    const visited = countriesData.features.map(outlines);
+    // Countries that are not in countries-l.js: find the outline that a city lies in, and how close to go.
+    const known = countriesData.features.map(function (f) { return f.properties.admin; });
+    const unknown = cities.filter(function (c) { return c.Country !== "On the way" && known.indexOf(c.Country) < 0; });
+    const newZooms = {};
+    function inside(city, steps) {
+        let odd = false;
+        for (let k = 0, x = 0, y = 0, px, py; k < steps.length; k += 2) {
+            x += steps[k] / 100; y += steps[k + 1] / 100;
+            if (k && (y > city.Lat) !== (py > city.Lat) && city.Long < px + (city.Lat - py) * (x - px) / (y - py)) odd = !odd;
+            px = x; py = y;
+        }
+        return odd;
+    }
+    if (unknown.length) fetch("borders.json").then(function (r) { return r.json(); }).then(function (borders) {
+        const drawn = known.slice();
+        unknown.forEach(function (city) {
+            const name = Object.keys(borders).find(function (n) { return borders[n].some(function (steps) { return inside(city, steps); }); });
+            if (!name || drawn.indexOf(name) >= 0) return;
+            drawn.push(name);
+            visited.push(borders[name].map(unpack));
+            const largest = borders[name].reduce(function (a, b) { return b.length > a.length ? b : a; });
+            let x = 0, y = 0, left = Infinity, right = -Infinity, low = Infinity, high = -Infinity;
+            for (let k = 0; k < largest.length; k += 2) {
+                x += largest[k] / 100; y += largest[k + 1] / 100;
+                left = Math.min(left, x); right = Math.max(right, x); low = Math.min(low, y); high = Math.max(high, y);
+            }
+            newZooms[city.Country] = Math.min(11, Math.max(2, 60 / Math.max(right - left, 1.5 * (high - low))));
+        });
+        dirty = true;
+    }).catch(function () { /* the city still shows, without its border */ });
     function load(file) {
         return fetch(file).then(function (r) { return r.json(); }).then(function (pieces) {
             return pieces.map(unpack);

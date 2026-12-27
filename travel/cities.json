@@ -2,6 +2,7 @@
   {
     "Name": "Jena", "Country": "Germany", "Year": 2023,
     "Description": "Home for 3 months of DAAD",
+    "Photos": "photos/jena",
     "Lat": 50.9281717, "Long": 11.5879359
   },
 
@@ -14,7 +15,7 @@
   {
     "Name": "Leipzig", "Country": "Germany", "Year": 2023,
     "Description": "DAAD. This city gives different vibes. After Prague this is my next favorite city.",
-    "Cover": "IMG_20230521_143635238.jpg", "CoverHeight": 0.35,
+    "Photos": "photos/leipzig",
     "Lat": 51.3406321, "Long": 12.3747329
   },
 
@@ -27,41 +28,42 @@
   {
     "Name": "Dresden", "Country": "Germany", "Year": 2023,
     "Description": "DAAD. Beautiful Architecture, beautiful city.",
-    "Cover": "IMG_20230520_111259847.jpg",
+    "Photos": "photos/dresden",
     "Lat": 51.0493286, "Long": 13.7381437
   },
 
   {
     "Name": "Saxon Switzerland", "Country": "Germany", "Year": 2023,
     "Description": "The Bastei bridge, high above the Elbe.",
-    "Cover": "IMG_20230520_155515981.jpg",
+    "Photos": "photos/saxon-switzerland",
     "Lat": 50.962, "Long": 14.073
   },
 
   {
     "Name": "Berlin", "Country": "Germany", "Year": 2023,
     "Description": "DAAD. Best 50 Euros from the DAAD-WISE money I ever spent.",
+    "Photos": "photos/berlin",
     "Lat": 52.5170365, "Long": 13.3888599
   },
 
   {
     "Name": "Hamburg", "Country": "Germany", "Year": 2023,
     "Description": "DAAD. Miniature Wunderland!! Crazy place.",
-    "Cover": "IMG_20230527_194047226.jpg",
+    "Photos": "photos/hamburg",
     "Lat": 53.550341, "Long": 10.000654
   },
 
   {
     "Name": "Lübeck", "Country": "Germany", "Year": 2023,
     "Description": "DAAD. Expected more, but satisfied by the chocolates.",
-    "Cover": "IMG_20230528_094151082.jpg",
+    "Photos": "photos/lubeck",
     "Lat": 53.866444, "Long": 10.684738
   },
 
   {
     "Name": "Schwerin", "Country": "Germany", "Year": 2023,
     "Description": "",
-    "Cover": "IMG_20230528_134138235.jpg",
+    "Photos": "photos/schwerin",
     "Lat": 53.6247, "Long": 11.4189
   },
 
@@ -92,6 +94,7 @@
   {
     "Name": "Frankfurt", "Country": "Germany", "Year": "2023, 2024",
     "Description": "Airport. Thats the only reason I visited this city. Cool (but dangerous) city. ",
+    "Photos": "photos/frankfurt",
     "Lat": 50.1106444, "Long": 8.6820917
   },
 
@@ -110,14 +113,14 @@
   {
     "Name": "Königssee", "Country": "Germany", "Year": 2023,
     "Description": "DAAD. The most beautiful place I have ever been to. The lake is so peaceful and the mountains are so beautiful. Wallpaper worthy location.",
-    "Cover": "IMG_20230610_114938979 (1).jpg",
+    "Photos": "photos/konigssee",
     "Lat": 47.5542, "Long": 12.9784
   },
 
   {
     "Name": "Lindau", "Country": "Germany", "Year": 2024,
     "Description": "Nobel Laureates Meeting! This is where my life peaked.",
-    "Cover": "Lindau-from-video.jpg", "CoverHeight": 0.55,
+    "Photos": "photos/lindau",
     "Lat": 47.54574555, "Long": 9.682050671
   },
 
@@ -132,27 +135,28 @@
   {
     "Name": "Bern", "Country": "Switzerland", "Year": 2023,
     "Description": "DAAD. Beautiful City, Swiss feels more beautiful when you have free DAAD money.",
+    "Photos": "photos/bern",
     "Lat": 46.9482713, "Long": 7.4514512
   },
 
   {
     "Name": "Interlaken", "Country": "Switzerland", "Year": 2023,
     "Description": "DAAD. I should have gone swimming.. I regret it.",
-    "Cover": "IMG_20230624_165847467.jpg",
+    "Photos": "photos/interlaken",
     "Lat": 46.6855231, "Long": 7.8585139
   },
 
   {
     "Name": "Lauterbrunnen", "Country": "Switzerland", "Year": 2023,
     "Description": "India has better waterfalls, hands down.",
-    "Cover": "IMG_20230624_140957139.jpg",
+    "Photos": "photos/lauterbrunnen",
     "Lat": 46.5939043, "Long": 7.9078016
   },
 
   {
     "Name": "Grindelwald", "Country": "Switzerland", "Year": 2023,
     "Description": "DAAD. Nice place, good view of alps. Couldn't muster the courage to buy food though.",
-    "Cover": "IMG_20230624_123552345.jpg",
+    "Photos": "photos/grindelwald",
     "Lat": 46.6242733, "Long": 8.0367462
   },
 
@@ -169,7 +173,7 @@
   {
     "Name": "Prague", "Country": "Czechia", "Year": 2023,
     "Description": "DAAD. Hands down the best city in entire Europe. I won't hear otherwise.",
-    "Cover": "IMG_20230701_193606776.jpg",
+    "Photos": "photos/prague",
     "Lat": 50.0874654, "Long": 14.4212535
   },
 
@@ -178,14 +182,14 @@
   {
     "Name": "Amsterdam", "Country": "Netherlands", "Year": 2023,
     "Description": "DAAD. Crazy place. Was my first culture shock in Europe.",
-    "Cover": "IMG_20230603_181313057.jpg",
+    "Photos": "photos/amsterdam",
     "Lat": 52.3727598, "Long": 4.8936041
   },
 
   {
     "Name": "Giethoorn", "Country": "Netherlands", "Year": 2023,
     "Description": "DAAD. Absolutely gorgeous place. Must visit.",
-    "Cover": "IMG_20230603_112957961.jpg",
+    "Photos": "photos/giethoorn",
     "Lat": 52.741105, "Long": 6.077431
   },
 
@@ -244,6 +248,7 @@
   {
     "Name": "Mumbai", "Country": "India", "Year": "2023, 2024",
     "Description": "Visa, award ceremony,flight, and Visa again.",
+    "Photos": "photos/mumbai",
     "Lat": 19.0785451, "Long": 72.878176
   },
 
