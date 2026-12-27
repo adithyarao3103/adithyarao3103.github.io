@@ -1,7 +1,7 @@
 [
   {
     "Name": "Jena", "Country": "Germany", "Year": 2023,
-    "Description": "Home for 3 months of DAAD. Very peaceful place, cradled between hills — which unfortunately worked against me, as I had to climb 2 kilometres everyday to reach my guesthouse. Nice university, nice people, enjoyed discussing physics there.",
+    "Description": "Home for 3 months of DAAD. Very peaceful place, cradled between hills — which unfortunately worked against me, as I had to climb 2 kilometres every day to reach my guesthouse. Nice university, nice people, enjoyed discussing physics there.",
     "Photos": "photos/jena",
     "Lat": 50.9281717, "Long": 11.5879359
   },
@@ -55,7 +55,7 @@
 
   {
     "Name": "Lübeck", "Country": "Germany", "Year": 2023,
-    "Description": "Expected more from the architecture, but the chocolates satisfied me. (The only reason we were there was because the rooms were cheaper there.",
+    "Description": "Expected more from the architecture, but the chocolates satisfied me. (The only reason we were there was because the rooms were cheaper there.)",
     "Photos": "photos/lubeck",
     "Lat": 53.866444, "Long": 10.684738
   },
@@ -119,7 +119,7 @@
 
   {
     "Name": "Lindau", "Country": "Germany", "Year": 2024,
-    "Description": "Nobel Laureates Meeting! This is where my life peaked. Being surrounded by the best minds in the world was an incredible experience. The city is beautiful, and the lake is so peaceful. I wish I could have stayed longer, and experience the meeting over and over again.",
+    "Description": "Nobel Laureates Meeting! This is where my life peaked. Being surrounded by the best minds in the world was an incredible experience. The city is beautiful, and the lake is so peaceful. I wish I could have stayed longer, and experienced the meeting over and over again.",
     "Photos": "photos/lindau",
     "Lat": 47.54574555, "Long": 9.682050671
   },
@@ -141,7 +141,7 @@
 
   {
     "Name": "Interlaken", "Country": "Switzerland", "Year": 2023,
-    "Description": "I should have gone swimming.. I regret it now. Very picteresque location. The deep blue waters and the hills around it. Rivals Königssee in terms of beauty. ",
+    "Description": "I should have gone swimming.. I regret it now. Very picturesque location. The deep blue waters and the hills around it. Rivals Königssee in terms of beauty. ",
     "Photos": "photos/interlaken",
     "Lat": 46.6855231, "Long": 7.8585139
   },
@@ -181,7 +181,7 @@
 
   {
     "Name": "Amsterdam", "Country": "Netherlands", "Year": 2023,
-    "Description": "Crazy place. Not much to see, other than the mueseums and the canal. Had the best Indian food at Saravana Bhavan. Late in the evening, experience my first culture shock in Europe 😂.",
+    "Description": "Crazy place. Not much to see, other than the museums and the canal. Had the best Indian food at Saravana Bhavan. Late in the evening, experienced my first culture shock in Europe 😂.",
     "Photos": "photos/amsterdam",
     "Lat": 52.3727598, "Long": 4.8936041
   },
@@ -264,9 +264,9 @@
   },
 
   {"Name": "Visapur", "Country":"India", "Year":"2026",
-    "Description": "My second trek — to Visapur fort. This time I was a 25 year old in a 25 year old body. The best trek I would say. We had to climb through a waterfall, climb stairs which had become a waterfalls, and the trek was thrilling and adventurous. 10/10 recommended, but not for beginners. ",
+    "Description": "My second trek — to Visapur fort. This time I was a 25 year old in a 25 year old body. The best trek I would say. We had to climb through a waterfall, climb stairs which had become waterfalls, and the trek was thrilling and adventurous. 10/10 recommended, but not for beginners. ",
     "Lat": 18.7225, "Long": 73.4900,
-    "Photos": "photos/visapur",
+    "Photos": "photos/visapur"
   },
 
   {

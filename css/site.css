@@ -388,7 +388,7 @@ html:has(.viewer[open]) { overflow: hidden; }
 #globe.on-dot { cursor: pointer; }
 .travel-page .page { pointer-events: none; } /* so the globe can be dragged beside the text */
 .travel-page .sub-header, .travel-page main, .travel-page footer { pointer-events: auto; max-width: 23rem; }
-.travel-page .sub-header { min-height: 95vh; margin: 0; }
+.travel-page .sub-header { min-height: 47vh; margin: 0; } /* the first places already show on the opening screen */
 .travel-page main h2 { margin: 0 0 1.2rem; }
 .travel-page main section { margin: 0 0 38vh; }
 .place { padding: 0.85rem 0 0.85rem 1.1rem; border-left: 1px solid var(--rule); cursor: pointer; opacity: 0.5; transition: opacity 0.3s ease, border-color 0.3s ease; }
@@ -405,4 +405,4 @@ html:has(.viewer[open]) { overflow: hidden; }
 .travel-page .viewer { pointer-events: auto; }
 .travel-page .viewer-image img { cursor: pointer; }
 .viewer-nav[hidden] { display: none; }
-@media (max-width: 800px) { #globe { opacity: 0.6; pointer-events: none; } .place { opacity: 0.28; } .travel-page .sub-header, .travel-page main, .travel-page footer { max-width: none; } }
+@media (max-width: 800px) { .travel-page .sub-header { min-height: 88vh; } /* below the globe */ #globe { opacity: 0.6; pointer-events: none; } .place { opacity: 0.28; } .travel-page .sub-header, .travel-page main, .travel-page footer { max-width: none; } }
