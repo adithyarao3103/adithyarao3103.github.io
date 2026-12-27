@@ -121,6 +121,9 @@
         window.scrollBy({ top: (r.top + r.bottom) / 2 - readingLine(), behavior: still ? "auto" : "smooth" });
     }
 
+    const cue = document.querySelector(".scroll-cue");
+    cue.querySelector("a").addEventListener("click", function (e) { e.preventDefault(); goTo(places[0].el); });
+
     // The map goes to that place. Pointing at a place only shows its
     // name: if the map moved too, the place would slip away from under the pointer.
     let current = null, pointed = null;
@@ -137,6 +140,7 @@
         p.cover.style.pointerEvents = seen < 0.2 ? "none" : "";
     }
     function read() {
+        cue.classList.toggle("gone", window.scrollY > 0.12 * window.innerHeight);
         const middle = readingLine();
         let best = null, distance = 0.45 * window.innerHeight;
         places.forEach(function (p) {
