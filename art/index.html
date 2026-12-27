@@ -12,34 +12,20 @@
 <body class="sub-page plates-page">
 <div class="page">
 
-    <!-- The first sketch, the mandala, sits large beside the title and turns slowly as the page scrolls. -->
+    <!-- The turning sketch, the mandala, sits large beside the title and turns slowly as the page scrolls. -->
     <header class="sub-header">
         <p class="back"><a href="/">← Adithya A Rao</a></p>
         <h1>Sketches</h1>
         <p class="lead">My pen drawings, mostly of carvings from Indian temples, many of them built up dot by dot. Open any of them, the mandala too, to see the original.</p>
         <figure class="turning">
-        <button type="button" class="plate-open" data-index="0" aria-label="Open {{ site.data.sketches.sketches[0].title }}">
-            <img src="/art/Sketches/web/mandala-round.webp" alt="{{ site.data.sketches.sketches[0].alt }}" width="1300" height="1300">
-        </button>
-        <figcaption><span class="plate-title">{{ site.data.sketches.sketches[0].title }}</span><span class="plate-place"><span class="mouse">click</span><span class="touch">tap</span> to open</span></figcaption>
+        <button type="button" class="plate-open"><img alt="" width="1300" height="1300"></button>
+        <figcaption><span class="plate-title"></span><span class="plate-place"><span class="mouse">click</span><span class="touch">tap</span> to open</span></figcaption>
         </figure>
     </header>
 
     <!-- The rest, three to a row. Every drawing is whole; each row fills the width with drawings of equal height,
          because a drawing's share of the row is its shape (--ratio = width / height). -->
-    <main class="plates">
-        <div class="plate-row">
-        {% for sketch in site.data.sketches.sketches offset:1 %}
-        <figure class="plate" style="--ratio: {{ sketch.ratio }}">
-            <button type="button" class="plate-open" data-index="{{ forloop.index }}" aria-label="Open {{ sketch.title }}">
-                <img src="/art/Sketches/web/{{ sketch.file }}-small.webp" alt="{{ sketch.alt }}">
-            </button>
-            <figcaption><span class="plate-title">{{ sketch.title }}</span>{% if sketch.place %}<span class="plate-place">{{ sketch.place }}</span>{% endif %}</figcaption>
-        </figure>
-        {% assign third = forloop.index | modulo: 3 %}{% if third == 0 and forloop.last == false %}</div><div class="plate-row">{% endif %}
-        {% endfor %}
-        </div>
-    </main>
+    <main class="plates" id="plates"></main>
 
 {% include footer.html %}
 
@@ -62,11 +48,45 @@
 </dialog>
 
 <iframe src="https://visitor-counter-adithyarao3103.vercel.app/increment?name=art" hidden title="visitor counter"></iframe>
+<script src="/art/sketches.js"></script>
 <script>
-// The sketches, in page order, as written in _data/sketches.json.
-const SKETCHES = {{ site.data.sketches.sketches | jsonify }};
-
+// SKETCHES comes from sketches.js, which UPDATE.bat writes. The first one is the turning sketch.
 (function () {
+    // Fill the page: the turning sketch beside the title, the others three to a row.
+    const turningFigure = document.querySelector(".turning"), plates = document.getElementById("plates");
+    function element(tag, className, text) {
+        const e = document.createElement(tag);
+        e.className = className;
+        if (text) e.textContent = text;
+        return e;
+    }
+    SKETCHES.forEach(function (s, i) {
+        if (i === 0 && s.files.round) {
+            turningFigure.querySelector("img").src = s.files.round;
+            turningFigure.querySelector("img").alt = s.alt;
+            turningFigure.querySelector(".plate-title").textContent = s.title;
+            label(turningFigure.querySelector("button"), s, i);
+            return;
+        }
+        if (!plates.lastChild || plates.lastChild.children.length === 3) plates.append(element("div", "plate-row"));
+        const figure = element("figure", "plate"), button = element("button", "plate-open"), image = new Image(), caption = document.createElement("figcaption");
+        figure.style.setProperty("--ratio", s.ratio);
+        image.src = s.files.drawing;
+        image.alt = s.alt;
+        button.type = "button";
+        label(button, s, i);
+        button.append(image);
+        caption.append(element("span", "plate-title", s.title));
+        if (s.place) caption.append(element("span", "plate-place", s.place));
+        figure.append(button, caption);
+        plates.lastChild.append(figure);
+    });
+    if (!SKETCHES.length || !SKETCHES[0].files.round) turningFigure.remove();
+    function label(button, s, i) {
+        button.dataset.index = i;
+        button.setAttribute("aria-label", "Open " + s.title);
+    }
+
     const viewer = document.getElementById("viewer"), stage = document.getElementById("viewer-stage");
     const image = document.getElementById("viewer-image");
     const ZOOM = 3;
@@ -78,14 +98,14 @@ const SKETCHES = {{ site.data.sketches.sketches | jsonify }};
         const s = SKETCHES[current], full = new Image();
         zoom(false);
         document.getElementById("viewer-title").textContent = s.title;
-        document.getElementById("viewer-place").textContent = s.place || "";
-        document.getElementById("viewer-desc").textContent = s.desc;
+        document.getElementById("viewer-place").textContent = s.place;
+        document.getElementById("viewer-desc").textContent = s.note;
         document.getElementById("viewer-no").textContent = (current + 1) + " / " + SKETCHES.length;
-        viewer.style.setProperty("--ratio", s.photo_ratio);
-        image.src = "/art/Sketches/web/" + s.file + "-photo-small.webp";
+        viewer.style.setProperty("--ratio", s.photoRatio);
+        image.src = s.files["photo-small"];
         image.alt = s.alt;
         full.onload = function () { if (SKETCHES[current] === s) image.src = full.src; };
-        full.src = "/art/Sketches/web/" + s.file + "-photo.webp";
+        full.src = s.files.photo;
     }
 
     // Zoomed in, the drawing follows the pointer (or finger): the point under it is the point you see.
@@ -126,7 +146,7 @@ const SKETCHES = {{ site.data.sketches.sketches | jsonify }};
 
     // The mandala beside the title turns with the scroll.
     const turning = document.querySelector(".turning img");
-    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (turning && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
         window.addEventListener("scroll", function () { turning.style.rotate = (0.08 * window.scrollY).toFixed(2) + "deg"; }, { passive: true });
     }
 })();

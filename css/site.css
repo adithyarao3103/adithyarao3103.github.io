@@ -289,7 +289,7 @@ body { position: relative; }
 @media (max-width: 560px) { .post { grid-template-columns: 5rem minmax(0, 1fr); gap: 1.2rem; } }
 
 /* ---------- Sketches ----------
-   The drawings in art/Sketches/web/ are ink on pure white. "multiply" turns that white into the page
+   The drawings in art/images/ are ink on pure white. "multiply" turns that white into the page
    colour, so they look drawn on the page itself. It only works if nothing between a drawing and the
    page makes its own layer (no z-index, opacity, transform or container-type on the parents). */
 html:has(.plates-page), body.plates-page { overflow-x: clip; } /* the mandala runs off the right edge */

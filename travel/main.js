@@ -1,6 +1,6 @@
 // The travel page: a list of places, and a see-through globe that turns to the one being read.
 //
-// cities.js defines `cities`, in page order, with the photos of each. It is written by _travel-photos/UPDATE.bat.
+// cities.js defines `cities`, in page order, with the photos of each. It is written by UPDATE.bat.
 // countries-l.js defines `countriesData`, the outlines of the countries visited so far; those of newer ones
 // are `newBorders`, in cities.js. Only these borders
 // are drawn; everything else is coastline.
