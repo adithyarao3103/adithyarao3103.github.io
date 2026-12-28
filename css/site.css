@@ -215,6 +215,7 @@ footer {
     color: var(--muted);
 }
 footer p { margin: 0 0 0.4rem; }
+footer p:first-child { color: var(--ink); } /* "Elsewhere on this site" */
 
 /* ---------- Narrow screens ---------- */
 
