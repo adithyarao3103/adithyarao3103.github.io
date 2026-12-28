@@ -13,7 +13,7 @@ jekyll serve --watch
 ## Changing the travel and sketches pages
 
 - **Cities:** edit `travel/cities.json`. `"Photos": "photos/prague"` points to a folder in `travel`, with `cover.webp`, `1.webp`, `2.webp` and so on. Leave it out for a city without photos.
-- **Sketches:** edit `art/sketches.json`. Each folder has `cover.webp`, the drawing on white, and `1.webp`, the photo that opens.
+- **Sketches:** edit `art/sketches.json`. The steps for adding a drawing are in [art/_GUIDE.md](art/_GUIDE.md).
 
 ## Visitors
 

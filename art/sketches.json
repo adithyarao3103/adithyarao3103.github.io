@@ -8,31 +8,38 @@
   {
     "Title": "Uma Maheshwara", "Place": "Hoysaleshwar Temple, Halebidu",
     "Note": "Depicting the serene embrace of Shiva and Parvati, this intricate stippling artwork captures the essence of Uma-Maheshvara. Seated in eternal harmony at the Hoysaleshwar Temple, the couple represents the perfect balance of masculine and feminine energies (Purusha and Prakriti).",
-    "Photos": "images/shivaparvati"
+    "Photos": "images/shivaparvati", "Carving fit": [0, 7.9, 100, 92.1],
+    "Carving photo by": "photographer unknown"
   },
 
   {
-    "Title": "Vighnaharta",
+    "Title": "Vighnaharta", "Place": "Akshardham, Delhi",
     "Note": "Ganapati, the beloved elephant-headed god, is revered as the remover of obstacles, clearing paths with grace and strength. His very name, Vighnaharta, resonates as a promise of protection and guidance.",
-    "Photos": "images/ganpati"
+    "Photos": "images/ganpati", "Carving fit": [9.2, 2.1, 79.1, 97.1],
+    "Carving photo by": "photographer unknown"
   },
 
   {
     "Title": "Wrath of the protector", "Place": "Chennakeshava Temple, Belur",
     "Note": "Narasimha, fierce and majestic in his half-human, half-lion form, unleashes divine judgment upon the Rakshasa Hiranyakashipu. A scene of celestial justice carved in stone at the Chennakeshava Temple, Belur, India.",
-    "Photos": "images/narasimha"
+    "Photos": "images/narasimha", "Carving fit": [0.1, 4.0, 99.9, 95.9],
+    "Carving photo by": "VasuVR", "Licence": "CC BY-SA 4.0",
+    "Link": "https://commons.wikimedia.org/wiki/File:KABEL_07_Ugra_Narasimha_Chennakesava_Temple.jpg"
   },
 
   {
     "Title": "Wheel of time", "Place": "Sun Temple, Konark",
     "Note": "A magnificent wheel at the Konark Sun Temple, a tribute to the source of all life, the supreme soul who bestows light and warmth upon the world. Each spoke and carving tells the story of existence, a timeless ode to the rhythms of creation and the divine cycle of being.",
-    "Photos": "images/konark"
+    "Photos": "images/konark", "Carving fit": [0, 0, 100, 100.0],
+    "Carving photo by": "Sradha Suman Rath", "Licence": "CC BY-SA 4.0",
+    "Link": "https://commons.wikimedia.org/wiki/File:Konark_chakra_at_sun_temple.jpg"
   },
 
   {
     "Title": "The cosmic dance", "Place": "Kedareshwara Temple, Halebidu",
     "Note": "Shiva, the great destroyer, moves in his divine rhythm, each step a wave of destruction heralding the world's end. At the Kedareshwara Temple in Halebidu, India, this dance is eternal, capturing the powerful cycle of creation and dissolution in the universe.",
-    "Photos": "images/shiva"
+    "Photos": "images/shiva", "Carving fit": [10.1, -6.2, 89.9, 104.2],
+    "Carving photo by": "photographer unknown"
   },
 
   {

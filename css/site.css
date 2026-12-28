@@ -339,6 +339,27 @@ html:has(.viewer[open]) { overflow: hidden; }
 .viewer-text .plate-place { margin: 0 0 1.1rem; }
 .viewer-text .plate-place:empty { margin-bottom: 0.6rem; }
 .viewer-text p { font-size: var(--fs-small); line-height: 1.65; }
+/* On the sketches page the drawing and the carving lie on top of each other, and the small picture is below them. */
+.plates-page .viewer-image { flex-direction: column; position: relative; --below: 0rem; }
+.plates-page .viewer-image.has-carving { --below: 7rem; }
+.viewer-pair { position: relative; flex: none; width: min(var(--room), calc((100vh - 5rem - var(--below)) * var(--ratio))); aspect-ratio: var(--ratio); cursor: zoom-in; transition: transform 0.35s ease; }
+.zoomed .viewer-pair { cursor: zoom-out; }
+.viewer-pair img { width: 100%; height: 100%; cursor: inherit; }
+/* One movement: the stone comes through while the edges glide from the frame of the drawing to that of the photo. */
+.viewer-pair #viewer-image { clip-path: inset(0); transition: clip-path 0.5s ease-in-out; }
+.viewer-pair .viewer-carving { position: absolute; max-width: none; aspect-ratio: auto; opacity: 0; clip-path: var(--carving-cut); transition: opacity 0.5s ease-in-out, clip-path 0.5s ease-in-out; }
+.carving-shown .viewer-pair .viewer-carving { opacity: 1; clip-path: inset(0); }
+.carving-shown .viewer-pair #viewer-image { clip-path: var(--drawing-cut); }
+.at-once .viewer-pair img { transition: none !important; } /* going to another sketch */
+.viewer-other { display: none; flex: none; align-items: center; gap: 1.6rem; box-sizing: border-box; width: min(var(--room), calc((100vh - 5rem - var(--below)) * var(--ratio))); height: 4.5rem; margin-top: 2.5rem; font-size: var(--fs-small); }
+.has-carving .viewer-other { display: flex; }
+.zoomed .viewer-other { visibility: hidden; }
+.viewer-other button { display: flex; align-items: center; gap: 0.9rem; padding: 0; border: 0; background: none; color: var(--ink); font: inherit; font-family: var(--mono); white-space: nowrap; cursor: pointer; }
+.viewer-other button:hover { color: var(--accent); }
+.viewer-other canvas { flex: none; width: 4.5rem; height: 4.5rem; }
+.viewer-other p { margin: 0; max-width: 20rem; line-height: 1.45; color: var(--muted); opacity: 0; visibility: hidden; transition: opacity 0.5s ease; }
+.carving-shown .viewer-other p { opacity: 1; visibility: visible; }
+@media (prefers-reduced-motion: reduce) { .viewer-pair img { transition: none !important; } }
 .viewer-nav { display: flex; align-items: baseline; gap: 1.2rem; margin-top: 2rem; font-family: var(--mono); color: var(--muted); }
 .viewer-nav button, .viewer-close { padding: 0.3rem; border: 0; background: none; color: var(--ink); font: inherit; font-family: var(--mono); font-size: var(--fs-body); cursor: pointer; }
 .viewer-nav button:hover, .viewer-close:hover { color: var(--accent); }
@@ -349,6 +370,9 @@ html:has(.viewer[open]) { overflow: hidden; }
     .viewer-image { padding: 3.6rem 1.2rem 1.4rem; --room: calc(100vw - 2.4rem); }
     .viewer-image img { width: min(var(--room), calc(62vh * var(--ratio))); }
     .viewer-text { padding: 0 1.5rem 2.5rem; }
+    .viewer-pair { width: min(var(--room), calc(62vh * var(--ratio))); }
+    .plates-page .has-carving { padding-top: 5.4rem; }
+    .viewer-other { width: auto; align-self: stretch; height: auto; margin-top: 1.8rem; gap: 1rem; }
 }
 @media (max-width: 640px) {
     .plates-page .sub-header { min-height: 0; padding-top: 14.6rem; }
