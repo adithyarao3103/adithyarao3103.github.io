@@ -27,7 +27,7 @@ Below the mandala, which has to stay first:
 ```
 
 - Every entry needs a comma after its `}`, except the last one.
-- No reference photo? Leave out `Carving photo by`, and the small picture below the drawing won't appear.
+- No reference photo? Leave out `Carving photo by`, and the small picture below the note won't appear.
 - `Place` can be left out too.
 - For a photo from Wikimedia Commons, also add its licence and its page. The credit then links to both:
 

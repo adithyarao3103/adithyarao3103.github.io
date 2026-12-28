@@ -32,19 +32,19 @@
 </div>
 
 <!-- Viewer: the original photograph, with its title and note. Click it to zoom in.
-     Below it, a small picture of the real carving: click that and the drawing fades into the carving. -->
+     Below the note, a small picture of the real carving: click that and the drawing fades into the carving. -->
 <dialog class="viewer" id="viewer" aria-label="Sketch viewer">
     <div class="viewer-image" id="viewer-stage">
         <div class="viewer-pair" id="viewer-pair"><img id="viewer-image" alt=""><img class="viewer-carving" id="viewer-carving" alt=""></div>
-        <div class="viewer-other" id="viewer-other">
-            <button type="button" id="viewer-switch"><canvas id="viewer-thumb" width="180" height="180"></canvas><span id="viewer-label"></span></button>
-            <p id="viewer-credit"></p>
-        </div>
     </div>
     <div class="viewer-text">
         <h2 id="viewer-title"></h2>
         <p class="plate-place" id="viewer-place"></p>
         <p id="viewer-desc"></p>
+        <div class="viewer-other" id="viewer-other">
+            <button type="button" id="viewer-switch"><canvas id="viewer-thumb" width="180" height="180"></canvas><span id="viewer-label"></span></button>
+            <p id="viewer-credit"></p>
+        </div>
         <p class="viewer-nav">
             <button type="button" id="viewer-prev" aria-label="Previous sketch">←</button>
             <span id="viewer-no"></span>
@@ -113,12 +113,13 @@ const SKETCHES = {% include_relative sketches.json %};
         document.getElementById("viewer-place").textContent = s.Place || "";
         document.getElementById("viewer-desc").textContent = s.Note || "";
         document.getElementById("viewer-no").textContent = (current + 1) + " / " + SKETCHES.length;
+        stage.style.minHeight = stage.offsetHeight + "px"; // so that the note stays put until the drawing has loaded
         image.removeAttribute("src"); // not the last sketch while this one loads
         image.src = "/art/" + s.Photos + "/1.webp";
         image.alt = s.Title;
 
         const hasCarving = Boolean(s["Carving photo by"]);
-        stage.classList.toggle("has-carving", hasCarving);
+        viewer.classList.toggle("has-carving", hasCarving);
         carvingImage.removeAttribute("src");
         if (hasCarving) {
             const fit = s["Carving fit"] || [0, 0, 100, 100];
@@ -131,10 +132,10 @@ const SKETCHES = {% include_relative sketches.json %};
             carvingImage.src = "/art/" + s.Photos + "/carving.webp";
             writeCredit(s);
         }
-        stage.classList.add("at-once");
+        viewer.classList.add("at-once");
         showCarving(false);
         pair.getBoundingClientRect();
-        stage.classList.remove("at-once");
+        viewer.classList.remove("at-once");
     }
 
     // Fade between the drawing and the carving; the small picture below shows the other one.
@@ -142,7 +143,7 @@ const SKETCHES = {% include_relative sketches.json %};
         const s = SKETCHES[current];
         carving = on;
         zoom(false);
-        stage.classList.toggle("carving-shown", on);
+        viewer.classList.toggle("carving-shown", on);
         image.alt = on ? "" : s.Title;
         carvingImage.alt = on ? "The carving: " + s.Title : "";
         if (!s["Carving photo by"]) return;
@@ -165,7 +166,7 @@ const SKETCHES = {% include_relative sketches.json %};
         }
         context.drawImage(picture, x, y, size, size, 0, 0, thumb.width, thumb.height);
     }
-    image.addEventListener("load", drawThumb);
+    image.addEventListener("load", function () { stage.style.minHeight = ""; drawThumb(); });
     carvingImage.addEventListener("load", drawThumb);
 
     // The credit of the carving photo, with its licence when it has one.
@@ -183,10 +184,9 @@ const SKETCHES = {% include_relative sketches.json %};
     }
     document.getElementById("viewer-switch").addEventListener("click", function () {
         showCarving(!carving);
+        if (pair.getBoundingClientRect().top < 0) viewer.scrollTo({ top: 0, behavior: "smooth" }); // phones: back up to the picture
         thumb.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 500, easing: "ease-in-out" });
     });
-
-    image.addEventListener("load", function () { viewer.style.setProperty("--ratio", image.naturalWidth / image.naturalHeight); });
 
     // Zoomed in, the drawing follows the pointer (or finger): the point under it is the point you see.
     function zoom(on) {

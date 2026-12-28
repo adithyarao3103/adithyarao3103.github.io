@@ -82,7 +82,6 @@
         show(0);
         viewer.showModal();
     }
-    picture.addEventListener("load", function () { viewer.style.setProperty("--ratio", picture.naturalWidth / picture.naturalHeight); });
     document.getElementById("viewer-prev").addEventListener("click", function () { show(shown - 1); });
     document.getElementById("viewer-next").addEventListener("click", function () { show(shown + 1); });
     document.getElementById("viewer-close").addEventListener("click", function () { viewer.close(); });
