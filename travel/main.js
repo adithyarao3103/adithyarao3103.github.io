@@ -4,6 +4,7 @@
 // "Photos" names: cover.webp is shown in the list, and opens the others, 1.webp, 2.webp and so on.
 // countries-l.js defines `countriesData`, the outlines of the countries visited so far; those of newer ones
 // come from borders.json, which is loaded only then. Only these borders are drawn; everything else is coastline.
+// India is drawn with its official borders (Natural Earth's map for India's point of view).
 // Needs figure-utils.js first.
 
 (function () {
