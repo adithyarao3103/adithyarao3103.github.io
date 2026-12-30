@@ -386,6 +386,29 @@ html:has(.viewer[open]) { overflow: hidden; }
     .plate { flex-basis: calc(var(--ratio) * 0.4 * (100vw - 3rem)); min-width: 0; max-width: none; overflow-wrap: anywhere; }
 }
 
+/* Guestbook */
+#sign { margin-top: 2rem; }
+.sign-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 2rem; }
+#sign label { display: block; margin-bottom: 1.2rem; font-size: var(--fs-small); color: var(--muted); }
+#sign input, #sign textarea { display: block; box-sizing: border-box; width: 100%; padding: 0.35rem 0; border: 0; border-bottom: 1px solid var(--rule); border-radius: 0; outline: none; background: transparent; color: var(--ink); font: inherit; font-size: var(--fs-body); }
+#sign textarea { resize: vertical; line-height: 1.5; }
+#sign input:focus, #sign textarea:focus { border-bottom-color: var(--accent); }
+#sign .trap { position: absolute; left: -9999px; }
+.sign-note { margin: 0 0 1rem; font-size: var(--fs-small); font-style: italic; color: var(--muted); }
+#sign button { padding: 0.45rem 1rem; border: 1px solid var(--ink); background: none; color: var(--ink); font: inherit; font-size: var(--fs-small); cursor: pointer; }
+#sign button:hover, #sign button:focus-visible { border-color: var(--accent); color: var(--accent); }
+#sign button:disabled { opacity: 0.5; cursor: default; }
+#sign-status { margin: 1rem 0 0; }
+#sign-status:empty { display: none; }
+@media (max-width: 500px) { .sign-row { grid-template-columns: 1fr; } }
+#messages { margin-top: 2.4rem; }
+.message { padding: 1.3rem 0; border-top: 1px solid var(--rule); overflow-wrap: anywhere; }
+.message p { margin: 0; }
+.message-text { white-space: pre-line; } /* keeps the line breaks of the message */
+.message .message-by { margin-top: 0.5rem; font-size: var(--fs-small); color: var(--muted); }
+.message-name { color: var(--ink); font-style: italic; }
+#no-messages { margin-top: 2.4rem; color: var(--muted); }
+
 /* Now: an opening paragraph, then sections with their names in the margin; books stand on a shelf */
 .now-page main { max-width: 50rem; }
 .now-page .opening { max-width: var(--text-width); margin: 2rem 0 2.6rem; }

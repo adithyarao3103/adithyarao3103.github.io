@@ -1,0 +1,102 @@
+---
+# Visitors write on this page; a Google Form collects what they send, unseen. Below are the address of that form,
+# ending in /formResponse, and the number that Google gives each of its three questions.
+form: "https://docs.google.com/forms/d/e/1FAIpQLSdzhwG3WtcZ3nvksdzzIuj26FEO2RQwj3XLUjit3JmG5BgmuA/formResponse"
+name_field: "entry.1280143760"
+from_field: "entry.1712538502"
+message_field: "entry.1969545926"
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{% include head.html %}
+    <title>Guestbook · Adithya A Rao</title>
+    <meta name="description" content="Messages from visitors to Adithya A Rao's website.">
+    {% include share.html title="Guestbook · Adithya A Rao" description="Messages from visitors to Adithya A Rao's website." image="home" %}
+</head>
+
+<body class="sub-page guestbook-page">
+<div class="page">
+
+    <header class="sub-header">
+        <p class="back"><a href="/">← Adithya A Rao</a></p>
+        <h1>Guestbook</h1>
+        <p class="lead">If you came by, leave a note. I read each one before it appears here.</p>
+    </header>
+
+    <main>
+        <form id="sign">
+            <div class="sign-row">
+                <label>Name <input type="text" name="name" maxlength="80" autocomplete="name" required></label>
+                <label>Where from (optional) <input type="text" name="from" maxlength="80"></label>
+            </div>
+            <label>Message <textarea name="message" rows="3" maxlength="1000" required></textarea></label>
+            <label class="trap" aria-hidden="true">Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label> <!-- only spam robots fill this in -->
+            <p class="sign-note">Your name, place and message may be shown on this page.</p>
+            <button type="submit">Sign the guestbook</button>
+        </form>
+        <p id="sign-status" role="status"></p>
+        <div id="messages"></div>
+        <p id="no-messages" hidden>No messages yet. Yours could be the first.</p>
+    </main>
+
+{% include footer.html %}
+
+</div>
+
+<script>
+// The messages are in messages.json, one block for each, in any order; the page shows the newest first:
+//   { "Name": "...", "From": "Pune", "Date": "2026-12-30", "Message": "..." }
+// "From" can be left out. Blocks are separated by commas, with none after the last. Inside a message, write " as \"
+// and a new line as \n. Everything is shown as plain text, so a message can't put code on the page.
+(function () {
+    const list = document.getElementById("messages"), none = document.getElementById("no-messages");
+    function add(parent, tag, className, text) {
+        const e = document.createElement(tag);
+        e.className = className;
+        e.textContent = text;
+        parent.append(e);
+        return e;
+    }
+    fetch("messages.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (messages) {
+        none.hidden = messages.length > 0;
+        messages.sort(function (a, b) { return b.Date.localeCompare(a.Date); }).forEach(function (m) {
+            const entry = add(list, "article", "message", "");
+            add(entry, "p", "message-text", m.Message);
+            const by = add(entry, "p", "message-by", "");
+            add(by, "span", "message-name", m.Name);
+            const day = new Date(m.Date + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+            by.append((m.From ? ", " + m.From : "") + " · " + day);
+        });
+    }).catch(function () {
+        none.textContent = "The messages couldn't be loaded.";
+        none.hidden = false;
+    });
+
+    // Sending a message. Google doesn't let the page read its answer, so only a lost connection can be noticed.
+    const form = document.getElementById("sign"), status = document.getElementById("sign-status"), button = form.querySelector("button");
+    const address = {{ page.form | jsonify }};
+    function thank() {
+        form.hidden = true;
+        status.textContent = "Thank you! Your message will appear here once I have read it.";
+    }
+    form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        const written = form.elements;
+        if (written.website.value) { thank(); return; }
+        if (!written.name.value.trim() || !written.message.value.trim()) { status.textContent = "Please fill in your name and a message."; return; }
+        const answers = new URLSearchParams();
+        answers.append({{ page.name_field | jsonify }}, written.name.value.trim());
+        answers.append({{ page.from_field | jsonify }}, written.from.value.trim());
+        answers.append({{ page.message_field | jsonify }}, written.message.value.trim());
+        button.disabled = true;
+        status.textContent = "Sending…";
+        (address ? fetch(address, { method: "POST", mode: "no-cors", body: answers }) : Promise.reject()).then(thank).catch(function () {
+            button.disabled = false;
+            status.textContent = "That didn't go through. Your message is still here; please try again in a moment.";
+        });
+    });
+})();
+</script>
+</body>
+</html>
