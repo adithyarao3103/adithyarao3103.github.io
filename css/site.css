@@ -215,7 +215,7 @@ footer {
     color: var(--muted);
 }
 footer p { margin: 0 0 0.4rem; }
-footer p:first-child { color: var(--ink); } /* "Elsewhere on this site" */
+footer p:first-child, footer .invite { color: var(--ink); } /* "Elsewhere on this site" and the guestbook */
 
 /* ---------- Narrow screens ---------- */
 

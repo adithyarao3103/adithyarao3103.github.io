@@ -5,7 +5,7 @@
             <a href="/now">now</a> ·
             <a href="/blog">blog</a> ·
             <a href="/art">sketches</a> ·
-            <a href="/travel">travels</a> ·
-            <a href="/guestbook">guestbook</a>
+            <a href="/travel">travels</a>
         </p>
+        {% unless page.url contains "/guestbook/" %}<p class="invite">Passing by? <a href="/guestbook">Write something in the guestbook</a>.</p>{% endunless %}
     </footer>
