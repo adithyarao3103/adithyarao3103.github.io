@@ -9,6 +9,8 @@
     --muted: #6d675b;
     --rule: #d9d3c4;
     --accent: #9b2c1f;
+    --drawing-ink: #5b5040;    /* the homepage background: softer than the text, */
+    --drawing-accent: #b5614d; /* so that its black and red sit closer together */
 
     --serif: "Computer Modern Serif", "Latin Modern Roman", "CMU Serif", Georgia, serif;
     --mono: "Computer Modern Typewriter", "Latin Modern Mono", ui-monospace, Consolas, monospace;

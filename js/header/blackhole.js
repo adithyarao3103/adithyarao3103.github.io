@@ -1,36 +1,15 @@
-// Homepage background: a fall into a black hole.
-//
-// Scrolling tells the story. A black hole with its glowing disk, as you would really see it. You move
-// in until the dark fills the view, and fall down a tunnel. Then the eye leaves through the wall and
-// draws back, and shows where you have been: a wormhole, joining one space to another. Your path is
-// the red line.
-//
-// The wormhole is Ellis's, with a longer throat (as in James, von Tunzelmann, Franklin & Thorne, 2015):
-// at distance l along it, the circle round it has radius 1 in the throat, |l| < HALF, and
-// sqrt(1 + (|l| - HALF)^2) outside.
-//
-// ---- The disk ----
-//
-// A thin disk of glowing matter orbits the hole, and its light is bent on the way to us. Light from
-// the far side is bent up over the top, so the back of the disk appears as an arch above the hole;
-// light that loops underneath gives a second, thinner image hugging the shadow. (First drawn by
-// J.-P. Luminet in 1979.)
-//
-// The bending is exact. A light ray obeys  w'' = -w + (3/2) w^2  with w = 1 / r, the hole having
-// radius 1. A point of the disk at distance r, seen at angle g from the line of sight, appears at
-// distance b(r, g) from the centre of the picture; its second image uses the angle 2 pi - g.
-// Darker lines = brighter: matter coming towards us is brighter, matter moving away is fainter.
-//
-// Three hot spots (red) mark the orbits.
-
+// Homepage background: the life of a black hole, told as the page scrolls.
+//   top of the page   a close-up of the hole, its glowing disk, and the sky behind it, all with their light bent
+//   the swing         the view draws back and rises over the disk
+//   in the margin     the disk falls in; the bare hole shrinks and evaporates into light; from the Page time on,
+//                     the late light is entangled with the early light
+// Scrolling is explained in stage.js; which drawing is shown, in pick.js.
 (function () {
     "use strict";
     const canvas = document.getElementById("header-bg");
     if (!canvas) return;
     const S = Stage, PI = Math.PI;
-
     const R_IN = 3, R_OUT = 12, NR = 28, NG = 150, SHADOW = 1.5 * Math.sqrt(3);
-    const WIDE = 7; // how far out the two spaces are drawn
 
     // b(r, g) on a grid, from tracing rays backwards from the eye.
     const table = (function build() {
@@ -75,161 +54,232 @@
 
     const SPOTS = [[3.9, 0.4], [5.6, 2.9], [8.2, 4.6]];
 
-    function draw(ctx, view, clock, colours) {
-        const u = view.u, pace = 5.5;
-        canvas.style.opacity = view.opacity.toFixed(3);
-        const fall = S.smooth(u / 0.62), out = S.smooth((u - 0.56) / 0.42);
-        // The eye: d behind the point `aim` on the axis, looking down the axis at first.
-        const HALF = S.mix(5, 2.3, out), REACH = HALF + WIDE;   // half the length of the throat, shortened in the last view so it fits
-        const height = S.mix(6.55, 1.2, fall);                  // of the eye, while it falls
-        const d = S.mix(S.mix(5, 1.3, fall), 11.5, Math.pow(out, 1.4)), aim = S.mix(height - S.mix(5, 1.3, fall), 0, out), f = 1.6 * view.R;
-        const tip = S.mix(Math.PI / 2, S.mix(0.36, 0.62, S.smooth(view.p)), out), turn = 0.06 * clock + 0.8 * out + 1.2 * view.p;
-        const gap = Math.max(0.02, height - 5);           // distance left to the mouth of the tunnel
-        const disk = (1 - out) * S.smooth((gap - 0.12) / 0.6);
-        const port = view.R * S.mix(5, 1.12, S.smooth(u * 2.2)); // the view narrows to a round window beside the text
-        const lift = S.mix(0.13, 0.42, fall);
-        const ce = Math.cos(lift), se = Math.sin(lift);
-        const roll = -0.2, cr = Math.cos(roll), sr = Math.sin(roll);
-        const unit = f / gap / SHADOW;                        // so that the dark disc is just the mouth
-        const cy = view.cy;
-        function framed(q) {
-            q[3] *= S.smooth((port - Math.hypot(q[0] - view.cx, q[1] - cy)) / (0.35 * port));
-            return q;
-        }
 
-        // Where matter at (r, angle) appears; second = its image from light looping under the hole.
-        function see(r, angle, second) {
+    // The disk. o: unit (pixels for one radius of the hole), lift (how far above the disk the eye is),
+    // strength, detail (1 = the full net, 0 = half the spirals), framed (fades the edges of the picture),
+    // eaten (how much of the disk has fallen in, from the outside inwards), flow (how many rings have streamed in).
+    function disk(ctx, view, clock, colours, o) {
+        const ce = Math.cos(o.lift), se = Math.sin(o.lift), cr = Math.cos(-0.2), sr = Math.sin(-0.2), pace = 5.5, eaten = o.eaten || 0, outer = S.mix(R_OUT, R_IN, eaten), slip = (o.flow || 0) % 1;
+        function see(r, angle, second) { // where matter at (r, angle) appears; second = its light looping under the hole
             const c = Math.cos(angle), s = Math.sin(angle), g = Math.acos(Math.max(-1, Math.min(1, -s * ce))), n = Math.sin(g) || 1e-6;
-            const b = seenAt(r, second ? 2 * PI - g : g) * (second ? -1 : 1);
-            const x = (b * c) / n, y = (b * s * se) / n;
-            return [view.cx + unit * (x * cr - y * sr), cy - unit * (x * sr + y * cr), 0, 1, x];
+            const b = seenAt(r, second ? 2 * PI - g : g) * (second ? -1 : 1), x = (b * c) / n, y = (b * s * se) / n;
+            return [view.cx + o.unit * (x * cr - y * sr), view.cy - o.unit * (x * sr + y * cr), 0, 1, x];
         }
-
-        // Brightness: heat of the disk, times how much its motion boosts the light.
-        function light(r, x) {
+        function light(r, x) { // heat of the disk, times how much its motion boosts the light
             const g = Math.sqrt(1 - 1.5 / r) / (1 + Math.sqrt(0.5 / (r * r * r)) * x * ce);
-            return { g: g, amount: 34 * Math.pow(r, -3) * (1.02 - Math.sqrt(R_IN / r)) * Math.pow(g, 4) * 6 };
+            return 204 * Math.pow(r, -3) * (1.02 - Math.sqrt(R_IN / r)) * Math.pow(g, 4);
         }
-
-        // One image of the disk: a net of circles and two families of spirals, drifting round with the
-        // gas. Lines are darker where the disk looks brighter.
         function image(second) {
-            const ink = S.inker(ctx), RINGS = second ? 9 : 20, ARMS = second ? 30 : 60, STEPS = second ? 50 : 150;
+            const ink = S.inker(ctx), RINGS = second ? 9 : 20, ARMS = second ? 30 : 60, STEPS = second ? 36 : view.phone ? 60 : 140;
             function lit(r, angle) {
                 const q = see(r, angle, second);
-                q[3] = Math.min(1, 0.2 + 1.1 * Math.pow(light(r, q[4]).amount, 0.6)) * S.smooth((R_OUT - r) / 4.5) * disk;
-                return framed(q);
+                q[3] = Math.min(1, 0.2 + 1.1 * Math.pow(light(r, q[4]), 0.6)) * S.smooth((outer - r) / S.mix(4.5, 1.5, eaten)) * o.strength;
+                return o.framed(q);
             }
-            for (let i = 0; i < RINGS; i++) {
-                const r = R_IN + (R_OUT - R_IN) * Math.pow(i / RINGS, 1.25), pts = [];
-                for (let k = 0; k <= 260; k++) {
-                    const a = (2 * PI * k) / 260;
-                    pts.push(lit(r, Math.atan2(Math.sin(a), Math.max(0.02, se) * Math.cos(a))));
-                }
+            for (let i = 0; i <= RINGS; i++) {
+                const r = R_IN + (R_OUT - R_IN) * Math.pow(Math.max(0, i && i - slip) / RINGS, 1.25), pts = [];
+                if (r > outer) break;
+                const ROUND = view.phone ? 130 : 200;
+                for (let k = 0; k <= ROUND; k++) { const a = (2 * PI * k) / ROUND; pts.push(lit(r, Math.atan2(Math.sin(a), Math.max(0.02, se) * Math.cos(a)))); }
                 ink.line(pts, colours.ink, i ? 0.8 : 1.4, i ? 0.7 : 1);
             }
             [1, -1].forEach(function (way) {
                 for (let j = 0; j < ARMS; j++) {
-                    const pts = [];
+                    const tone = 0.5 * (j % 2 ? o.detail : 1), pts = [];
+                    if (tone < 0.02) continue;
                     for (let k = 0; k <= STEPS; k++) {
                         const r = R_IN * Math.pow(R_OUT / R_IN, k / STEPS);
                         pts.push(lit(r, (2 * PI * j) / ARMS + way * 1.1 * Math.log(r / R_IN) + 0.16 * clock));
                     }
-                    ink.line(pts, colours.ink, 0.7, 0.5);
+                    ink.line(pts, colours.ink, 0.7, tone);
                 }
             });
             ink.flush();
-            // hot spots, with a wake
-            SPOTS.forEach(function (s) {
-                const spin = Math.sqrt(0.5 / (s[0] ** 3)) * pace, now = s[1] + spin * clock, pts = [];
-                for (let k = 24; k >= 0; k--) { const q = see(s[0], now - (0.9 * k) / 24, second); q[3] = Math.pow(1 - k / 24, 1.5) * disk; pts.push(framed(q)); }
+            SPOTS.forEach(function (s) { // hot spots, with a wake
+                const spin = Math.sqrt(0.5 / (s[0] ** 3)) * pace, now = s[1] + spin * clock + 9 * eaten, at = S.mix(s[0], R_IN, eaten), pts = [];
+                for (let k = 24; k >= 0; k--) { const q = see(at, now - (0.9 * k) / 24, second); q[3] = Math.pow(1 - k / 24, 1.5) * o.strength * (1 - S.smooth((eaten - 0.7) / 0.3)); pts.push(o.framed(q)); }
                 ink.line(pts, colours.accent, second ? 1 : 1.8, second ? 0.6 : 0.95);
                 ink.flush();
                 ctx.fillStyle = colours.accent;
-                S.glow(ctx, pts[pts.length - 1], second ? 1.6 : 3, (second ? 0.7 : 1) * pts[pts.length - 1][3]);
+                S.glow(ctx, pts[24], second ? 1.6 : 3, (second ? 0.7 : 1) * pts[24][3]);
             });
         }
+        const rim = [], edge = S.inker(ctx);
+        for (let k = 0; k <= 180; k++) rim.push(o.framed([view.cx + SHADOW * o.unit * Math.cos((2 * PI * k) / 180), view.cy + SHADOW * o.unit * Math.sin((2 * PI * k) / 180), 0, 1]));
+        edge.line(rim, colours.ink, 1.6, o.strength);
+        edge.flush();
+        if (eaten > 0.999) return;
+        image(true);
+        image(false);
+        ctx.globalAlpha = 1;
+    }
 
-        // ---- The tunnel and the two spaces it joins ----
-        const ink = S.inker(ctx), st = Math.sin(tip), ct = Math.cos(tip), beads = [];
-        function on(l, phi, strength) {
-            const m = Math.max(0, Math.abs(l) - HALF), rho = Math.sqrt(1 + m * m), z = Math.sign(l) * (Math.min(HALF, Math.abs(l)) + Math.asinh(m));
-            return place(rho, phi, z, strength * S.smooth((REACH - Math.abs(l)) / 3.5));
+    // The sky behind the hole: far galaxies drifting past, their light bent on its way to us. A ray that would pass the
+    // hole at distance b is turned by the exact angle for a black hole, bend(b), so a galaxy that is really at distance
+    // d from the hole's centre is seen where b - FAR * bend(b) = d, and once more on the other side, at -d. Close
+    // behind the hole it is drawn out into arcs, and right behind it into a full ring. Lengths are in radii of the hole.
+    const FAR = 6.5, SKY = 22, lens = (function () { // pairs [d, b], b growing
+        const rows = [];
+        for (let i = 0; i <= 400; i++) {
+            const u0 = (2 / 3) * (1 - 1e-4) * Math.pow(1 - i / 400, 1.5) + 0.02, u = Math.min(u0, 0.66659); // u = 1 / (closest approach)
+            let sum = 0;
+            for (let k = 0; k < 200; k++) { const s = (k + 0.5) / 200, v = u * (1 - s * s); sum += 1 / Math.sqrt(u + v - (u * u + u * v + v * v)); }
+            const b = 1 / (u * Math.sqrt(1 - u)), bend = (4 * Math.sqrt(u) * sum) / 200 - PI;
+            rows.push([b - FAR * bend, b]);
         }
-        function place(rho, phi, height, strength) { // a point at distance rho from the axis
-            const z = height - aim, x = rho * Math.cos(phi + turn), y = rho * Math.sin(phi + turn), near = -y * ct + z * st, depth = d - near;
-            if (depth < 0.12) return null;
-            const X = (f * x) / depth, Y = (f * (y * st + z * ct)) / depth, tilt = -0.2 * (1 - out) + 0.14 * out;
-            const fog = S.mix(1 / (1 + 0.1 * depth), S.smooth(0.62 + 0.06 * near), out) * S.smooth((depth - 0.12) / 0.5);
-            return framed([view.cx + X * Math.cos(tilt) - Y * Math.sin(tilt), cy - X * Math.sin(tilt) - Y * Math.cos(tilt), 0, strength * fog]);
-        }
-        const spaces = S.smooth(out / 0.5), drift = (0.35 * clock) % 1;
-        function ring(l, strength, colour, width) {
-            const pts = [];
-            for (let k = 0; k <= 96; k++) pts.push(on(l, (2 * PI * k) / 96, 1));
-            ink.line(pts, colour || colours.ink, width || 0.85, strength);
-        }
-        for (let i = 0; i < 28; i++) { // the throat; its rings drift the way you fall
-            const l = HALF - (2 * HALF * (i + drift)) / 28;
-            ring(l, 0.75);
-        }
-        [HALF, -HALF].forEach(function (l) { ring(l, S.mix(1, 0.75, out), colours.ink, 1.5); });
-        if (spaces > 0) for (let i = 0; i < 17; i++) [1, -1].forEach(function (side) { ring(side * (HALF + (REACH - HALF) * Math.pow((i + 1) / 17, 1.25)), 0.55 * spaces); });
-        [1, -1].forEach(function (way) { // two families of spirals, as in the disk
-            for (let j = 0; j < 30; j++) {
-                const wall = [], far = [[], []];
-                for (let k = 0; k <= 60; k++) { const l = HALF * (1 - k / 30); wall.push(on(l, (2 * PI * j) / 30 + way * 0.3 * l, 1)); }
-                ink.line(wall, colours.ink, 0.75, 0.5);
-                if (spaces > 0) [1, -1].forEach(function (side, n) {
-                    for (let k = 0; k <= 40; k++) { const m = ((REACH - HALF) * k) / 40, l = side * (HALF + m); far[n].push(on(l, (2 * PI * j) / 30 + way * side * (0.3 * HALF + 0.42 * Math.asinh(m)), 1)); }
-                    ink.line(far[n], colours.ink, 0.7, 0.36 * spaces);
-                });
+        return rows;
+    })();
+    function seenFrom(d) {
+        let lo = 0, hi = lens.length - 1;
+        if (d <= lens[0][0]) return lens[0][1];
+        if (d >= lens[hi][0]) return d + (2 * FAR) / d;
+        while (hi - lo > 1) { const m = (lo + hi) >> 1; if (lens[m][0] <= d) lo = m; else hi = m; }
+        return S.mix(lens[lo][1], lens[hi][1], (d - lens[lo][0]) / (lens[hi][0] - lens[lo][0] || 1));
+    }
+    // Each galaxy: [where it starts, its height, size, flatness, slant]. The first few pass close behind the hole.
+    const GALAXIES = [[2.2, 0.3, 0.75, 0.6, 0.5], [11, -0.7, 0.6, 0.6, -0.4], [-9, 1, 0.65, 0.7, 1.1], [19, 0.1, 0.7, 0.6, 0.2], [-16, -1.2, 0.6, 0.6, 0.9]];
+    const chance = function (n) { const x = 43758.5453 * Math.sin(12.9898 * n + 4.1); return x - Math.floor(x); }; // scattered, but the same on every visit
+    for (let n = 0; n < 80; n++) {
+        const side = chance(n + 300) < 0.5 ? 1 : -1;
+        GALAXIES.push([((n * 0.618034) % 1) * 2 * SKY - SKY, side * (1.5 + 7 * chance(n)), 0.17 + 0.4 * Math.pow(chance(n + 100), 1.5), 0.35 + 0.5 * ((n * 0.3247) % 1), n * 2.4]);
+    }
+    // What each galaxy looks like: a list of strokes, each [its path for s from 0 to 1, in a disk of radius 1, and tone].
+    const SHAPES = GALAXIES.map(function (g, n) {
+        const c = function (k) { return chance(1000 + 17 * n + k); }, hand = c(1) < 0.5 ? 1 : -1, strokes = [];
+        const loop = function (r, tone, lumps) {
+            strokes.push([function (s) {
+                const a = 2 * PI * s, q = r * (1 + (lumps || 0) * (Math.sin(2 * a + 6 * c(2)) + 0.8 * Math.sin(3 * a + 6 * c(3)) + 0.5 * Math.sin(5 * a + 6 * c(4))));
+                return [q * Math.cos(a), q * Math.sin(a)];
+            }, tone]);
+        };
+        const arms = function (count, wind, start) {
+            for (let k = 0; k < count; k++) {
+                const long = 1 - 0.35 * c(10 + k), turn = (2 * PI * k) / count + (count > 2 ? 0.5 * c(20 + k) : 0);
+                strokes.push([function (s) { const r = start + (long - start) * s, a = hand * (turn + wind * Math.pow(s, 0.8)); return [r * Math.cos(a), r * Math.sin(a)]; }, 1]);
             }
+        };
+        const kind = n < 5 ? ["spiral", "ring", "barred", "spiral", "round"][n] : ["spiral", "round", "edge", "barred", "lumpy", "spiral", "edge", "ring"][Math.floor(8 * c(0))];
+        if (kind === "spiral") { arms(2 + Math.floor(3 * c(5)), 1.8 + 3.6 * c(6), 0.16); loop(0.13, 1); }
+        if (kind === "barred") { strokes.push([function (s) { return [0.9 * s - 0.45, 0]; }, 1]); arms(2, 1.6 + 1.6 * c(6), 0.45); }
+        if (kind === "round") { loop(0.9, 0.45); loop(0.55, 0.7); loop(0.22, 1); }
+        if (kind === "ring") { loop(0.95, 1, 0.02); loop(0.8, 0.6, 0.03); loop(0.2, 1); }
+        if (kind === "edge") { g[3] = 0.14 + 0.08 * c(7); g[2] *= 1.25; loop(1, 0.8); strokes.push([function (s) { return [2 * s - 1, 0]; }, 1]); strokes.push([function (s) { const a = 2 * PI * s; return [0.25 * Math.cos(a), (0.2 / g[3]) * Math.sin(a)]; }, 0.8]); }
+        if (kind === "lumpy") { loop(0.75, 0.9, 0.16); loop(0.35, 0.8, 0.22); }
+        const steps = n < 5 ? 40 : 24; // worked out once: each stroke as points [x, y] around the galaxy
+        return strokes.map(function (stroke) {
+            const cs = Math.cos(g[4]), sn = Math.sin(g[4]), pts = [];
+            for (let k = 0; k <= steps; k++) { const at = stroke[0](k / steps), x = g[2] * at[0], y = g[2] * g[3] * at[1]; pts.push([x * cs - y * sn, g[1] + x * sn + y * cs]); }
+            return [pts, stroke[1]];
         });
-
-        // The other space, seen through the far end: a grid drifting past, growing as you near it.
-        const there = (1 - out) * S.smooth(fall / 0.5);
-        if (there > 0) {
-            const mouth = 1, step = mouth / 4.5, slip = (0.25 * clock) % 1;
-            for (let i = -6; i <= 6; i++) [0, 1].forEach(function (across) {
-                const pts = [];
-                for (let k = -30; k <= 30; k++) {
-                    let a = (i + (across ? 0 : slip)) * step, b = (k / 30) * mouth;
-                    if (Math.hypot(a, b) > mouth) { pts.push(null); continue; }
-                    const swell = 1 + 0.35 * (a * a + b * b) / (mouth * mouth); // bulges, like a wide view through a small window
-                    a /= swell / 1.35; b /= swell / 1.35;
-                    if (Math.hypot(a, b) > mouth) { pts.push(null); continue; }
-                    pts.push(place(Math.hypot(a, b), across ? Math.atan2(a, b) : Math.atan2(b, a), -HALF, 1));
-                }
-                ink.line(pts, colours.accent, 0.9, 0.9 * there);
+    });
+    const STARS = []; // [where it starts, its height, brightness]
+    for (let n = 0; n < 150; n++) STARS.push([((n * 0.618034) % 1) * 2 * SKY - SKY, 22 * chance(n + 500) - 11, 0.25 + 0.6 * ((n * 0.56984) % 1)]);
+    function sky(ctx, view, clock, colours, o) { // o: unit (pixels for one radius of the hole), strength, framed
+        const ink = S.inker(ctx), drift = function (x) { return ((((x - 0.4 * clock + SKY) % (2 * SKY)) + 2 * SKY) % (2 * SKY)) - SKY; };
+        ctx.fillStyle = colours.ink;
+        STARS.forEach(function (s) {
+            const X = drift(s[0]), d = Math.hypot(X, s[1]) || 1e-6, shown = o.strength * s[2] * S.smooth((SKY - Math.abs(X)) / 4);
+            [1, -1].forEach(function (way) {
+                if (way < 0 && d > 6) return;
+                const b = (way * seenFrom(way * d) * o.unit) / d, q = o.framed([view.cx + b * X, view.cy - b * s[1], 0, shown * (way < 0 ? 0.6 : 1)]);
+                if (q[3] < 0.03) return;
+                ctx.globalAlpha = q[3];
+                S.dot(ctx, q[0], q[1], 0.7 + 0.5 * s[2]);
             });
-        }
+        });
+        GALAXIES.forEach(function (g, n) {
+            const X = drift(g[0]), close = n < 5, shown = o.strength * S.smooth((SKY - Math.abs(X)) / 4);
+            if (shown < 0.02 || (view.phone && n > 30)) return;
+            const d0 = Math.hypot(X, g[1]) || 1e-6, b0 = (seenFrom(d0) * o.unit) / d0, spare = 2.5 * o.unit, x0 = view.cx + b0 * X, y0 = view.cy - b0 * g[1];
+            const away = d0 > 3 && (x0 < -spare || x0 > view.w + spare || y0 < -spare || y0 > view.h + spare); // off the screen
+            SHAPES[n].forEach(function (stroke) {
+                [1, -1].forEach(function (way) { // the direct image, and the one round the other side
+                    if (way < 0 ? d0 > 7 : away) return;
+                    const pts = [];
+                    let last = null, before = 0;
+                    stroke[0].forEach(function (p) {
+                        const here = [X + p[0], p[1]], turn = Math.atan2(here[1], here[0]);
+                        let jump = last ? turn - before : 0;
+                        jump -= 2 * PI * Math.round(jump / (2 * PI));
+                        const parts = Math.min(24, 1 + Math.floor(Math.abs(jump) / 0.06)); // finer where it is drawn out
+                        for (let i = 1; i <= parts; i++) {
+                            const x = last ? S.mix(last[0], here[0], i / parts) : here[0], y = last ? S.mix(last[1], here[1], i / parts) : here[1];
+                            const d = Math.hypot(x, y) || 1e-6, b = (way * seenFrom(way * d) * o.unit) / d;
+                            pts.push(o.framed([view.cx + b * x, view.cy - b * y, 0, shown]));
+                        }
+                        last = here;
+                        before = turn;
+                    });
+                    ink.line(pts, close ? colours.accent : colours.ink, close ? 1.2 : 0.8, (close ? 0.95 : 0.7) * stroke[1]);
+                });
+            });
+        });
+        ink.flush();
+        ctx.globalAlpha = 1;
+    }
 
-        // Your path, and travellers following it.
-        const way = function (l) { return 0.9 + 0.55 * Math.max(-HALF, Math.min(HALF, l)) + Math.sign(l) * 0.9 * Math.atan(Math.max(0, Math.abs(l) - HALF)); };
-        const path = [], ends = S.mix(HALF, REACH, spaces);
-        for (let k = 0; k <= 260; k++) { const l = ends * (1 - k / 130); path.push(on(l, way(l), 1)); }
-        ink.line(path, colours.accent, 2, 0.95);
-        for (let n = 0; n < 3; n++) {
-            const s = (clock / 9 + n / 3) % 1, trail = [];
-            for (let k = 20; k >= 0; k--) { const l = ends * (1 - 2 * Math.max(0, s - 0.004 * k)), q = on(l, way(l), 1); if (q) q[3] *= 1 - k / 21; trail.push(q); }
-            ink.line(trail, colours.accent, 3.2, 0.9);
-            if (trail[20]) beads.push(trail[20]);
+    // Hawking radiation. The hole's mass falls as (1 - time)^(1/3), slowly at first and then in a rush. Light is born
+    // in pairs at its edge: one half falls in, the other flies away at a steady speed, with a wavelength about the size
+    // of the hole; so long waves early, short ones at the end. The light carries off the hole's entropy, which goes as
+    // mass squared, in equal parts. Once half of it is gone (the Page time, 0.65 of the hole's life), each new photon
+    // is entangled with an early one, and a thin line joins the two: that is how what fell in comes out again.
+    const PAIRS = 72, SPEED = 0.4, SWIRL = 1.1, APART = -1.9; // the light winds out the way the disk turned; APART: angle between partners, so that their lines wind the other way
+    function mass(time) { return Math.pow(Math.max(0, 1 - time), 1 / 3); }
+    function born(turn) { return 1 - Math.pow(1 - (turn + 0.5) / (2 * PAIRS), 1.5); }
+    function radiation(ctx, view, clock, colours, o) { // o: time (1 = the hole is gone), size (its radius at first, in pixels), framed
+        const ink = S.inker(ctx), now = o.size * mass(o.time);
+        const at = function (r, angle, tone) {
+            const a = angle - (SWIRL * r) / view.R + 0.03 * clock;
+            return o.framed([view.cx + r * Math.cos(a), view.cy + r * Math.sin(a), 0, tone]);
+        };
+        function photon(turn, angle) { // draws it, and gives its distance from the middle, or null before it is born
+            const age = o.time - born(turn);
+            if (age <= 0) return null;
+            const m = mass(born(turn)), wave = view.R * S.mix(0.022, 0.1, m), middle = o.size * m + SPEED * view.R * age;
+            function packet(middle, long, colour, width, tone) {
+                const pts = [];
+                for (let k = 0; k <= 32; k++) {
+                    const x = (k / 32 - 0.5) * long, r = Math.max(1, middle + x), y = 0.15 * wave * Math.sin((2 * PI * x) / wave - 2.5 * clock) * Math.cos((PI * x) / long);
+                    // each half stays on its side of the edge
+                    pts.push((r < now) !== (middle < now) ? null : at(r, angle + y / r, Math.cos((PI * x) / long)));
+                }
+                ink.line(pts, colour, width, tone);
+            }
+            packet(middle, 3 * wave, colours.accent, 1, 0.9 * S.smooth(age / 0.1));
+            if (age < 0.22 && now > 0.08 * view.R) packet(now * (1 - 3.2 * age), 2 * wave, colours.ink, 0.8, 0.6 * S.smooth(age / 0.04) * (1 - S.smooth(age / 0.22)));
+            return middle;
+        }
+        for (let n = 0; n < PAIRS; n++) {
+            const angle = n * 2.39996, last = 2 * PAIRS - 1 - n, early = photon(n, angle), late = photon(last, angle + APART);
+            if (late === null) continue;
+            const drawn = S.smooth((o.time - born(last) - 0.03) / 0.22), pts = []; // the line grows from the late photon to the early one
+            for (let k = 0; k <= 28; k++) {
+                const s = (drawn * k) / 28, r = S.mix(late, early, s);
+                pts.push(r < now ? null : at(r, angle + APART * (1 - s), 1));
+            }
+            ink.line(pts, colours.ink, 0.85, 0.6 * drawn);
         }
         ink.flush();
-        ctx.fillStyle = colours.accent;
-        beads.forEach(function (q) { S.glow(ctx, q, 3, q[3]); });
-
-        // The disk, and the edge of the dark.
-        if (disk > 0) {
-            const rim = [];
-            for (let k = 0; k <= 180; k++) rim.push(framed([view.cx + SHADOW * unit * Math.cos((2 * PI * k) / 180), cy + SHADOW * unit * Math.sin((2 * PI * k) / 180), 0, 1]));
-            ink.line(rim, colours.ink, 1.6, disk);
-            ink.flush();
-            image(true);
-            image(false);
-        }
         ctx.globalAlpha = 1;
+    }
+
+    // The view narrows to a round window beside the text.
+    function windowed(view) {
+        const port = view.R * S.mix(5, 1.15, S.smooth(view.u * 2.2));
+        return function (q) { q[3] *= S.smooth((port - Math.hypot(q[0] - view.cx, q[1] - view.cy)) / (0.3 * port)); return q; };
+    }
+
+    function draw(ctx, view, clock, colours) {
+        canvas.style.opacity = view.opacity.toFixed(3);
+        // p: how far the story is, from the middle of the swing to the bottom of the page. The disk is gone at 0.5.
+        const u = view.u, p = 0.3 * Math.max(0, (u - 0.4) / 0.6) + 0.7 * view.p, zoom = S.smooth(u / 0.9), framed = windowed(view);
+        const eaten = Math.min(1, Math.pow(p / 0.5, 1.3)), time = Math.max(0, (p - 0.36) / 0.44);
+        const unit = view.R * Math.pow(0.32, 1 - zoom) * Math.pow(S.mix(0.105, 0.2, S.smooth((p - 0.2) / 0.3)), zoom), far = 1 - S.smooth(u / 0.6);
+        if (far > 0.01) sky(ctx, view, clock, colours, { unit: unit, strength: far, framed: framed });
+        if (time < 1) disk(ctx, view, clock, colours, {
+            unit: unit * mass(time), lift: S.mix(0.13, 0.3, S.smooth(u)) + S.smooth(p / 0.5), strength: 1, detail: 1 - zoom, framed: framed, eaten: eaten, flow: 0.25 * clock + 10 * eaten,
+        });
+        if (time > 0) radiation(ctx, view, clock, colours, { time: time, size: unit * SHADOW, framed: framed });
     }
 
     S.run(canvas, draw, { clearText: true });

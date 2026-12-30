@@ -13,6 +13,8 @@ window.Fig = (function () {
             muted: get("--muted"),
             paper: get("--paper"),
             rule: get("--rule"),
+            drawingInk: get("--drawing-ink"),
+            drawingAccent: get("--drawing-accent"),
         };
     }
 

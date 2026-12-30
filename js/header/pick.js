@@ -5,7 +5,7 @@
     "use strict";
     const NOTES = {
         throat: "the throat of a stack of D3-branes, turning into AdS with a CFT on its rim.",
-        blackhole: "a fall into a black hole, and out through a wormhole.",
+        blackhole: "a black hole swallows its disk and evaporates, its late light entangled with the early.",
         strings: "strings joining and splitting; from afar, a Feynman diagram.",
         calabiyau: "a Calabi\u2013Yau shape, the hidden extra dimensions at every point of space.",
         merger: "two black holes spiralling together and sending out gravitational waves.",

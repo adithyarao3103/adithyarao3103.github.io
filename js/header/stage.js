@@ -28,7 +28,7 @@ window.Stage = (function () {
         const header = document.querySelector(".header");
         const textColumn = document.querySelector("main > section");
         const swingEnd = document.getElementById("honors") || document.getElementById("works");
-        let colours = Fig.colours();
+        const page = Fig.colours(), colours = { ink: page.drawingInk, accent: page.drawingAccent };
         let clock = 0;
 
         // Where the header's text starts, measured from the top of the window. The band above it is for the drawing.
