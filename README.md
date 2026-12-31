@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://adithyarao3103.github.io/"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/blackhole-dark.webp"><img src=".github/readme/blackhole.webp" width="100%" alt="A black hole bends the light around it, swallows its disk and evaporates"></picture></a>
+  <a href="https://adithyarao3103.github.io/"><img src=".github/readme/blackhole.webp" width="100%" alt="A black hole bends the light around it, swallows its disk and evaporates"></a>
 </p>
 
 <h1 align="center">Adithya A Rao</h1>
@@ -22,17 +22,17 @@ That black hole is one of seven drawings that play behind the text. Each visit p
 
 <table>
   <tr>
-    <td width="33%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/throat-dark.webp"><img src=".github/readme/throat.webp" alt="The throat"></picture><br><b>The throat</b><br>A stack of D3-branes turns into AdS, with a CFT on its rim.</td>
-    <td width="33%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/strings-dark.webp"><img src=".github/readme/strings.webp" alt="The strings"></picture><br><b>The strings</b><br>They join and split. From afar, it is just a Feynman diagram.</td>
-    <td width="33%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/calabiyau-dark.webp"><img src=".github/readme/calabiyau.webp" alt="The Calabi–Yau"></picture><br><b>The Calabi–Yau</b><br>The hidden extra dimensions, at every point of space.</td>
+    <td width="33%" valign="top"><img src=".github/readme/throat.webp" alt="The throat"><br><b>The throat</b><br>A stack of D3-branes turns into AdS, with a CFT on its rim.</td>
+    <td width="33%" valign="top"><img src=".github/readme/strings.webp" alt="The strings"><br><b>The strings</b><br>They join and split. From afar, it is just a Feynman diagram.</td>
+    <td width="33%" valign="top"><img src=".github/readme/calabiyau.webp" alt="The Calabi–Yau"><br><b>The Calabi–Yau</b><br>The hidden extra dimensions, at every point of space.</td>
   </tr>
 </table>
 
 <table>
   <tr>
-    <td width="33%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/merger-dark.webp"><img src=".github/readme/merger.webp" alt="The merger"></picture><br><b>The merger</b><br>Two black holes spiral together and send out gravitational waves.</td>
-    <td width="33%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/collider-dark.webp"><img src=".github/readme/collider.webp" alt="The collider"></picture><br><b>The collider</b><br>Particles collide, and a bump in the data gives a new one away.</td>
-    <td width="33%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/box-dark.webp"><img src=".github/readme/box.webp" alt="The box"></picture><br><b>The box</b><br>Keep packing in bits until it collapses into a black hole.</td>
+    <td width="33%" valign="top"><img src=".github/readme/merger.webp" alt="The merger"><br><b>The merger</b><br>Two black holes spiral together and send out gravitational waves.</td>
+    <td width="33%" valign="top"><img src=".github/readme/collider.webp" alt="The collider"><br><b>The collider</b><br>Particles collide, and a bump in the data gives a new one away.</td>
+    <td width="33%" valign="top"><img src=".github/readme/box.webp" alt="The box"><br><b>The box</b><br>Keep packing in bits until it collapses into a black hole.</td>
   </tr>
 </table>
 
