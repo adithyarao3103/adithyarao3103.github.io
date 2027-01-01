@@ -28,13 +28,23 @@
     <div class="words">
         <h1>The<br>Collection</h1>
         <p class="about" id="about"></p>
-        <p class="start"><button type="button" class="link surprise">Show me something</button><button type="button" class="link to-catalogue">Search the catalogue</button></p>
+        <p class="start"><button type="button" class="link surprise">Show me something</button><button type="button" class="link to-rubbing">Make a gold rubbing</button><button type="button" class="link to-catalogue">Search the catalogue</button></p>
     </div>
     <div class="stage" id="stage"></div>
     <nav class="doors" id="doors" aria-label="Rooms"></nav>
 </section>
 
 <main id="rooms"></main>
+
+<!-- A way into the rubbing, half rubbed already -->
+<section class="invite" id="invite" aria-label="Make a rubbing">
+    <canvas id="taste" aria-hidden="true"></canvas>
+    <div>
+        <h2>Rub one yourself</h2>
+        <p class="hint">Lay black paper over a coin, take a stick of gold, and rub. I won’t say which coin is underneath.</p>
+        <p><button type="button" class="link to-rubbing">Take a sheet</button></p>
+    </div>
+</section>
 
 <section class="lands" id="lands" aria-label="Countries">
     <h2>Where they came from</h2>
@@ -51,9 +61,22 @@
         <div class="lens" id="lens"></div>
         <button type="button" class="turner" id="before" aria-label="Previous piece">←</button>
         <button type="button" class="turner" id="after" aria-label="Next piece">→</button>
-        <div class="hand"><button type="button" id="over">Turn it over</button><button type="button" id="closer">Look closer</button><button type="button" id="copy">Copy link</button></div>
+        <div class="hand"><button type="button" id="over">Turn it over</button><button type="button" id="closer">Look closer</button><button type="button" id="rub-this" hidden>Rub it in gold</button><button type="button" id="copy">Copy link</button></div>
     </div>
     <div class="plaque" id="plaque"></div>
+    <button type="button" class="shut" aria-label="Close">×</button>
+</dialog>
+
+<!-- The rubbing: one of the coins lies hidden under black paper -->
+<dialog id="rubbing" aria-label="Make a rubbing">
+    <div class="table"><canvas id="sheet" aria-label="Black paper over a coin. Rub it with the mouse or a finger."></canvas></div>
+    <div class="beside">
+        <h2 id="rub-title"></h2>
+        <p class="hint" id="rub-hint"></p>
+        <p class="story" id="rub-story"></p>
+        <div class="sticks" id="sticks" role="group" aria-label="Metal"></div>
+        <p class="deeds"><button type="button" class="link" id="rub-next">Another coin</button><button type="button" class="link" id="rub-clear">Fresh sheet</button><button type="button" class="link" id="rub-save">Save the picture</button><button type="button" class="link" id="rub-see" hidden>See the real coin</button></p>
+    </div>
     <button type="button" class="shut" aria-label="Close">×</button>
 </dialog>
 
@@ -73,6 +96,7 @@
 </dialog>
 
 <script src="/collection/pieces.js"></script>
+<script src="/collection/rubbing.js"></script>
 <script src="/collection/museum.js"></script>
 </body>
 </html>

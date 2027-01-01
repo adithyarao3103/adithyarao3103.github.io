@@ -58,6 +58,24 @@ button { padding: 0; border: 0; background: none; color: inherit; font: inherit;
 .doors i { margin-left: auto; margin-right: 1.8rem; font-style: normal; color: var(--brass); transition: translate 0.3s; }
 .doors a:hover b { color: var(--brass); } .doors a:hover i { translate: 0 0.3rem; }
 
+/* ---------- The rubbing ---------- */
+
+.invite { scroll-margin-top: 5rem; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 3.5rem; align-items: center; max-width: 84rem; margin: 7rem auto 0; padding: 0 var(--side); }
+.invite canvas { justify-self: center; width: min(34rem, 100%); aspect-ratio: 1; }
+.invite h2, .beside h2 { font-size: clamp(2.6rem, 5vw, 4.6rem); line-height: 0.95; letter-spacing: -0.02em; }
+.invite .link { margin-top: 1.6rem; font-size: 1.1rem; }
+#rubbing[open] { display: grid; grid-template-columns: minmax(0, 1fr) 27rem; align-items: center; animation: dim 0.35s ease-out; }
+.table { display: grid; place-items: center; height: 100%; min-height: 0; }
+#sheet { width: min(88svh, calc(100vw - 31rem)); aspect-ratio: 1; touch-action: none; cursor: crosshair; background: #131110; box-shadow: 0 0 0 1px #201d19, 0 30px 60px rgb(0 0 0 / 0.7); rotate: -1deg; }
+.beside { padding: 2rem 2.8rem 2rem 1rem; }
+.beside h2 { font-size: 3rem; } .beside .story { margin-top: 1.4rem; font-size: 1.45rem; line-height: 1.32; text-wrap: pretty; } .beside .story:empty { display: none; }
+.sticks { display: flex; gap: 1.1rem; margin-top: 2.2rem; }
+.stick { display: flex; align-items: center; gap: 0.55rem; color: var(--dim); font-size: 0.95rem; } .stick:hover { color: var(--light); }
+.stick::before { content: ""; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: linear-gradient(135deg, var(--a), var(--b) 45%, var(--c)); box-shadow: 0 0 0 2px var(--wall), 0 0 0 3px transparent; transition: box-shadow 0.2s; }
+.stick[aria-pressed="true"] { color: var(--light); } .stick[aria-pressed="true"]::before { box-shadow: 0 0 0 3px var(--wall), 0 0 0 4px var(--light); }
+.gold { --a: #ffecb0; --b: #d6a44a; --c: #5c3a10; } .silver { --a: #f8faff; --b: #b0b6be; --c: #464a50; } .copper { --a: #ffcda8; --b: #ce6e42; --c: #582412; }
+.deeds { display: flex; flex-wrap: wrap; gap: 0.8rem 1.6rem; margin-top: 2.2rem; }
+
 /* ---------- The countries ---------- */
 
 .lands { max-width: 92rem; margin: 0 auto; padding: 7rem var(--side) 0; }
@@ -201,6 +219,11 @@ html:has(dialog[open]) { overflow: hidden; }
     .stage { min-height: 20rem; } .stage::before { inset: -8% 0 0; } .stage .solid { width: min(54vw, 28svh, var(--most, 99rem)); } .stage { padding-top: 1.6rem; gap: 1.2rem; } .stage .caption { padding-bottom: 1.2rem; } .caption .fact { min-height: 0; font-size: 1.25rem; }
     .doors a, .doors a + a { flex-direction: column; gap: 0.25rem; padding: 0.9rem 0 1rem 0.8rem; } .doors a:first-child { padding-left: 0; } .doors b { font-size: 1.35rem; } .doors span { font-size: 0.85rem; } .doors i { display: none; }
     .lands { padding-top: 5rem; }
+    .entrance .start { flex-wrap: wrap; gap: 0.5rem 1.3rem; }
+    .invite { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; margin-top: 5rem; }
+    #rubbing[open] { display: block; overflow-y: auto; } .table { height: auto; padding: 3.8rem 0 0; } #sheet { width: min(94vw, 62svh); }
+    .beside { padding: 1.5rem var(--side) 2rem; } .beside h2 { font-size: 2.2rem; } .beside .story { font-size: 1.25rem; margin-top: 0.9rem; } .sticks { margin-top: 1.3rem; } .deeds { margin-top: 1.3rem; }
+    #rub-this { display: none; }
     .names { --step: 0.42rem; } .names button { margin-right: 0.9rem; }
     .hand button { padding: 0.4rem 0.8rem; } #copy { display: none; }
     .room { padding-top: 5.5rem; } .wall { padding-top: 3.8rem; }

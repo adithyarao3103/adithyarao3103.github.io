@@ -168,7 +168,7 @@ Promise.all([COLLECTION.load(), fetch("/collection/walls.json").then(function (r
             if (id !== room || id === "top") document.querySelectorAll("#guide a").forEach(function (a) { a.classList.toggle("here", a.hash === "#" + id); });
         });
     }, { rootMargin: "-45% 0px -50%" });
-    document.querySelectorAll(".entrance, .room, .wall, .lands").forEach(function (s) { where.observe(s); });
+    document.querySelectorAll(".entrance, .room, .wall, .invite, .lands").forEach(function (s) { where.observe(s); });
 
     // ---------- One piece, close up ----------
     const alone = byId("alone"), spot = byId("spot"), lens = byId("lens"), plaque = byId("plaque");
@@ -200,6 +200,7 @@ Promise.all([COLLECTION.load(), fetch("/collection/walls.json").then(function (r
         lens.replaceChildren(body);
         spot.style.setProperty("--closer", p.kind === "coin" ? 1.45 : 2); // the photos of the coins are smaller
         byId("over").hidden = p.sides.length < 2;
+        byId("rub-this").hidden = !CLEAR.includes(p.number);
         angle = still ? 0 : -50;
         goal = 0;
         settle();
@@ -308,6 +309,103 @@ Promise.all([COLLECTION.load(), fetch("/collection/walls.json").then(function (r
     });
     function inView(p) { const r = byId(p.wall.id).getBoundingClientRect(); return (r.top < innerHeight && r.bottom > 0) || scrollY < innerHeight / 2; }
     document.querySelectorAll(".shut").forEach(function (b) { b.addEventListener("click", function () { b.closest("dialog").close(); }); });
+
+    // ---------- The rubbing ----------
+    const CLEAR = ["C-004", "C-018", "C-040", "C-043", "C-044", "C-053", "C-054", "C-062", "C-068", "C-070", "C-079", "C-080", "C-082", "C-085", "C-090"]; // the coins that come out best
+    const clear = ALL.filter(function (p) { return CLEAR.includes(p.number); }).sort(function () { return Math.random() - 0.5; });
+    const rubbing = byId("rubbing"), sheetCanvas = byId("sheet"), STICKS = { gold: "Gold", silver: "Silver", copper: "Copper" };
+    let paper = null, under = null, known = false, stick = "gold", last = null, moves = 0, turnOf = 0, demo = 0;
+    Object.keys(STICKS).forEach(function (name) {
+        const b = button("stick " + name, STICKS[name], function () { useStick(name); });
+        b.dataset.stick = name;
+        byId("sticks").append(b);
+    });
+    function useStick(name) {
+        stick = name;
+        if (paper) paper.colour(name);
+        document.querySelectorAll(".stick").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.stick === name); });
+    }
+    function reveal() {
+        known = true;
+        byId("rub-title").textContent = nice(under.name);
+        byId("rub-hint").textContent = under.from;
+        byId("rub-story").textContent = under.fact;
+        byId("rub-see").hidden = false;
+        if (!still) document.querySelector(".beside").animate([{ opacity: 0, translate: "0 0.6rem" }, { opacity: 1, translate: "0 0" }], { duration: 700, easing: "ease-out" });
+    }
+    async function lay(p, named) {
+        const me = ++demo;
+        under = p;
+        known = false;
+        moves = 0;
+        byId("rub-title").textContent = "What is under here?";
+        byId("rub-hint").textContent = matchMedia("(hover: none)").matches ? "Rub the black paper with your finger." : "Hold the mouse button down and rub the black paper.";
+        byId("rub-story").textContent = "";
+        byId("rub-see").hidden = true;
+        if (named) reveal();
+        if (!paper) paper = RUBBING.sheet(sheetCanvas);
+        paper.clear();
+        const image = COLLECTION.picture(p, p.sides[0], false);
+        await image.decode();
+        if (me !== demo) return;
+        paper.lay(image);
+        paper.colour(stick);
+        // A first short stroke shows how it goes.
+        if (still) return;
+        const n = RUBBING.SIZE, line = [[0.3, 0.52], [0.44, 0.36], [0.4, 0.58], [0.56, 0.4]], begun = performance.now();
+        let was = [line[0][0] * n, line[0][1] * n];
+        (function frame(t) {
+            if (me !== demo || last) return;
+            const k = Math.min(2.999, Math.max(0, (t - begun) / 260)), i = Math.floor(k), f = k - i;
+            const to = [(line[i][0] + (line[i + 1][0] - line[i][0]) * f) * n, (line[i][1] + (line[i + 1][1] - line[i][1]) * f) * n];
+            paper.rub(was[0], was[1], to[0], to[1], 0.9);
+            was = to;
+            if (k < 2.99) requestAnimationFrame(frame);
+        })(begun);
+    }
+    function startRubbing(p) {
+        if (!rubbing.open) rubbing.showModal();
+        useStick(stick);
+        lay(p || clear[turnOf++ % clear.length], Boolean(p));
+    }
+    const onSheet = function (e) { const r = sheetCanvas.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * RUBBING.SIZE, (e.clientY - r.top) / r.height * RUBBING.SIZE]; };
+    sheetCanvas.addEventListener("pointerdown", function (e) {
+        last = onSheet(e);
+        sheetCanvas.setPointerCapture(e.pointerId);
+        paper.rub(last[0], last[1], last[0], last[1], 1);
+    });
+    sheetCanvas.addEventListener("pointermove", function (e) {
+        if (!last) return;
+        const to = onSheet(e);
+        paper.rub(last[0], last[1], to[0], to[1], 1);
+        last = to;
+        if (!known && ++moves % 12 === 0 && paper.done() > 0.5) reveal();
+    });
+    ["pointerup", "pointercancel"].forEach(function (t) { sheetCanvas.addEventListener(t, function () { last = null; if (!known && paper.done() > 0.5) reveal(); }); });
+    byId("rub-next").addEventListener("click", function () { lay(clear[turnOf++ % clear.length], false); });
+    byId("rub-clear").addEventListener("click", function () { demo++; paper.clear(); });
+    byId("rub-see").addEventListener("click", function () { const p = under; rubbing.close(); open(p, tour); });
+    byId("rub-save").addEventListener("click", function () {
+        const c = element("canvas"), pen = c.getContext("2d"), a = element("a");
+        c.width = c.height = RUBBING.SIZE;
+        pen.fillStyle = "#0c0b0a";
+        pen.fillRect(0, 0, c.width, c.height);
+        pen.drawImage(sheetCanvas, 0, 0);
+        c.toBlob(function (blob) { a.href = URL.createObjectURL(blob); a.download = "rubbing.png"; a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000); });
+    });
+    document.querySelectorAll(".to-rubbing").forEach(function (b) { b.addEventListener("click", function () { startRubbing(); }); });
+    byId("rub-this").addEventListener("click", function () { const p = current; alone.close(); startRubbing(p); });
+    // The one on the page is rubbed halfway, when it comes near.
+    const taste = new IntersectionObserver(function (list) {
+        if (!list[0].isIntersecting) return;
+        taste.disconnect();
+        const p = find("C-054") || clear[0], image = COLLECTION.picture(p, p.sides[0], false), s = RUBBING.sheet(byId("taste")), n = RUBBING.SIZE;
+        image.decode().then(function () {
+            s.lay(image);
+            for (let i = 0; i < 9; i++) { const x = (0.1 + i * 0.052) * n, up = i % 2; s.rub(x, (up ? 0.86 : 0.2) * n, x + 0.1 * n, (up ? 0.14 : 0.84) * n, 1.05 - i * 0.05); }
+        });
+    }, { rootMargin: "600px" });
+    taste.observe(byId("invite"));
 
     // ---------- The catalogue ----------
     const catalogue = byId("catalogue"), chosen = { kind: "" };
