@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"> <!-- unlisted: search engines are asked to leave this page out -->
+<title>The Collection</title>
+<meta name="description" content="Coins, banknotes and stamps collected by Adithya A Rao.">
+<meta property="og:title" content="The Collection">
+<meta property="og:description" content="Coins, banknotes and stamps collected by Adithya A Rao.">
+<meta property="og:image" content="https://adithyarao3103.github.io/collection/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant:wght@400;500&family=Jost:wght@300;400&display=swap">
+<link rel="stylesheet" href="/collection/museum.css">
+</head>
+<body>
+
+<header class="way">
+    <a class="home" href="#top">The Collection</a>
+    <nav id="rooms-menu" aria-label="Rooms"></nav>
+    <button type="button" class="to-catalogue">Catalogue</button>
+</header>
+
+<section class="entrance" id="top">
+    <div class="words">
+        <h1>The<br>Collection</h1>
+        <p class="about" id="about"></p>
+        <p class="start"><button type="button" class="link surprise">Show me something</button><button type="button" class="link to-catalogue">Search the catalogue</button></p>
+    </div>
+    <div class="stage" id="stage"></div>
+    <nav class="doors" id="doors" aria-label="Rooms"></nav>
+</section>
+
+<main id="rooms"></main>
+
+<section class="lands" id="lands" aria-label="Countries">
+    <h2>Where they came from</h2>
+    <p class="hint">The larger the name, the more there is from there. Some of these places are no longer on any map.</p>
+    <p class="names" id="names"></p>
+</section>
+<nav class="guide" id="guide" aria-label="Walls"></nav>
+
+<footer class="leave"><a class="link" href="#top">Back to the entrance</a><button type="button" class="link surprise">Show me something</button></footer>
+
+<!-- One piece, close up -->
+<dialog id="alone" aria-label="One piece">
+    <div class="spot" id="spot">
+        <div class="lens" id="lens"></div>
+        <button type="button" class="turner" id="before" aria-label="Previous piece">←</button>
+        <button type="button" class="turner" id="after" aria-label="Next piece">→</button>
+        <div class="hand"><button type="button" id="over">Turn it over</button><button type="button" id="closer">Look closer</button><button type="button" id="copy">Copy link</button></div>
+    </div>
+    <div class="plaque" id="plaque"></div>
+    <button type="button" class="shut" aria-label="Close">×</button>
+</dialog>
+
+<!-- Every piece, as a list -->
+<dialog id="catalogue" aria-label="Catalogue">
+    <div class="desk">
+        <h2>Catalogue<span id="found"></span></h2>
+        <div class="filters">
+            <input type="search" id="find" placeholder="Search for a king, a year, a bird, a metal …" aria-label="Search">
+            <div class="kinds" id="kinds" role="group" aria-label="What to show"></div>
+            <select id="country" aria-label="Country"></select>
+            <select id="order" aria-label="Order"><option value="number">By number</option><option value="old">Oldest first</option><option value="new">Newest first</option><option value="country">By country</option></select>
+        </div>
+    </div>
+    <div id="rows"></div>
+    <button type="button" class="shut" aria-label="Close">×</button>
+</dialog>
+
+<script src="/collection/pieces.js"></script>
+<script src="/collection/museum.js"></script>
+</body>
+</html>

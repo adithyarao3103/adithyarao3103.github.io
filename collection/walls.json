@@ -1,0 +1,106 @@
+[
+  {
+    "Room": "coins",
+    "Title": "Company, crown and princes",
+    "Text": "Before 1947, India’s money came from a trading company, then from the British crown, while princely states struck coins of their own.",
+    "Pieces": ["C-004", "C-001", "C-002", "C-005", "C-007", "C-008", "C-003", "C-006", "C-010", "C-011", "C-009", "C-012", "C-013"]
+  },
+
+  {
+    "Room": "coins",
+    "Title": "A new republic",
+    "Text": "The king’s head is gone, and ears of wheat take over. A rupee is still worth sixteen annas.",
+    "Pieces": ["C-016", "C-033", "C-015", "C-014", "C-020", "C-019", "C-021"]
+  },
+
+  {
+    "Room": "coins",
+    "Title": "Counting in hundreds",
+    "Text": "In 1957 the rupee was divided into a hundred naye paise, “new paise”. By 1964 they were no longer new, and the word was dropped.",
+    "Pieces": ["C-092", "C-025", "C-030", "C-026", "C-029", "C-027", "C-017", "C-049"]
+  },
+
+  {
+    "Room": "coins",
+    "Title": "Coins that remember",
+    "Text": "India uses its everyday change to remember people, anniversaries and causes.",
+    "Pieces": ["C-043", "C-028", "C-035", "C-018", "C-038", "C-023", "C-036", "C-024", "C-040", "C-041", "C-039", "C-032", "C-034", "C-050", "C-037", "C-046", "C-042", "C-047", "C-045", "C-044"]
+  },
+
+  {
+    "Room": "coins",
+    "Title": "Small change",
+    "Text": "Ordinary coins, worn down by ordinary days. And one that left the mint wrong.",
+    "Pieces": ["C-048", "C-094", "C-097", "C-096", "C-095", "C-022", "C-031", "C-093"]
+  },
+
+  {
+    "Room": "coins",
+    "Title": "Europe",
+    "Text": "Every euro coin has one side shared by all and one chosen by its own country. The rest here keep both to themselves.",
+    "Pieces": ["C-054", "C-082", "C-058", "C-055", "C-057", "C-059", "C-056", "C-078", "C-077", "C-073", "C-083", "C-088", "C-061", "C-084", "C-085", "C-086", "C-091", "C-089", "C-087"]
+  },
+
+  {
+    "Room": "coins",
+    "Title": "Around the Gulf",
+    "Text": "Sailing ships, date palms, a coffee pot and a gazelle.",
+    "Pieces": ["C-068", "C-070", "C-080", "C-069", "C-071", "C-067", "C-079", "C-074", "C-065"]
+  },
+
+  {
+    "Room": "coins",
+    "Title": "Farther away",
+    "Text": "From a Jamaican hero to a Japanese sapling.",
+    "Pieces": ["C-053", "C-066", "C-062", "C-051", "C-075", "C-090", "C-072", "C-064", "C-076", "C-081", "C-052", "C-060", "C-063"]
+  },
+
+  {
+    "Room": "notes",
+    "Title": "India, on the back",
+    "Text": "Turn an Indian note over and there is a picture of something the country was proud of.",
+    "Pieces": ["N-004", "N-014", "N-008", "N-010", "N-009", "N-013", "N-001", "N-007", "N-006", "N-011", "N-012", "N-002", "N-005", "N-003"]
+  },
+
+  {
+    "Room": "notes",
+    "Title": "The rest of the world",
+    "Text": "Ten countries, one note each.",
+    "Pieces": ["N-022", "N-016", "N-021", "N-020", "N-024", "N-019", "N-018", "N-015", "N-017", "N-023"]
+  },
+
+  {
+    "Room": "stamps",
+    "Title": "India, in the wild",
+    "Text": "Four of these flowers belong to one set.",
+    "Pieces": ["S-034", "S-032", "S-041", "S-042", "S-037", "S-045", "S-046"]
+  },
+
+  {
+    "Room": "stamps",
+    "Title": "India, people and places",
+    "Text": "Physicists, a chariot, a steam engine and a long jumper.",
+    "Pieces": ["S-043", "S-029", "S-033", "S-035", "S-038", "S-044", "S-030", "S-047", "S-039", "S-040", "S-031", "S-028"]
+  },
+
+  {
+    "Room": "stamps",
+    "Title": "Feathers, wings and petals",
+    "Text": "Birds, a moth and wild flowers.",
+    "Pieces": ["S-002", "S-008", "S-014", "S-036", "S-022", "S-024"]
+  },
+
+  {
+    "Room": "stamps",
+    "Title": "Crowns and emirs",
+    "Text": "Queens from Europe and rulers from the Gulf.",
+    "Pieces": ["S-004", "S-026", "S-016", "S-006", "S-015", "S-021", "S-001"]
+  },
+
+  {
+    "Room": "stamps",
+    "Title": "An astronaut, a bell and a rooster",
+    "Text": "And everything else the post has carried.",
+    "Pieces": ["S-011", "S-019", "S-013", "S-023", "S-020", "S-007", "S-005", "S-017", "S-018", "S-010", "S-025", "S-027", "S-009", "S-012", "S-003"]
+  }
+]
